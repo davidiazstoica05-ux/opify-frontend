@@ -1,0 +1,11 @@
+/**
+ * Enums de la API. En el back son enums de Java que viajan como texto,
+ * así que aquí los representamos como uniones de literales.
+ */
+export type Rol = 'USER' | 'ADMIN';
+
+export type PenalizacionFallo = 'NINGUNA' | 'UN_CUARTO' | 'UN_TERCIO' | 'MEDIA';
+
+export type ColorEtiqueta = 'VERDE' | 'AZUL' | 'TURQUESA' | 'GRIS' | 'NARANJA' | 'ROJO';
+
+export type EstadoRealizacion = 'EN_CURSO' | 'FINALIZADA';

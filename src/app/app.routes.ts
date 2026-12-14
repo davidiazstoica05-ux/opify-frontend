@@ -1,0 +1,124 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
+import { roleGuard } from './core/guards/role-guard';
+
+/**
+ * Mapa de rutas sacado del prototipo de Figma (U = rol USER, A = rol ADMIN).
+ *
+ * - Todas cargan de momento la página Pendiente con lazy loading (loadComponent).
+ *   Para hacer una pantalla: cread su componente y cambiad SOLO su loadComponent.
+ * - Las confirmaciones de borrado (U7, U10, A5, A9, A11, A13, A17) son diálogos,
+ *   no rutas: se abren desde la pantalla del listado.
+ */
+const pendiente = () => import('./pages/pendiente/pendiente').then((m) => m.Pendiente);
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+
+  // ---------- Públicas ----------
+  { path: 'login', title: 'Opify · Entrar', loadComponent: pendiente, data: { pantalla: 'Login' } },
+  {
+    path: 'registro',
+    title: 'Opify · Registro',
+    loadComponent: pendiente,
+    data: { pantalla: 'Registro' },
+  },
+
+  // ---------- Rol USER ----------
+  {
+    path: 'app',
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['USER'] },
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'inicio' },
+      { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
+      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'U2 · Catálogo de tests' } },
+      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'U3 · Detalle de test' } },
+      {
+        path: 'tests/:id/realizar',
+        loadComponent: pendiente,
+        data: { pantalla: 'U4 · Realizar test' },
+      },
+      {
+        path: 'realizaciones',
+        loadComponent: pendiente,
+        data: { pantalla: 'U6 · Mis realizaciones' },
+      },
+      { path: 'realizaciones/:id', loadComponent: pendiente, data: { pantalla: 'U5 · Resultado' } },
+      { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
+      { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
+      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },
+    ],
+  },
+
+  // ---------- Rol ADMIN ----------
+  {
+    path: 'admin',
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN'] },
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'panel' },
+      {
+        path: 'panel',
+        loadComponent: pendiente,
+        data: { pantalla: 'A1 · Panel de administración' },
+      },
+
+      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'A2 · Tests' } },
+      { path: 'tests/nuevo', loadComponent: pendiente, data: { pantalla: 'A4 · Crear test' } },
+      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'A3 · Detalle de test' } },
+      {
+        path: 'tests/:id/editar',
+        loadComponent: pendiente,
+        data: { pantalla: 'A4 · Editar test' },
+      },
+
+      {
+        path: 'preguntas',
+        loadComponent: pendiente,
+        data: { pantalla: 'A6 · Banco de preguntas' },
+      },
+      {
+        path: 'preguntas/nueva',
+        loadComponent: pendiente,
+        data: { pantalla: 'A8 · Crear pregunta' },
+      },
+      {
+        path: 'preguntas/:id',
+        loadComponent: pendiente,
+        data: { pantalla: 'A7 · Detalle de pregunta' },
+      },
+      {
+        path: 'preguntas/:id/editar',
+        loadComponent: pendiente,
+        data: { pantalla: 'A8 · Editar pregunta' },
+      },
+
+      { path: 'etiquetas', loadComponent: pendiente, data: { pantalla: 'A10 · Etiquetas' } },
+      {
+        path: 'realizaciones',
+        loadComponent: pendiente,
+        data: { pantalla: 'A12 · Realizaciones' },
+      },
+
+      { path: 'usuarios', loadComponent: pendiente, data: { pantalla: 'A14 · Usuarios' } },
+      {
+        path: 'usuarios/nuevo',
+        loadComponent: pendiente,
+        data: { pantalla: 'A16 · Crear usuario' },
+      },
+      {
+        path: 'usuarios/:id',
+        loadComponent: pendiente,
+        data: { pantalla: 'A15 · Detalle de usuario' },
+      },
+      {
+        path: 'usuarios/:id/editar',
+        loadComponent: pendiente,
+        data: { pantalla: 'A16 · Editar usuario' },
+      },
+    ],
+  },
+
+  { path: '**', redirectTo: 'login' },
+];
