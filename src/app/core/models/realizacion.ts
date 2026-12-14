@@ -1,8 +1,8 @@
 import { EstadoRealizacion } from './enums';
-import { RespuestaResponse } from './pregunta';
+import { OpcionResponse } from './pregunta';
 
 /** Opción SIN la marca de correcta: lo que ve el usuario mientras hace el test. */
-export interface OpcionResponse {
+export interface OpcionEnCursoResponse {
   id: number;
   orden: number;
   texto: string;
@@ -15,10 +15,10 @@ export interface PreguntaEnCursoResponse {
   puntuacion: number;
   /** Si es true, el usuario puede marcar varias (checkbox en vez de radio). */
   multiple: boolean;
-  opciones: OpcionResponse[];
+  opciones: OpcionEnCursoResponse[];
 }
 
-/** Respuesta al empezar un test (U4). */
+/** Respuesta de la API al empezar un test (U4). */
 export interface RealizacionEnCursoResponse {
   id: number;
   testId: number;
@@ -28,10 +28,10 @@ export interface RealizacionEnCursoResponse {
   preguntas: PreguntaEnCursoResponse[];
 }
 
-/** Lo marcado en una pregunta. respuestaIds vacío = en blanco. */
+/** Lo marcado en una pregunta. opcionIds vacío = en blanco. */
 export interface RespuestaUsuarioRequest {
   preguntaId: number;
-  respuestaIds: number[];
+  opcionIds: number[];
 }
 
 export interface FinalizarRealizacionRequest {
@@ -61,8 +61,8 @@ export interface RespuestaUsuarioResponse {
   preguntaId: number;
   enunciado: string;
   explicacion: string | null;
-  opciones: RespuestaResponse[];
-  respuestasMarcadas: number[];
+  opciones: OpcionResponse[];
+  opcionesMarcadas: number[];
   correcta: boolean;
   /** Positivo si suma, negativo si penaliza. */
   puntos: number;

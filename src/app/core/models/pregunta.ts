@@ -1,5 +1,7 @@
-/** Opción CON la marca de correcta: solo ADMIN o en la corrección (U5). */
-export interface RespuestaResponse {
+/**
+ * Cada alternativa (A, B, C, D) de una pregunta. Lo que contesta el usuario es RespuestaUsuario.
+ * Opción CON la marca de correcta: solo ADMIN o en la corrección (U5). */
+export interface OpcionResponse {
   id: number;
   orden: number;
   texto: string;
@@ -13,17 +15,17 @@ export interface PreguntaResponse {
   explicacion: string | null;
   /** true si tiene más de una respuesta correcta (se calcula en el back). */
   multiple: boolean;
-  respuestas: RespuestaResponse[];
+  opciones: OpcionResponse[];
 }
 
-export interface RespuestaRequest {
+export interface OpcionRequest {
   texto: string;
   correcta: boolean;
 }
 
-/** Crear / editar pregunta (A8): mínimo 2 respuestas y al menos 1 correcta. */
+/** Crear / editar pregunta (A8): mínimo 2 opciones y al menos 1 correcta. */
 export interface PreguntaRequest {
   enunciado: string;
   explicacion?: string;
-  respuestas: RespuestaRequest[];
+  opciones: OpcionRequest[];
 }
