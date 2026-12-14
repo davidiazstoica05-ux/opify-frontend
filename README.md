@@ -1,7 +1,7 @@
 # Opify · Web
 
 Cliente web de **Opify** (Angular 22) para preparar oposiciones de la Junta de Andalucía haciendo tests.
-Proyecto interdisciplinar de 2º DAM (Salesianos Triana). La API está en el repo `opify-backend`.
+Proyecto interdisciplinar de 2º DAM (Salesianos Triana). La API está en el repo `optify-backend`.
 
 ## Arrancar en local
 
@@ -50,7 +50,7 @@ src/app
 
 ## Contrato con la API
 
-Las interfaces de `core/models` copian los DTOs descritos en `opify-backend/docs/API.md`.
+Las interfaces de `core/models` copian los DTOs descritos en `optify-backend/docs/API.md`.
 Si un DTO cambia en el back, se cambia aquí en la misma tarea.
 
 ## Primeras issues del front
