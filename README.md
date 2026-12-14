@@ -55,7 +55,7 @@ Si un DTO cambia en el back, se cambia aquí en la misma tarea.
 
 ## Primeras issues del front
 
-- Login + `AuthService` + completar `jwtInterceptor`, `authGuard` y `roleGuard`.
+- Registro + login + JWT de punta a punta: endpoints `/auth/*` en el back, `AuthService`, y completar `jwtInterceptor`, `authGuard` y `roleGuard`. Hoy la API no pide token.
 - Layouts con menú para USER y para ADMIN.
 - Una issue por pantalla (U1–U11, A1–A17), haciendo también su endpoint en el back.
 
