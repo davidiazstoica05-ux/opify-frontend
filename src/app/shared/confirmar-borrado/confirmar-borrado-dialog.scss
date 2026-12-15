@@ -1,0 +1,41 @@
+// Figma: "Modal / Confirmar borrado". La caja blanca la pinta el propio componente;
+// el fondo oscuro de detrás lo pone el CDK (cdk-overlay-dark-backdrop).
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-dialog);
+}
+
+.confirmar-borrado {
+  &__icono {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  &__titulo {
+    font: var(--font-h2);
+    color: var(--color-text);
+  }
+
+  &__mensaje {
+    font: var(--font-body);
+    color: var(--color-text-muted);
+  }
+
+  &__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+}
