@@ -125,12 +125,6 @@ export const routes: Routes = [
 
       // "Mi perfil" del menú de admin (el Figma no tiene pantalla A propia: se decide en la HU-03)
       { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'Mi perfil (admin)' } },
-
-      // TEMPORAL HU-01 — BORRAR ANTES DEL COMMIT (y la carpeta pages/demo-hu01)
-      {
-        path: 'demo',
-        loadComponent: () => import('./pages/demo-hu01/demo-hu01').then((m) => m.DemoHu01),
-      },
     ],
   },
 
