@@ -1,0 +1,64 @@
+// =====================================================================
+// Variables de diseño (design tokens) sacadas del Figma "Prototipo opify v1.0".
+//
+// Son variables CSS (custom properties): se usan en cualquier .scss con var(--nombre),
+// por ejemplo `color: var(--color-primary);`. No pongáis colores ni tamaños "a mano"
+// en vuestros componentes: si falta alguno, añadidlo aquí para que lo use todo el equipo.
+// =====================================================================
+
+:root {
+  // ---------- Colores (variables del Figma) ----------
+  --color-primary: #007932; // botones principales, página activa, enlaces
+  --color-primary-soft: #cce4d6;
+  --color-accent: #368f3f; // logo, etiqueta ADMIN
+  --color-success: #368f3f;
+  --color-success-soft: #d7e9d9;
+  --color-danger: #d92d20; // borrar, errores
+  --color-danger-soft: #fee4e2;
+  --color-warning: #b54708;
+  --color-warning-soft: #fef0c7;
+  --color-info: #007078;
+  --color-info-soft: #cce2e4;
+
+  --color-text: #2e2925;
+  --color-text-muted: #555559;
+  --color-text-inverse: #ffffff;
+
+  --color-bg: #f4f5f4; // fondo de la página
+  --color-surface: #ffffff; // tarjetas, tablas, campos, diálogos
+  --color-border: #e2e2e2;
+
+  --color-sidebar: #2e2925;
+  --color-sidebar-active: #45403c;
+
+  // ---------- Tipografía (estilos de texto del Figma) ----------
+  --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  // Atajo `font: <peso> <tamaño>/<interlineado> <familia>`
+  --font-h1: 700 26px/34px var(--font-family);
+  --font-h2: 600 20px/28px var(--font-family);
+  --font-body: 400 14px/20px var(--font-family);
+  --font-body-strong: 600 14px/20px var(--font-family);
+  --font-label: 500 13px/18px var(--font-family);
+  --font-caption: 500 12px/16px var(--font-family);
+
+  // ---------- Bordes redondeados ----------
+  --radius-sm: 6px; // botones, campos
+  --radius-md: 10px; // tarjetas, tablas, menú lateral
+  --radius-lg: 14px; // diálogos
+  --radius-full: 999px; // etiquetas (badges), avatares
+
+  // ---------- Espaciado (múltiplos de 4px) ----------
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  // ---------- Otros ----------
+  --sidebar-width: 248px;
+  --shadow-dialog: 0 12px 32px rgba(46, 41, 37, 0.18);
+  --focus-ring: 0 0 0 3px var(--color-primary-soft);
+}

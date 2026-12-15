@@ -1,0 +1,58 @@
+// Aviso flotante arriba a la derecha, por encima de todo (también del menú lateral).
+// z-index menor que el del CDK (1000) para no tapar el diálogo de borrado.
+.aviso {
+  position: fixed;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: 900;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 420px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dialog);
+  font: var(--font-body-strong);
+
+  &--error {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  &--exito {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+
+  &--info {
+    background: var(--color-info-soft);
+    color: var(--color-info);
+  }
+
+  &__texto {
+    flex: 1;
+  }
+
+  &__cerrar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+    }
+  }
+}

@@ -1,0 +1,189 @@
+// Layout: menú lateral fijo de 248px + contenido que ocupa el resto.
+:host {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+// Colores del texto sobre el fondo oscuro (no están en el Figma como variable: son
+// el blanco con transparencia para que se vea "apagado").
+$texto-sidebar: rgba(255, 255, 255, 0.82);
+$texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
+
+// ---------- Menú lateral ----------
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-3);
+  background: var(--color-sidebar);
+  color: $texto-sidebar;
+
+  // Logo: cuadrado verde con la "o" + "opify" (+ etiqueta ADMIN)
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  &__logo-marca {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    font: var(--font-body-strong);
+  }
+
+  &__logo-texto {
+    font: var(--font-h2);
+    color: var(--color-text-inverse);
+  }
+
+  &__logo-admin {
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    color: var(--color-sidebar);
+    font: var(--font-caption);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  // Título de la sección: MENÚ / GESTIÓN
+  &__titulo {
+    padding: 0 var(--space-2);
+    margin-bottom: var(--space-2);
+    font: var(--font-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $texto-sidebar-tenue;
+  }
+
+  &__nav {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Cada enlace del menú
+  &__enlace {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 36px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    color: $texto-sidebar;
+    font: var(--font-label);
+    text-decoration: none;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--color-text-inverse);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
+    }
+
+    // Lo pone routerLinkActive cuando estás en esa sección
+    &--activo {
+      background: var(--color-sidebar-active);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  // ---------- Pie: tarjeta del usuario + cerrar sesión ----------
+  &__pie {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  &__usuario {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-sidebar-active);
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font: var(--font-caption);
+  }
+
+  &__usuario-datos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0; // para que el email largo se corte con "..."
+  }
+
+  &__usuario-nombre {
+    font: var(--font-label);
+    color: var(--color-text-inverse);
+  }
+
+  &__usuario-email {
+    font: var(--font-caption);
+    color: $texto-sidebar-tenue;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__salir {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 36px;
+    padding: 0 var(--space-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: $texto-sidebar;
+    font: var(--font-label);
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--color-text-inverse);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
+    }
+  }
+}
+
+// ---------- Contenido (la pantalla de cada ruta) ----------
+.contenido {
+  min-width: 0; // evita que una tabla ancha empuje el layout
+  padding: var(--space-6) var(--space-7);
+}

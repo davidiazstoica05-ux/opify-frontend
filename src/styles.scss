@@ -1,1 +1,255 @@
-/* You can add global styles to this file, and also import other style files */
+// =====================================================================
+// Estilos GLOBALES de opify (se aplican a toda la app).
+//
+// - Variables de color, fuente, espaciado...: src/styles/_tokens.scss
+// - Aquí solo va lo común a todas las pantallas: base, botones, etiquetas y campos
+//   (los "Componentes base" del Figma). Lo propio de una pantalla va en el .scss
+//   de su componente.
+// =====================================================================
+
+@use 'styles/tokens';
+
+// Estilos que necesita el CDK para pintar el diálogo encima de la página (fondo oscuro, posición).
+@import '@angular/cdk/overlay-prebuilt.css';
+
+// ---------- Base ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0;
+  font: var(--font-h1);
+}
+
+h2 {
+  margin: 0;
+  font: var(--font-h2);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.texto-secundario {
+  color: var(--color-text-muted);
+}
+
+// ---------- Botones (Figma: "Botón") ----------
+// Uso: <button class="btn btn--primario">Guardar</button>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: var(--font-body-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primario {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-primary), black 12%);
+    }
+  }
+
+  &--secundario {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+      background: var(--color-bg);
+    }
+  }
+
+  &--peligro {
+    background: var(--color-danger);
+    color: var(--color-text-inverse);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-danger), black 12%);
+    }
+  }
+
+  &--fantasma {
+    background: transparent;
+    color: var(--color-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--color-primary-soft);
+    }
+  }
+}
+
+// Botón cuadrado solo con icono (ver, editar, borrar). Figma: "Botón icono".
+// Uso: <button class="btn-icono btn-icono--peligro" aria-label="Borrar">...</button>
+.btn-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--peligro {
+    color: var(--color-danger);
+  }
+}
+
+// ---------- Etiquetas / badges (Figma: "Etiqueta / Badge") ----------
+// Una variante por cada ColorEtiqueta de la API (core/models/enums.ts).
+// Uso: <span class="badge" [class]="'badge badge--' + etiqueta.color.toLowerCase()">...</span>
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  font: var(--font-caption);
+  white-space: nowrap;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+
+  &--verde {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+
+  &--azul {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  &--turquesa {
+    background: var(--color-info-soft);
+    color: var(--color-info);
+  }
+
+  &--gris {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+  }
+
+  &--naranja {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+  }
+
+  &--rojo {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+}
+
+// ---------- Campos de formulario (Figma: "Campo") ----------
+// Uso:
+//   <div class="campo">
+//     <label for="email">Email</label>
+//     <input id="email" formControlName="email" />
+//     <app-error-campo [control]="form.controls.email" />
+//   </div>
+// Angular pone solo las clases .ng-invalid y .ng-touched: con ellas se pinta el borde rojo.
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  label {
+    font: var(--font-label);
+    color: var(--color-text);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: var(--font-body);
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--color-danger);
+    }
+  }
+
+  input,
+  select {
+    height: 40px;
+  }
+
+  textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+}

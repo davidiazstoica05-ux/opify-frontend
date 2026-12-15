@@ -1,12 +1,15 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { roleGuard } from './core/guards/role-guard';
+import { MainLayout } from './layout/main-layout/main-layout';
 
 /**
  * Mapa de rutas sacado del prototipo de Figma (U = rol USER, A = rol ADMIN).
  *
  * - Todas cargan de momento la página Pendiente con lazy loading (loadComponent).
  *   Para hacer una pantalla: cread su componente y cambiad SOLO su loadComponent.
+ * - Las rutas 'app' y 'admin' cargan MainLayout (menú lateral) y sus hijas se pintan a la derecha,
+ *   en su <router-outlet />. `data.roles` lo usa roleGuard y `data.rol` llega como input al layout.
  * - Las confirmaciones de borrado (U7, U10, A5, A9, A11, A13, A17) son diálogos,
  *   no rutas: se abren desde la pantalla del listado.
  */
@@ -27,8 +30,9 @@ export const routes: Routes = [
   // ---------- Rol USER ----------
   {
     path: 'app',
+    component: MainLayout,
     canActivate: [authGuard, roleGuard],
-    data: { roles: ['USER'] },
+    data: { roles: ['USER'], rol: 'USER' },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
       { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
@@ -54,8 +58,9 @@ export const routes: Routes = [
   // ---------- Rol ADMIN ----------
   {
     path: 'admin',
+    component: MainLayout,
     canActivate: [authGuard, roleGuard],
-    data: { roles: ['ADMIN'] },
+    data: { roles: ['ADMIN'], rol: 'ADMIN' },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'panel' },
       {
@@ -117,6 +122,9 @@ export const routes: Routes = [
         loadComponent: pendiente,
         data: { pantalla: 'A16 · Editar usuario' },
       },
+
+      // "Mi perfil" del menú de admin (el Figma no tiene pantalla A propia: se decide en la HU-03)
+      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'Mi perfil (admin)' } },
     ],
   },
 
