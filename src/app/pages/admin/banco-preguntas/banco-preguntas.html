@@ -1,0 +1,46 @@
+<section class="banco">
+  <header class="banco__cabecera">
+    <h1>Banco de preguntas</h1>
+    <a class="btn btn--primario" routerLink="nueva">Nueva pregunta</a>
+  </header>
+
+  <div class="banco__buscador campo">
+    <input
+      #caja
+      type="search"
+      placeholder="Buscar por enunciado"
+      aria-label="Buscar por enunciado"
+      (keyup.enter)="buscar(caja.value)"
+    />
+    <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
+  </div>
+
+  @if (pagina(); as p) {
+    <table class="banco__tabla">
+      <thead>
+        <tr>
+          <th>Enunciado</th>
+          <th>Opciones</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pregunta of p.content; track pregunta.id) {
+          <tr>
+            <td>{{ pregunta.enunciado }}</td>
+            <td>{{ pregunta.opciones.length }}</td>
+            <td class="banco__acciones">
+              <a class="btn btn--fantasma" [routerLink]="[pregunta.id]">Ver</a>
+              <a class="btn btn--fantasma" [routerLink]="[pregunta.id, 'editar']">Editar</a>
+              <button type="button" class="btn btn--peligro" (click)="borrar(pregunta)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <app-paginador [pagina]="p" etiqueta="preguntas" (cambioPagina)="cargar($event)" />
+  }
+</section>
