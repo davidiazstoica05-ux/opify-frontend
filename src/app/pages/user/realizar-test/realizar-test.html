@@ -1,0 +1,37 @@
+@if (realizacion(); as r) {
+  <section class="realizar">
+    <h1>{{ r.testNombre }}</h1>
+    @if (segundos() > 0) {
+      <p>Tiempo restante: {{ textoReloj() }}</p>
+    }
+    <p>Pregunta {{ actual + 1 }} de {{ r.preguntas.length }}</p>
+
+    <!-- La pregunta que toca: r.preguntas[actual] -->
+    <h2>{{ r.preguntas[actual].enunciado }}</h2>
+
+    @for (opcion of r.preguntas[actual].opciones; track opcion.id) {
+      <label class="realizar__opcion">
+        <!-- checkbox si hay varias correctas, radio si solo una -->
+        <input
+          [type]="r.preguntas[actual].multiple ? 'checkbox' : 'radio'"
+          [checked]="estaMarcada(opcion.id)"
+          (change)="marcar(r.preguntas[actual], opcion.id)"
+        />
+        {{ opcion.texto }}
+      </label>
+    }
+
+    <div class="realizar__botones">
+      <button type="button" class="btn btn--secundario" [disabled]="actual === 0" (click)="anterior()">
+        Anterior
+      </button>
+
+      <!-- En la última pregunta, en vez de "Siguiente" sale "Finalizar" -->
+      @if (actual < r.preguntas.length - 1) {
+        <button type="button" class="btn btn--primario" (click)="siguiente()">Siguiente</button>
+      } @else {
+        <button type="button" class="btn btn--primario" (click)="finalizar()">Finalizar</button>
+      }
+    </div>
+  </section>
+}
