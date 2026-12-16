@@ -45,7 +45,10 @@ export const routes: Routes = [
       },
       {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/user/mis-realizaciones/mis-realizaciones').then(
+            (m) => m.MisRealizaciones,
+          ),
         data: { pantalla: 'U6 · Mis realizaciones' },
       },
       { path: 'realizaciones/:id', loadComponent: pendiente, data: { pantalla: 'U5 · Resultado' } },
