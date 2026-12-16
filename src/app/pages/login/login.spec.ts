@@ -67,16 +67,14 @@ describe('Login', () => {
   it('un 401 muestra el mensaje del back en el formulario', async () => {
     const { fixture, el, enviar, http, navegar } = await crear();
     await enviar('user', 'mal');
-    http
-      .expectOne(url)
-      .flush(
-        {
-          title: 'Credenciales incorrectas',
-          status: 401,
-          detail: 'Usuario o contraseña incorrectos',
-        },
-        { status: 401, statusText: 'Unauthorized' },
-      );
+    http.expectOne(url).flush(
+      {
+        title: 'Credenciales incorrectas',
+        status: 401,
+        detail: 'Usuario o contraseña incorrectos',
+      },
+      { status: 401, statusText: 'Unauthorized' },
+    );
     await fixture.whenStable();
     expect(el.querySelector('.error-formulario')?.textContent).toContain(
       'Usuario o contraseña incorrectos',
