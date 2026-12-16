@@ -32,8 +32,7 @@ export const routes: Routes = [
       {
         path: 'login',
         title: 'Opify · Entrar',
-        loadComponent: pendiente,
-        data: { pantalla: 'Login' },
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login),
       },
       {
         path: 'registro',
