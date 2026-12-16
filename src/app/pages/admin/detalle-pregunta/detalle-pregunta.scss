@@ -1,0 +1,39 @@
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 760px;
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  &__opciones {
+    margin: 0;
+    padding: 0;
+    list-style-position: inside; // la letra queda dentro de la caja de cada opción
+  }
+
+  &__opcion {
+    display: list-item; // necesario para que se vea la letra A, B, C...
+    margin-bottom: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    &--correcta {
+      border-color: var(--color-success);
+      background: var(--color-success-soft);
+    }
+  }
+
+  &__explicacion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
