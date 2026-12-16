@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { invitadoGuard } from './core/guards/invitado-guard';
 import { roleGuard } from './core/guards/role-guard';
+import { AccesoLayout } from './layout/acceso-layout/acceso-layout';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 /**
@@ -9,6 +10,7 @@ import { MainLayout } from './layout/main-layout/main-layout';
  *
  * - Todas cargan de momento la página Pendiente con lazy loading (loadComponent).
  *   Para hacer una pantalla: cread su componente y cambiad SOLO su loadComponent.
+ * - La ruta '' de 'login' y 'registro' carga AccesoLayout (panel de la marca + formulario).
  * - Las rutas 'app' y 'admin' cargan MainLayout (menú lateral) y sus hijas se pintan a la derecha,
  *   en su <router-outlet />. `data.roles` lo usa roleGuard y `data.rol` llega como input al layout.
  * - Las confirmaciones de borrado (U7, U10, A5, A9, A11, A13, A17) son diálogos,
@@ -20,19 +22,26 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 
   // ---------- Públicas ----------
+  // AccesoLayout pinta el panel verde de la marca y sus hijas el formulario.
+  // invitadoGuard: si ya hay sesión, manda al inicio de su rol.
   {
-    path: 'login',
-    title: 'Opify · Entrar',
+    path: '',
+    component: AccesoLayout,
     canActivate: [invitadoGuard],
-    loadComponent: pendiente,
-    data: { pantalla: 'Login' },
-  },
-  {
-    path: 'registro',
-    title: 'Opify · Registro',
-    canActivate: [invitadoGuard],
-    loadComponent: pendiente,
-    data: { pantalla: 'Registro' },
+    children: [
+      {
+        path: 'login',
+        title: 'Opify · Entrar',
+        loadComponent: pendiente,
+        data: { pantalla: 'Login' },
+      },
+      {
+        path: 'registro',
+        title: 'Opify · Registro',
+        loadComponent: pendiente,
+        data: { pantalla: 'Registro' },
+      },
+    ],
   },
 
   // ---------- Rol USER ----------
