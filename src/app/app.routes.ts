@@ -8,7 +8,7 @@ import { MainLayout } from './layout/main-layout/main-layout';
 /**
  * Mapa de rutas sacado del prototipo de Figma (U = rol USER, A = rol ADMIN).
  *
- * - Todas cargan de momento la página Pendiente con lazy loading (loadComponent).
+ * - Las rutas sin pantalla cargan de momento la página Pendiente con lazy loading (loadComponent).
  *   Para hacer una pantalla: cread su componente y cambiad SOLO su loadComponent.
  * - La ruta '' de 'login' y 'registro' carga AccesoLayout (panel de la marca + formulario).
  * - Las rutas 'app' y 'admin' cargan MainLayout (menú lateral) y sus hijas se pintan a la derecha,

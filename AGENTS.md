@@ -45,10 +45,11 @@ Entrega de la v1.0: **23/12/2026 a las 11:00**.
 
 ### Reglas para no bloquearnos
 
-1. La seguridad sigue en `permitAll` hasta que se mergee la HU-02 (JWT). Pon ya `@PreAuthorize` con su rol en tus endpoints.
-2. Para "el usuario actual" usa siempre el servicio `UsuarioActual` (de momento devuelve el usuario `user` del `DataSeed`).
-   Lo crea la HU-01: si aún no está en `develop`, avisa en vez de inventarte otro.
-3. En el front, los guards (`authGuard`, `roleGuard`) dejan pasar a todo el mundo: entra directamente en `/app/...` o `/admin/...`.
+1. La API pide token (JWT) en todo salvo registro y login. Pon `@PreAuthorize` con su rol en cada endpoint.
+2. Para "el usuario actual" usa siempre `UsuarioActual` en el back (devuelve el usuario del token) y
+   `AuthService` en el front. No te inventes otro.
+3. En el front, `/app/...` y `/admin/...` piden sesión: arranca también el back y entra con
+   `user` / `user1234` (USER) o `admin` / `admin1234` (ADMIN).
 4. Si necesitas más datos de prueba, añádelos al `DataSeed` en un bloque propio y comentado con tu nombre.
 5. Un controller y un service por HU: no toques ficheros de otra HU.
 6. Si cambias un DTO, cambia en la misma PR el back, la interface del front y `docs/API.md`, y avisa al grupo.
@@ -75,8 +76,9 @@ Entrega de la v1.0: **23/12/2026 a las 11:00**.
 
 - `src/app/core/models`: interfaces que copian los DTOs de `docs/API.md` del backend
   (`davidiazstoica05-ux/optify-backend`). No las cambies sin cambiar el back.
-- `src/app/core/guards` y `src/app/core/interceptors`: guards y JWT interceptor (los completa la HU-02).
-- `src/app/app.routes.ts`: todas las rutas cargan de momento la página `Pendiente`. Para hacer tu pantalla,
+- `src/app/core/auth`, `core/guards` y `core/interceptors`: `AuthService`, guards y JWT interceptor (HU-02).
+  El token y el 401 ya van solos: en tus servicios usa `HttpClient` sin más.
+- `src/app/app.routes.ts`: las rutas sin pantalla cargan de momento la página `Pendiente`. Para hacer la tuya,
   crea su componente y cambia **solo** su `loadComponent`.
 - Arrancar en local: `npm start` (el back en `http://localhost:8080`).
 - Lo mismo que hace el CI: `npm test -- --watch=false` y `npm run build`.
