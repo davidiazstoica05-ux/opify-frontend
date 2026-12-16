@@ -1,0 +1,29 @@
+<section class="detalle">
+  <a routerLink="..">← Volver al banco</a>
+
+  @if (pregunta(); as p) {
+    <header class="detalle__cabecera">
+      <h1>{{ p.enunciado }}</h1>
+      <a class="btn btn--primario" routerLink="editar">Editar</a>
+    </header>
+
+    <!-- type="A": el navegador pone las letras A, B, C... a cada opción -->
+    <ol type="A" class="detalle__opciones">
+      @for (opcion of p.opciones; track opcion.id) {
+        <li class="detalle__opcion" [class.detalle__opcion--correcta]="opcion.correcta">
+          {{ opcion.texto }}
+          @if (opcion.correcta) {
+            <span class="badge badge--verde">Correcta</span>
+          }
+        </li>
+      }
+    </ol>
+
+    @if (p.explicacion) {
+      <div class="detalle__explicacion">
+        <h2>Explicación</h2>
+        <p>{{ p.explicacion }}</p>
+      </div>
+    }
+  }
+</section>

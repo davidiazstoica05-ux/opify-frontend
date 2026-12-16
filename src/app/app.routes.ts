@@ -80,22 +80,26 @@ export const routes: Routes = [
 
       {
         path: 'preguntas',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/banco-preguntas/banco-preguntas').then((m) => m.BancoPreguntas),
         data: { pantalla: 'A6 · Banco de preguntas' },
       },
       {
         path: 'preguntas/nueva',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-pregunta/formulario-pregunta').then((m) => m.FormularioPregunta),
         data: { pantalla: 'A8 · Crear pregunta' },
       },
       {
         path: 'preguntas/:id',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/detalle-pregunta/detalle-pregunta').then((m) => m.DetallePregunta),
         data: { pantalla: 'A7 · Detalle de pregunta' },
       },
       {
         path: 'preguntas/:id/editar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-pregunta/formulario-pregunta').then((m) => m.FormularioPregunta),
         data: { pantalla: 'A8 · Editar pregunta' },
       },
 
