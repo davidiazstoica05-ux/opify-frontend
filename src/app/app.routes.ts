@@ -36,7 +36,12 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
       { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
-      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'U2 · Catálogo de tests' } },
+      {
+        path: 'tests',
+        loadComponent: () =>
+          import('./pages/user/catalogo-tests/catalogo-tests').then((m) => m.CatalogoTests),
+        data: { pantalla: 'U2 · Catálogo de tests' },
+      },
       { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'U3 · Detalle de test' } },
       {
         path: 'tests/:id/realizar',
