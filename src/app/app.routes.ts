@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
+import { invitadoGuard } from './core/guards/invitado-guard';
 import { roleGuard } from './core/guards/role-guard';
 import { MainLayout } from './layout/main-layout/main-layout';
 
@@ -19,10 +20,17 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 
   // ---------- Públicas ----------
-  { path: 'login', title: 'Opify · Entrar', loadComponent: pendiente, data: { pantalla: 'Login' } },
+  {
+    path: 'login',
+    title: 'Opify · Entrar',
+    canActivate: [invitadoGuard],
+    loadComponent: pendiente,
+    data: { pantalla: 'Login' },
+  },
   {
     path: 'registro',
     title: 'Opify · Registro',
+    canActivate: [invitadoGuard],
     loadComponent: pendiente,
     data: { pantalla: 'Registro' },
   },
