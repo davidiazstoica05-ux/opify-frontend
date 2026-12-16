@@ -42,7 +42,12 @@ export const routes: Routes = [
           import('./pages/user/catalogo-tests/catalogo-tests').then((m) => m.CatalogoTests),
         data: { pantalla: 'U2 · Catálogo de tests' },
       },
-      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'U3 · Detalle de test' } },
+      {
+        path: 'tests/:id',
+        loadComponent: () =>
+          import('./pages/user/detalle-test/detalle-test').then((m) => m.DetalleTest),
+        data: { pantalla: 'U3 · Detalle de test' },
+      },
       {
         path: 'tests/:id/realizar',
         loadComponent: pendiente,
