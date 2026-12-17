@@ -1,0 +1,30 @@
+<aside class="marca">
+  <div class="marca__logo">
+    <span class="marca__logo-o" aria-hidden="true">o</span>
+    <span class="marca__logo-texto">opify</span>
+  </div>
+
+  <div class="marca__centro">
+    <p class="marca__titular">Prepara tus oposiciones a tu ritmo.</p>
+    <p class="marca__texto">
+      Haz tests tipo examen tantas veces como quieras y sigue tu progreso con estadísticas.
+    </p>
+
+    <ul class="marca__ventajas">
+      @for (ventaja of ventajas; track ventaja.texto) {
+        <li class="marca__ventaja">
+          <span class="marca__ventaja-icono" aria-hidden="true">
+            <svg [lucideIcon]="ventaja.icono" [size]="16"></svg>
+          </span>
+          {{ ventaja.texto }}
+        </li>
+      }
+    </ul>
+  </div>
+
+  <p class="marca__pie">Proyecto interdisciplinar 2º DAM · v1.0</p>
+</aside>
+
+<main class="formulario">
+  <router-outlet />
+</main>

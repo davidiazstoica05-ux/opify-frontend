@@ -1,0 +1,68 @@
+// Estilos que comparten los formularios de Login y Registro (Figma: "login-form" y "registro-form").
+// El panel verde de la izquierda es de layout/acceso-layout.
+:host {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+// Campo de contraseña con el botón del ojo dentro, a la derecha.
+.contrasena {
+  position: relative;
+
+  input {
+    padding-right: 44px;
+  }
+
+  &__ver {
+    position: absolute;
+    top: 50%;
+    right: var(--space-1);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+  }
+}
+
+// Error que no es de un campo concreto (p. ej. credenciales incorrectas).
+.error-formulario {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font: var(--font-label);
+}
+
+.pie {
+  text-align: center;
+  color: var(--color-text-muted);
+
+  a {
+    font: var(--font-body-strong);
+    text-decoration: none;
+  }
+}
