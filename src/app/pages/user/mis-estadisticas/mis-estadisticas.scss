@@ -1,0 +1,58 @@
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+
+  &__cabecera {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+
+  &__filtro {
+    width: 200px;
+  }
+
+  &__resumen {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__dato {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    strong {
+      font: var(--font-h1);
+    }
+  }
+
+  &__grafica {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    &--ancha {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // Chart.js se adapta al tamaño de este contenedor: necesita una altura fija
+  &__lienzo {
+    position: relative;
+    height: 280px;
+  }
+}

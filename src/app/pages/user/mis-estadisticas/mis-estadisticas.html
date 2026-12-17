@@ -1,0 +1,68 @@
+<section class="estadisticas">
+  <header class="estadisticas__cabecera">
+    <h1>Estadísticas</h1>
+
+    <div class="campo estadisticas__filtro">
+      <label for="filtro-ultimas">Últimas realizaciones</label>
+      <select #filtro id="filtro-ultimas" (change)="cambiarUltimas(+filtro.value)">
+        @for (n of opciones; track n) {
+          <option [value]="n" [selected]="n === ultimas()">{{ n }}</option>
+        }
+      </select>
+    </div>
+  </header>
+
+  @if (datos(); as d) {
+    @if (hayDatos()) {
+      <div class="estadisticas__resumen">
+        <div class="estadisticas__dato">
+          <span class="texto-secundario">Realizaciones</span>
+          <strong>{{ d.totalRealizaciones }}</strong>
+        </div>
+        <div class="estadisticas__dato">
+          <span class="texto-secundario">Nota media</span>
+          <strong>{{ d.notaMedia }}</strong>
+        </div>
+        <div class="estadisticas__dato">
+          <span class="texto-secundario">Mejor nota</span>
+          <strong>{{ d.mejorNota }}</strong>
+        </div>
+      </div>
+
+      <div class="estadisticas__grafica estadisticas__grafica--ancha">
+        <h2>Evolución de la nota</h2>
+        <div class="estadisticas__lienzo">
+          <canvas baseChart type="line" [data]="evolucion()" [options]="opcionesEvolucion"></canvas>
+        </div>
+      </div>
+
+      <div class="estadisticas__grafica">
+        <h2>Nota media por etiqueta</h2>
+        <div class="estadisticas__lienzo">
+          <canvas
+            baseChart
+            type="bar"
+            [data]="porEtiqueta()"
+            [options]="opcionesPorEtiqueta"
+          ></canvas>
+        </div>
+      </div>
+
+      <div class="estadisticas__grafica">
+        <h2>Aciertos, fallos y en blanco</h2>
+        <div class="estadisticas__lienzo">
+          <canvas
+            baseChart
+            type="doughnut"
+            [data]="resultados()"
+            [options]="opcionesResultados"
+          ></canvas>
+        </div>
+      </div>
+    } @else {
+      <p class="texto-secundario">
+        Todavía no has terminado ningún test: aquí verás tu progreso cuando termines el primero.
+      </p>
+    }
+  }
+</section>

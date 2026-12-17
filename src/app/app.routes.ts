@@ -82,7 +82,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
         data: { pantalla: 'U5 · Resultado' },
       },
-      { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
+      {
+        path: 'estadisticas',
+        loadComponent: () =>
+          import('./pages/user/mis-estadisticas/mis-estadisticas').then((m) => m.MisEstadisticas),
+        data: { pantalla: 'U8 · Estadísticas' },
+      },
       { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
       { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },
     ],
