@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+  import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { invitadoGuard } from './core/guards/invitado-guard';
 import { roleGuard } from './core/guards/role-guard';
@@ -61,7 +61,10 @@ export const routes: Routes = [
       },
       {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/user/mis-realizaciones/mis-realizaciones').then(
+            (m) => m.MisRealizaciones,
+          ),
         data: { pantalla: 'U6 · Mis realizaciones' },
       },
       {
@@ -126,7 +129,10 @@ export const routes: Routes = [
       { path: 'etiquetas', loadComponent: pendiente, data: { pantalla: 'A10 · Etiquetas' } },
       {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/realizaciones-admin/realizaciones-admin').then(
+            (m) => m.RealizacionesAdmin,
+          ),
         data: { pantalla: 'A12 · Realizaciones' },
       },
 

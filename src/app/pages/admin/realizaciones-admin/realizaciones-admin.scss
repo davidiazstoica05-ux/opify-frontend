@@ -1,0 +1,44 @@
+.realizaciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  // Reutiliza los estilos globales de .campo; aquí solo los ponemos en fila con el botón
+  &__filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    max-width: 520px;
+  }
+
+  &__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+
+    th,
+    td {
+      padding: var(--space-3) var(--space-4);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    th {
+      font: var(--font-label);
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    gap: var(--space-2);
+  }
+}
