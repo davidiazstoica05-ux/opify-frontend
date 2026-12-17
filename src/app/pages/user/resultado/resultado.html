@@ -1,0 +1,42 @@
+@if (resultado(); as res) {
+  <section class="resultado">
+    <h1>{{ res.resumen.testNombre }}</h1>
+
+    <!-- Resumen: nota y contadores -->
+    <p class="resultado__nota">
+      {{ res.resumen.aciertos }} / {{ res.respuestas.length }} preguntas acertadas
+    </p>
+    <p>Fallos: {{ res.resumen.fallos }} · En blanco: {{ res.resumen.enBlanco }}</p>
+
+    <!-- Corrección de cada pregunta -->
+    @for (respuesta of res.respuestas; track respuesta.preguntaId; let i = $index) {
+      <article class="resultado__pregunta">
+        <h2>{{ i + 1 }}. {{ respuesta.enunciado }}</h2>
+
+        <ul>
+          @for (opcion of respuesta.opciones; track opcion.id) {
+            <!-- Verde si es correcta; rojo si la marcaste y no lo era -->
+            <li
+              [class.resultado__correcta]="opcion.correcta"
+              [class.resultado__fallada]="!opcion.correcta && respuesta.opcionesMarcadas.includes(opcion.id)"
+            >
+              {{ opcion.texto }}
+              @if (respuesta.opcionesMarcadas.includes(opcion.id)) {
+                (tu respuesta)
+              }
+            </li>
+          }
+        </ul>
+
+        <!-- number: '1.0-2' redondea a 2 decimales: -0,3333 se ve como -0,33 -->
+        <p>Puntos: {{ respuesta.puntos | number: '1.0-2' }}</p>
+
+        @if (respuesta.explicacion) {
+          <p class="resultado__explicacion">{{ respuesta.explicacion }}</p>
+        }
+      </article>
+    }
+
+    <a class="btn btn--primario" routerLink="/app/tests">Volver al catálogo</a>
+  </section>
+}
