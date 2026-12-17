@@ -1,0 +1,69 @@
+<section class="inicio">
+  <header class="inicio__cabecera">
+    <h1>Inicio</h1>
+
+    <div class="campo inicio__filtro">
+      <label for="filtro-ultimas">Últimas realizaciones</label>
+      <select #filtro id="filtro-ultimas" (change)="cambiarUltimas(+filtro.value)">
+        @for (n of opciones; track n) {
+          <option [value]="n" [selected]="n === ultimas()">{{ n }}</option>
+        }
+      </select>
+    </div>
+  </header>
+
+  @if (datos(); as d) {
+    <div class="inicio__tarjeta">
+      <h2>Aciertos y fallos</h2>
+
+      @if (hayDatos()) {
+        <div class="inicio__cifras">
+          <div>
+            <strong class="inicio__cifra inicio__cifra--acierto">{{ d.aciertosTotales }}</strong>
+            <span class="texto-secundario">Aciertos</span>
+          </div>
+          <div>
+            <strong class="inicio__cifra inicio__cifra--fallo">{{ d.fallosTotales }}</strong>
+            <span class="texto-secundario">Fallos</span>
+          </div>
+          <div>
+            <strong class="inicio__cifra">{{ d.enBlancoTotales }}</strong>
+            <span class="texto-secundario">En blanco</span>
+          </div>
+        </div>
+
+        <div class="inicio__barra" aria-hidden="true">
+          <span
+            class="inicio__tramo inicio__tramo--acierto"
+            [style.width.%]="porcentajes().aciertos"
+          ></span>
+          <span
+            class="inicio__tramo inicio__tramo--fallo"
+            [style.width.%]="porcentajes().fallos"
+          ></span>
+          <span
+            class="inicio__tramo inicio__tramo--blanco"
+            [style.width.%]="porcentajes().enBlanco"
+          ></span>
+        </div>
+
+        <p class="texto-secundario">
+          Nota media {{ d.notaMedia }} · mejor nota {{ d.mejorNota }} · {{ d.totalRealizaciones }}
+          realizaciones
+        </p>
+      } @else {
+        <p class="texto-secundario">Todavía no has terminado ningún test.</p>
+        <a class="btn btn--primario" routerLink="/app/tests">Ir al catálogo</a>
+      }
+    </div>
+  }
+
+  <div class="inicio__accesos">
+    <h2>Accesos rápidos</h2>
+    <div class="inicio__botones">
+      @for (acceso of accesos; track acceso.enlace) {
+        <a class="btn btn--secundario" [routerLink]="acceso.enlace">{{ acceso.texto }}</a>
+      }
+    </div>
+  </div>
+</section>

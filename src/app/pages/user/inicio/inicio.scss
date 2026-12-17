@@ -1,0 +1,78 @@
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+
+  &__filtro {
+    width: 200px;
+  }
+
+  &__tarjeta,
+  &__accesos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  &__cifras {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  &__cifra {
+    display: block;
+    font: var(--font-h1);
+
+    &--acierto {
+      color: var(--color-success);
+    }
+
+    &--fallo {
+      color: var(--color-danger);
+    }
+  }
+
+  // Barra horizontal dividida en tres tramos (aciertos, fallos, en blanco)
+  &__barra {
+    display: flex;
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  &__tramo {
+    height: 100%;
+
+    &--acierto {
+      background: var(--color-success);
+    }
+
+    &--fallo {
+      background: var(--color-danger);
+    }
+
+    &--blanco {
+      background: #c4c4c4;
+    }
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

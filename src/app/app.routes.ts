@@ -50,7 +50,11 @@ export const routes: Routes = [
     data: { roles: ['USER'], rol: 'USER' },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-      { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
+      {
+        path: 'inicio',
+        loadComponent: () => import('./pages/user/inicio/inicio').then((m) => m.Inicio),
+        data: { pantalla: 'U1 · Inicio' },
+      },
       {
         path: 'tests',
         loadComponent: () =>
