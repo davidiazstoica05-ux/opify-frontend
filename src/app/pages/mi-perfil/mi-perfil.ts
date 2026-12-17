@@ -67,7 +67,7 @@ export class MiPerfil {
   /** Datos personales (UpdatePerfilRequest). El username no va aquí: el back no lo cambia. */
   protected readonly datosForm = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(60)]],
-    apellidos: ['', Validators.maxLength(100)],
+    apellidos: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email]],
   });
   protected readonly guardandoDatos = signal(false);
@@ -110,7 +110,7 @@ export class MiPerfil {
     this.perfil
       .editar({
         nombre: nombre.trim(),
-        apellidos: apellidos.trim() || undefined,
+        apellidos: apellidos.trim(),
         email: email.trim(),
       })
       .subscribe({

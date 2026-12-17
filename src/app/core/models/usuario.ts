@@ -16,7 +16,7 @@ export interface UsuarioResponse {
 /** El USER edita su perfil (U9). */
 export interface UpdatePerfilRequest {
   nombre: string;
-  apellidos?: string;
+  apellidos: string;
   email: string;
 }
 

@@ -84,20 +84,31 @@ describe('MiPerfil', () => {
     const { http, auth, usuario, escribir, enviar } = await crear();
 
     escribir('#nombre', '  Lucía María ');
-    escribir('#apellidos', '   ');
+    escribir('#apellidos', '  Martín  ');
     await enviar('datos');
 
     const req = http.expectOne(`${url}/me`);
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual({
       nombre: 'Lucía María',
-      apellidos: undefined,
+      apellidos: 'Martín',
       email: 'lucia@correo.es',
     });
-    const editado = { ...usuario, nombre: 'Lucía María', apellidos: null };
+    const editado = { ...usuario, nombre: 'Lucía María', apellidos: 'Martín' };
     req.flush(editado);
 
     expect(auth.usuario()).toEqual(editado);
+  });
+
+  it('sin apellidos no llama a la API y avisa de que es obligatorio', async () => {
+    const { el, http, escribir, enviar } = await crear();
+
+    escribir('#apellidos', '');
+    await enviar('datos');
+
+    http.expectNone(`${url}/me`);
+    const campoApellidos = el.querySelector('#apellidos')!.closest('.campo')!;
+    expect(campoApellidos.textContent).toContain('Este campo es obligatorio.');
   });
 
   it('un 409 pinta el error debajo del email', async () => {
