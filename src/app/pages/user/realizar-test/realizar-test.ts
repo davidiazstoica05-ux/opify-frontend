@@ -4,6 +4,7 @@ import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PreguntaEnCursoResponse, RealizacionEnCursoResponse } from '../../../core/models';
 import { Realizaciones } from '../../../core/services/realizaciones';
+import { ConfirmarBorrado } from '../../../shared/confirmar-borrado/confirmar-borrado';
 
 /** U4: hacer un test. */
 @Component({
@@ -16,6 +17,7 @@ export class RealizarTest implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly avisos = inject(Avisos);
+  private readonly confirmar = inject(ConfirmarBorrado);
 
   // Lo que devuelve el back al empezar. Es signal porque llega más tarde (petición HTTP)
   // y así la pantalla se repinta sola cuando llega.
@@ -34,23 +36,51 @@ export class RealizarTest implements OnInit, OnDestroy {
   // Número que da setInterval; sirve para pararlo después.
   private reloj = 0;
 
-  // Al entrar en la pantalla: lee el id del test de la URL y empieza la realización.
+  // Momento (ms) en que se acaba el tiempo; null = sin límite.
+  private finEn: number | null = null;
+
+  // true cuando el back ya ha corregido el test: al salir no hay nada que guardar.
+  private entregado = false;
+
+  // Al entrar: si este test estaba a medias, sigue donde lo dejó; si no, empieza una realización.
   ngOnInit(): void {
     const testId = Number(this.route.snapshot.paramMap.get('id'));
+    const guardado = this.realizaciones.enCurso();
+    this.realizaciones.enCurso.set(null); // estando en U4 no se muestra el aviso
+    if (guardado?.realizacion.testId === testId) {
+      this.marcadas = guardado.marcadas;
+      this.actual = guardado.actual;
+      this.cargar(guardado.realizacion, guardado.finEn);
+      return;
+    }
     this.realizaciones.iniciar(testId).subscribe({
-      next: (r) => {
-        this.realizacion.set(r);
-        if (r.tiempoLimiteMin) {
-          this.empezarReloj(r.tiempoLimiteMin * 60);
-        }
-      },
+      next: (r) =>
+        this.cargar(r, r.tiempoLimiteMin ? Date.now() + r.tiempoLimiteMin * 60000 : null),
       error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
   }
 
-  // Si el usuario se va de la pantalla, paramos el reloj.
+  // Si sale sin entregar, se guarda en el servicio para poder volver.
   ngOnDestroy(): void {
     window.clearInterval(this.reloj);
+    const r = this.realizacion();
+    if (r && !this.entregado) {
+      this.realizaciones.enCurso.set({
+        realizacion: r,
+        marcadas: this.marcadas,
+        actual: this.actual,
+        finEn: this.finEn,
+      });
+    }
+  }
+
+  private cargar(r: RealizacionEnCursoResponse, finEn: number | null): void {
+    this.realizacion.set(r);
+    this.finEn = finEn;
+    if (finEn) {
+      this.reloj = window.setInterval(() => this.tic(), 1000);
+      this.tic(); // después del setInterval: si ya no queda tiempo, enviar() lo para
+    }
   }
 
   // ¿Está marcada esta opción?
@@ -93,15 +123,12 @@ export class RealizarTest implements OnInit, OnDestroy {
     this.actual++;
   }
 
-  // Pone el reloj en marcha: cada 1000 ms (1 segundo) resta 1.
-  empezarReloj(total: number): void {
-    this.segundos.set(total);
-    this.reloj = window.setInterval(() => {
-      this.segundos.set(this.segundos() - 1);
-      if (this.segundos() === 0) {
-        this.enviar(); // se acabó el tiempo: se entrega sin preguntar
-      }
-    }, 1000);
+  // Calcula lo que queda a partir de finEn: así el tiempo sigue corriendo fuera de U4.
+  private tic(): void {
+    this.segundos.set(Math.max(0, Math.round((this.finEn! - Date.now()) / 1000)));
+    if (this.segundos() === 0) {
+      this.enviar(); // se acabó el tiempo: se entrega sin preguntar
+    }
   }
 
   // Texto del reloj, por ejemplo "9:05".
@@ -111,11 +138,20 @@ export class RealizarTest implements OnInit, OnDestroy {
     return min + ':' + (seg < 10 ? '0' + seg : seg);
   }
 
-  // Botón "Finalizar": pregunta antes de enviar.
+  // Botón "Finalizar": pregunta con el diálogo antes de enviar.
   finalizar(): void {
-    if (confirm('¿Finalizar el test? Las preguntas sin contestar contarán como en blanco.')) {
-      this.enviar();
-    }
+    this.confirmar
+      .abrir({
+        titulo: '¿Finalizar el test?',
+        mensaje: 'Las preguntas sin contestar contarán como en blanco.',
+        textoConfirmar: 'Sí, finalizar',
+        peligro: false,
+      })
+      .subscribe((ok) => {
+        if (ok) {
+          this.enviar();
+        }
+      });
   }
 
   // Envía las respuestas y, si va bien, pasa a la pantalla de resultado (U5).
@@ -136,7 +172,10 @@ export class RealizarTest implements OnInit, OnDestroy {
     }
 
     this.realizaciones.finalizar(r.id, { respuestas: respuestas }).subscribe({
-      next: () => this.router.navigate(['/app/realizaciones', r.id]),
+      next: () => {
+        this.entregado = true;
+        this.router.navigate(['/app/realizaciones', r.id]);
+      },
       error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
   }

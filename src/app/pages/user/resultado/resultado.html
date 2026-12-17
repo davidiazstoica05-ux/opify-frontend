@@ -3,11 +3,10 @@
     <h1>{{ res.resumen.testNombre }}</h1>
 
     <!-- Resumen: nota y contadores -->
-    <p class="resultado__nota">Nota: {{ res.resumen.nota }} / 10</p>
-    <p>
-      Aciertos: {{ res.resumen.aciertos }} · Fallos: {{ res.resumen.fallos }} ·
-      En blanco: {{ res.resumen.enBlanco }}
+    <p class="resultado__nota">
+      {{ res.resumen.aciertos }} / {{ res.respuestas.length }} preguntas acertadas
     </p>
+    <p>Fallos: {{ res.resumen.fallos }} · En blanco: {{ res.resumen.enBlanco }}</p>
 
     <!-- Corrección de cada pregunta -->
     @for (respuesta of res.respuestas; track respuesta.preguntaId; let i = $index) {
