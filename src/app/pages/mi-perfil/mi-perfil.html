@@ -1,0 +1,42 @@
+<section class="perfil">
+  <header class="perfil__cabecera">
+    <h1>Mi perfil</h1>
+    <p class="texto-secundario">Gestiona tus datos personales y tu contraseña</p>
+  </header>
+
+  @if (usuario(); as u) {
+    <div class="perfil__fila">
+      <!-- Datos personales (U9) -->
+      <article class="tarjeta perfil__datos">
+        <div class="perfil__usuario">
+          <span class="perfil__avatar" aria-hidden="true">{{ iniciales() }}</span>
+          <div class="perfil__usuario-texto">
+            <div class="perfil__nombre">
+              <h2>{{ nombreCompleto() }}</h2>
+              <span class="badge badge--azul">{{ esAdmin() ? 'ADMIN' : 'USUARIO' }}</span>
+            </div>
+            <p class="perfil__alta">Miembro desde el {{ u.fechaAlta | date: 'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <hr class="perfil__separador" />
+
+        <h3 class="tarjeta__titulo">Datos personales</h3>
+        <!-- Paso 4: formulario de datos -->
+      </article>
+
+      <!-- Cambiar contraseña (U9) -->
+      <article class="tarjeta perfil__contrasena">
+        <header>
+          <h3 class="tarjeta__titulo">Cambiar contraseña</h3>
+          <p class="perfil__pista">Por seguridad te pediremos la actual</p>
+        </header>
+        <!-- Paso 5: formulario de contraseña -->
+      </article>
+    </div>
+
+    <!-- Paso 7: zona de peligro "Eliminar mi cuenta" (solo USER) -->
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+</section>
