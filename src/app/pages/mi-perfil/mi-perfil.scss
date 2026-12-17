@@ -66,6 +66,31 @@
     color: var(--color-text-muted);
   }
 
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  // Figma: campos en dos columnas (Nombre | Apellidos, Usuario | Email).
+  &__campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+
+    // El username se ve pero no se edita.
+    input[readonly] {
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+
   &__separador {
     width: 100%;
     margin: 0;

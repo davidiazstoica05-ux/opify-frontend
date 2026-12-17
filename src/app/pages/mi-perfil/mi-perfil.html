@@ -21,8 +21,51 @@
 
         <hr class="perfil__separador" />
 
-        <h3 class="tarjeta__titulo">Datos personales</h3>
-        <!-- Paso 4: formulario de datos -->
+        <form class="perfil__form" [formGroup]="datosForm" (ngSubmit)="guardarDatos()" novalidate>
+          <h3 class="tarjeta__titulo">Datos personales</h3>
+
+          <div class="perfil__campos">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" formControlName="nombre" autocomplete="given-name" />
+              <app-error-campo [control]="datosForm.controls.nombre" />
+            </div>
+            <div class="campo">
+              <label for="apellidos">Apellidos</label>
+              <input id="apellidos" formControlName="apellidos" autocomplete="family-name" />
+              <app-error-campo [control]="datosForm.controls.apellidos" />
+            </div>
+            <div class="campo">
+              <label for="username">Nombre de usuario</label>
+              <!-- Fuera del formulario: PUT /auth/me no cambia el username -->
+              <input id="username" [value]="u.username" readonly />
+              <p class="perfil__pista">No se puede cambiar</p>
+            </div>
+            <div class="campo">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" autocomplete="email" />
+              <app-error-campo [control]="datosForm.controls.email" />
+            </div>
+          </div>
+
+          <div class="perfil__acciones">
+            <button
+              type="button"
+              class="btn btn--secundario"
+              [disabled]="datosForm.pristine || guardandoDatos()"
+              (click)="descartarDatos()"
+            >
+              Descartar
+            </button>
+            <button
+              type="submit"
+              class="btn btn--primario"
+              [disabled]="datosForm.pristine || guardandoDatos()"
+            >
+              {{ guardandoDatos() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </form>
       </article>
 
       <!-- Cambiar contraseña (U9) -->
