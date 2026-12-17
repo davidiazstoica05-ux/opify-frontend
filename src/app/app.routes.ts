@@ -70,7 +70,12 @@ export const routes: Routes = [
         data: { pantalla: 'U5 · Resultado' },
       },
       { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
-      { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
+      {
+        path: 'favoritos',
+        loadComponent: () =>
+          import('./pages/user/mis-favoritos/mis-favoritos').then((m) => m.MisFavoritos),
+        data: { pantalla: 'U11 · Mis favoritos' },
+      },
       { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },
     ],
   },

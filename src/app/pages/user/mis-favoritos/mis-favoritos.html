@@ -1,0 +1,43 @@
+<section class="favoritos">
+  <h1>Mis favoritos</h1>
+
+  @if (pagina(); as p) {
+    @if (p.totalElements === 0) {
+      <p class="texto-secundario">
+        Aún no tienes favoritos. Márcalos con el corazón desde el
+        <a routerLink="/app/tests">catálogo de tests</a>.
+      </p>
+    } @else {
+      <ul class="favoritos__tarjetas">
+        @for (favorito of p.content; track favorito.test.id) {
+          <li class="tarjeta">
+            <div class="tarjeta__cabecera">
+              <h2 class="tarjeta__titulo">{{ favorito.test.nombre }}</h2>
+              <app-boton-favorito
+                [testId]="favorito.test.id"
+                [favorito]="true"
+                (favoritoChange)="alQuitar()"
+              />
+            </div>
+            <div class="tarjeta__etiquetas">
+              @for (etiqueta of favorito.test.etiquetas; track etiqueta.id) {
+                <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                  etiqueta.nombre
+                }}</span>
+              }
+            </div>
+            <p class="texto-secundario tarjeta__datos">
+              {{ favorito.test.numPreguntas }} preguntas · Añadido el
+              {{ favorito.fechaAnadido | date: 'dd/MM/yyyy' }}
+            </p>
+            <a class="btn btn--primario" [routerLink]="['/app/tests', favorito.test.id]"
+              >Ver test</a
+            >
+          </li>
+        }
+      </ul>
+    }
+
+    <app-paginador [pagina]="p" etiqueta="favoritos" (cambioPagina)="cargar($event)" />
+  }
+</section>
