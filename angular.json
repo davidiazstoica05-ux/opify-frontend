@@ -3,7 +3,6 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "9ce6721d-b60b-4384-b62a-1203651a7726"
   },
   "newProjectRoot": "projects",
   "projects": {
