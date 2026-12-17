@@ -177,7 +177,20 @@
       </article>
     </div>
 
-    <!-- Paso 7: zona de peligro "Eliminar mi cuenta" (solo USER) -->
+    <!-- Zona de peligro (U10). Solo USER: el back no deja darse de baja a un ADMIN -->
+    @if (!esAdmin()) {
+      <article class="tarjeta perfil__peligro">
+        <div class="perfil__peligro-texto">
+          <h3 class="tarjeta__titulo">Eliminar mi cuenta</h3>
+          <p class="texto-secundario">
+            No podrás volver a entrar con esta cuenta. Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <button type="button" class="btn btn--peligro" (click)="eliminarCuenta()">
+          Eliminar cuenta
+        </button>
+      </article>
+    }
   } @else {
     <p class="texto-secundario">Cargando…</p>
   }

@@ -10,11 +10,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
+import { filter, switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth-service';
 import { Avisos } from '../../core/errores/avisos';
 import { aplicarErroresDeCampo, mensajeDeError } from '../../core/errores/problem-details';
 import { UsuarioResponse } from '../../core/models';
 import { Perfil } from '../../core/services/perfil';
+import { ConfirmarBorrado } from '../../shared/confirmar-borrado/confirmar-borrado';
 import { ErrorCampo } from '../../shared/error-campo/error-campo';
 
 /** "Repetir nueva contraseña" debe valer lo mismo que `newPassword`, su hermano en el formulario. */
@@ -37,6 +39,7 @@ export class MiPerfil {
   private readonly auth = inject(AuthService);
   private readonly perfil = inject(Perfil);
   private readonly avisos = inject(Avisos);
+  private readonly confirmar = inject(ConfirmarBorrado);
   private readonly fb = inject(FormBuilder).nonNullable;
 
   /** Los datos del back (GET /auth/me). null mientras carga. */
@@ -170,6 +173,31 @@ export class MiPerfil {
         }
       },
     });
+  }
+
+  /** U10: pide confirmación (escribiendo ELIMINAR), da de baja y cierra la sesión. Solo USER. */
+  protected eliminarCuenta(): void {
+    this.confirmar
+      .abrir({
+        titulo: '¿Eliminar tu cuenta?',
+        mensaje:
+          'No podrás volver a entrar, y tu nombre de usuario y tu email no se podrán usar ' +
+          'para crear otra cuenta. Esta acción no se puede deshacer.',
+        textoConfirmar: 'Sí, eliminar',
+        palabraConfirmacion: 'ELIMINAR',
+      })
+      .pipe(
+        filter(Boolean), // si cancela, aquí se para
+        switchMap(() => this.perfil.darseDeBaja()),
+      )
+      .subscribe({
+        next: () => {
+          // El token ya no vale (el back desactiva la cuenta): borramos la sesión y vamos a /login.
+          this.auth.logout();
+          this.avisos.mostrar('Tu cuenta se ha eliminado', 'info');
+        },
+        error: (err: unknown) => this.avisos.mostrar(mensajeDeError(err), 'error'),
+      });
   }
 
   /** Pinta el usuario y deja el formulario "sin tocar" con sus datos. */
