@@ -1,0 +1,48 @@
+<section class="formulario">
+  <a routerLink="..">← Cancelar</a>
+  <h1>{{ id() ? 'Editar pregunta' : 'Nueva pregunta' }}</h1>
+
+  <form class="formulario__form" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="enunciado">Enunciado</label>
+      <textarea id="enunciado" formControlName="enunciado"></textarea>
+      <app-error-campo [control]="form.controls.enunciado" />
+    </div>
+
+    <fieldset class="formulario__opciones" formArrayName="opciones">
+      <legend>Opciones (marca la correcta o correctas)</legend>
+
+      <!-- type="A": letras A, B, C... igual que en el detalle -->
+      <ol type="A">
+        @for (opcion of form.controls.opciones.controls; track opcion; let i = $index) {
+          <li [formGroupName]="i">
+            <div class="formulario__opcion campo">
+              <input type="text" formControlName="texto" aria-label="Texto de la opción" />
+              <label>
+                <input type="checkbox" formControlName="correcta" />
+                Correcta
+              </label>
+              <button type="button" class="btn btn--fantasma" (click)="quitarOpcion(i)">
+                Quitar
+              </button>
+            </div>
+            <app-error-campo [control]="opcion.controls.texto" />
+          </li>
+        }
+      </ol>
+
+      <button type="button" class="btn btn--secundario" (click)="anadirOpcion()">
+        Añadir opción
+      </button>
+    </fieldset>
+
+    <div class="campo">
+      <label for="explicacion">Explicación (opcional)</label>
+      <textarea id="explicacion" formControlName="explicacion"></textarea>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn--primario">Guardar</button>
+    </div>
+  </form>
+</section>
