@@ -22,6 +22,10 @@ import { ConfirmarBorradoData, ConfirmarBorradoDialog } from './confirmar-borrad
  *       )
  *       .subscribe({ next: () => this.cargar(), error: ... });
  *   }
+ *
+ * Para algo grave, se puede obligar a escribir una palabra antes de confirmar (U10, baja):
+ *
+ *   this.confirmar.abrir({ titulo: '¿Eliminar tu cuenta?', mensaje: '...', palabraConfirmacion: 'ELIMINAR' })
  */
 @Injectable({ providedIn: 'root' })
 export class ConfirmarBorrado {

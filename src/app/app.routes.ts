@@ -84,7 +84,11 @@ export const routes: Routes = [
       },
       { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
       { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
-      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
+        data: { pantalla: 'U9 · Mi perfil' },
+      },
     ],
   },
 
@@ -163,8 +167,12 @@ export const routes: Routes = [
         data: { pantalla: 'A16 · Editar usuario' },
       },
 
-      // "Mi perfil" del menú de admin (el Figma no tiene pantalla A propia: se decide en la HU-03)
-      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'Mi perfil (admin)' } },
+      // "Mi perfil" del admin: reutiliza U9 (el Figma no tiene pantalla A propia), sin la baja de la cuenta
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
+        data: { pantalla: 'Mi perfil (admin)' },
+      },
     ],
   },
 

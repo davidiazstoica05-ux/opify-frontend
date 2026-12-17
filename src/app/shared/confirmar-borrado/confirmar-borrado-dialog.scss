@@ -32,6 +32,10 @@
     color: var(--color-text-muted);
   }
 
+  &__palabra {
+    margin-top: var(--space-3);
+  }
+
   &__acciones {
     display: flex;
     justify-content: flex-end;
