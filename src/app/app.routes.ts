@@ -107,9 +107,12 @@ export const routes: Routes = [
       },
 
       { path: 'etiquetas', loadComponent: pendiente, data: { pantalla: 'A10 · Etiquetas' } },
-      {
+            {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/realizaciones-admin/realizaciones-admin').then(
+            (m) => m.RealizacionesAdmin,
+          ),
         data: { pantalla: 'A12 · Realizaciones' },
       },
 
