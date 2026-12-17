@@ -1,7 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
+import { LucideEye, LucideEyeOff } from '@lucide/angular';
 import { AuthService } from '../../core/auth/auth-service';
 import { Avisos } from '../../core/errores/avisos';
 import { aplicarErroresDeCampo, mensajeDeError } from '../../core/errores/problem-details';
@@ -9,13 +17,19 @@ import { UsuarioResponse } from '../../core/models';
 import { Perfil } from '../../core/services/perfil';
 import { ErrorCampo } from '../../shared/error-campo/error-campo';
 
+/** "Repetir nueva contraseña" debe valer lo mismo que `newPassword`, su hermano en el formulario. */
+function coincideConNueva(control: AbstractControl): ValidationErrors | null {
+  const nueva = control.parent?.get('newPassword')?.value;
+  return control.value && control.value !== nueva ? { contrasenas: true } : null;
+}
+
 /**
  * Pantalla "Mi perfil" (Figma: U9 y U10). La usan los dos roles: /app/perfil y /admin/perfil.
  * El rol sale de la sesión (AuthService): roleGuard ya asegura que coincide con el de la ruta.
  */
 @Component({
   selector: 'app-mi-perfil',
-  imports: [DatePipe, ReactiveFormsModule, ErrorCampo],
+  imports: [DatePipe, ReactiveFormsModule, ErrorCampo, LucideEye, LucideEyeOff],
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.scss',
 })
@@ -55,11 +69,30 @@ export class MiPerfil {
   });
   protected readonly guardandoDatos = signal(false);
 
+  /** Cambiar contraseña (ChangePasswordRequest). Mismas reglas que el registro. */
+  protected readonly passwordForm = this.fb.group({
+    oldPassword: ['', Validators.required],
+    newPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(64)]],
+    verifyNewPassword: ['', [Validators.required, coincideConNueva]],
+  });
+  protected readonly guardandoPassword = signal(false);
+  /** Error del back que no es de un campo (p. ej. "La contraseña actual no es correcta"). */
+  protected readonly errorPassword = signal('');
+  // Botón del ojo de cada campo de contraseña.
+  protected readonly verOld = signal(false);
+  protected readonly verNew = signal(false);
+  protected readonly verVerify = signal(false);
+
   constructor() {
     this.perfil.obtener().subscribe({
       next: (usuario) => this.mostrarUsuario(usuario),
       error: (err: unknown) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
+
+    // Si cambia la nueva contraseña hay que volver a comprobar que la repetida coincide.
+    this.passwordForm.controls.newPassword.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.passwordForm.controls.verifyNewPassword.updateValueAndValidity());
   }
 
   /** "Guardar cambios": PUT /auth/me y, si va bien, refresca la sesión (menú lateral). */
@@ -72,7 +105,11 @@ export class MiPerfil {
     const { nombre, apellidos, email } = this.datosForm.getRawValue();
 
     this.perfil
-      .editar({ nombre: nombre.trim(), apellidos: apellidos.trim() || undefined, email: email.trim() })
+      .editar({
+        nombre: nombre.trim(),
+        apellidos: apellidos.trim() || undefined,
+        email: email.trim(),
+      })
       .subscribe({
         next: (usuario) => {
           this.guardandoDatos.set(false);
@@ -100,6 +137,39 @@ export class MiPerfil {
     if (usuario) {
       this.mostrarUsuario(usuario);
     }
+  }
+
+  /** "Actualizar contraseña": PUT /auth/password. La sesión sigue abierta (el JWT no depende de ella). */
+  protected cambiarPassword(): void {
+    this.passwordForm.markAllAsTouched();
+    if (this.passwordForm.invalid || this.guardandoPassword()) {
+      return;
+    }
+    this.guardandoPassword.set(true);
+    this.errorPassword.set('');
+
+    this.perfil.cambiarPassword(this.passwordForm.getRawValue()).subscribe({
+      next: () => {
+        this.guardandoPassword.set(false);
+        this.passwordForm.reset();
+        this.verOld.set(false);
+        this.verNew.set(false);
+        this.verVerify.set(false);
+        this.avisos.mostrar('Contraseña actualizada', 'exito');
+      },
+      error: (err: unknown) => {
+        this.guardandoPassword.set(false);
+        if (aplicarErroresDeCampo(this.passwordForm, err)) {
+          return;
+        }
+        if (err instanceof HttpErrorResponse && err.status === 400) {
+          // El back no dice qué campo falla: lo enseñamos encima del botón.
+          this.errorPassword.set(mensajeDeError(err));
+        } else {
+          this.avisos.mostrar(mensajeDeError(err), 'error');
+        }
+      },
+    });
   }
 
   /** Pinta el usuario y deja el formulario "sin tocar" con sus datos. */

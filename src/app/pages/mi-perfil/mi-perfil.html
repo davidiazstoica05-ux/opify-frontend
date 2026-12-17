@@ -74,7 +74,106 @@
           <h3 class="tarjeta__titulo">Cambiar contraseña</h3>
           <p class="perfil__pista">Por seguridad te pediremos la actual</p>
         </header>
-        <!-- Paso 5: formulario de contraseña -->
+        <form
+          class="perfil__form"
+          [formGroup]="passwordForm"
+          (ngSubmit)="cambiarPassword()"
+          novalidate
+        >
+          <div class="campo">
+            <label for="oldPassword">Contraseña actual</label>
+            <div class="contrasena">
+              <input
+                id="oldPassword"
+                [type]="verOld() ? 'text' : 'password'"
+                formControlName="oldPassword"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verOld() ? 'Ocultar contraseña actual' : 'Mostrar contraseña actual'
+                "
+                (click)="verOld.set(!verOld())"
+              >
+                @if (verOld()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <app-error-campo [control]="passwordForm.controls.oldPassword" />
+          </div>
+          <div class="campo">
+            <label for="newPassword">Nueva contraseña</label>
+            <div class="contrasena">
+              <input
+                id="newPassword"
+                [type]="verNew() ? 'text' : 'password'"
+                formControlName="newPassword"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verNew() ? 'Ocultar nueva contraseña' : 'Mostrar nueva contraseña'
+                "
+                (click)="verNew.set(!verNew())"
+              >
+                @if (verNew()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <p class="perfil__pista">Entre 8 y 64 caracteres</p>
+            <app-error-campo [control]="passwordForm.controls.newPassword" />
+          </div>
+          <div class="campo">
+            <label for="verifyNewPassword">Repetir nueva contraseña</label>
+            <div class="contrasena">
+              <input
+                id="verifyNewPassword"
+                [type]="verVerify() ? 'text' : 'password'"
+                formControlName="verifyNewPassword"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verVerify()
+                    ? 'Ocultar repetir nueva contraseña'
+                    : 'Mostrar repetir nueva contraseña'
+                "
+                (click)="verVerify.set(!verVerify())"
+              >
+                @if (verVerify()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <app-error-campo [control]="passwordForm.controls.verifyNewPassword" />
+          </div>
+
+          @if (errorPassword()) {
+            <p class="perfil__error" role="alert">{{ errorPassword() }}</p>
+          }
+
+          <button
+            type="submit"
+            class="btn btn--primario perfil__boton-ancho"
+            [disabled]="guardandoPassword()"
+          >
+            {{ guardandoPassword() ? 'Actualizando…' : 'Actualizar contraseña' }}
+          </button>
+        </form>
       </article>
     </div>
 

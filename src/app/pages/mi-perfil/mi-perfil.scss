@@ -91,11 +91,54 @@
     gap: var(--space-3);
   }
 
+  // Error del back que no es de un campo (como .error-formulario del login).
+  &__error {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    font: var(--font-label);
+  }
+
+  &__boton-ancho {
+    width: 100%;
+  }
+
   &__separador {
     width: 100%;
     margin: 0;
     border: 0;
     border-top: 1px solid var(--color-border);
+  }
+}
+
+// Campo de contraseña con el botón del ojo dentro, a la derecha (copiado de acceso-formulario.scss).
+.contrasena {
+  position: relative;
+
+  input {
+    padding-right: 44px;
+  }
+
+  &__ver {
+    position: absolute;
+    top: 50%;
+    right: var(--space-1);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
   }
 }
 
