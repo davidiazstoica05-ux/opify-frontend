@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
 import { AuthService } from '../../core/auth/auth-service';
 import { Rol } from '../../core/models';
+import { Realizaciones } from '../../core/services/realizaciones';
 import { ItemMenu, MENU_ADMIN, MENU_USER } from '../menu';
 
 /**
@@ -21,6 +22,9 @@ import { ItemMenu, MENU_ADMIN, MENU_USER } from '../menu';
 })
 export class MainLayout {
   private readonly auth = inject(AuthService);
+
+  /** Test a medias: si hay uno, se muestra el aviso para volver. */
+  readonly enCurso = inject(Realizaciones).enCurso;
 
   /** Rol de la sección, viene de `data.rol` de la ruta. */
   readonly rol = input<Rol>('USER');

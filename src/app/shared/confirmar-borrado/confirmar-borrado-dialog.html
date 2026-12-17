@@ -1,6 +1,8 @@
-<div class="confirmar-borrado__icono" aria-hidden="true">
-  <svg lucideTrash [size]="20"></svg>
-</div>
+@if (data.peligro !== false) {
+  <div class="confirmar-borrado__icono" aria-hidden="true">
+    <svg lucideTrash [size]="20"></svg>
+  </div>
+}
 
 <h2 id="confirmar-borrado-titulo" class="confirmar-borrado__titulo">{{ data.titulo }}</h2>
 <p id="confirmar-borrado-mensaje" class="confirmar-borrado__mensaje">{{ data.mensaje }}</p>
@@ -8,7 +10,13 @@
 <div class="confirmar-borrado__acciones">
   <!-- Cancelar va primero: el CDK le da el foco al abrir, para no borrar por un Enter sin querer -->
   <button type="button" class="btn btn--secundario" (click)="cerrar(false)">Cancelar</button>
-  <button type="button" class="btn btn--peligro" (click)="cerrar(true)">
+  <button
+    type="button"
+    class="btn"
+    [class.btn--peligro]="data.peligro !== false"
+    [class.btn--primario]="data.peligro === false"
+    (click)="cerrar(true)"
+  >
     {{ data.textoConfirmar ?? 'Sí, eliminar' }}
   </button>
 </div>

@@ -47,5 +47,13 @@
 </aside>
 
 <main class="contenido">
+  @if (enCurso(); as t) {
+    <div class="contenido__en-curso">
+      Tienes a medias «{{ t.realizacion.testNombre }}».
+      <a class="btn btn--primario" [routerLink]="['/app/tests', t.realizacion.testId, 'realizar']">
+        Volver al test
+      </a>
+    </div>
+  }
   <router-outlet />
 </main>

@@ -55,7 +55,8 @@ export const routes: Routes = [
       { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'U3 · Detalle de test' } },
       {
         path: 'tests/:id/realizar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/user/realizar-test/realizar-test').then((m) => m.RealizarTest),
         data: { pantalla: 'U4 · Realizar test' },
       },
       {
@@ -63,7 +64,11 @@ export const routes: Routes = [
         loadComponent: pendiente,
         data: { pantalla: 'U6 · Mis realizaciones' },
       },
-      { path: 'realizaciones/:id', loadComponent: pendiente, data: { pantalla: 'U5 · Resultado' } },
+      {
+        path: 'realizaciones/:id',
+        loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
+        data: { pantalla: 'U5 · Resultado' },
+      },
       { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
       { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
       { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },

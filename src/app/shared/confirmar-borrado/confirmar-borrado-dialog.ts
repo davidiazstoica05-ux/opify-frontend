@@ -10,6 +10,8 @@ export interface ConfirmarBorradoData {
   mensaje: string;
   /** Texto del botón rojo. Por defecto 'Sí, eliminar'. */
   textoConfirmar?: string;
+  /** false = confirmación normal: sin papelera y con botón verde. Por defecto true. */
+  peligro?: boolean;
 }
 
 /**

@@ -187,3 +187,14 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
   min-width: 0; // evita que una tabla ancha empuje el layout
   padding: var(--space-6) var(--space-7);
 }
+
+// Aviso de test a medias, encima de la pantalla actual.
+.contenido__en-curso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-warning-soft);
+}
