@@ -1,0 +1,35 @@
+// El formulario de registro es algo más ancho y más junto que el de login (Figma).
+:host {
+  max-width: 460px;
+}
+
+form {
+  gap: var(--space-4);
+}
+
+// Nombre y apellidos en dos columnas; en pantallas estrechas, una debajo de otra.
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.pista {
+  font: var(--font-caption);
+  color: var(--color-text-muted);
+}
+
+.condiciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+}

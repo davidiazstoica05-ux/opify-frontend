@@ -65,6 +65,8 @@ function textoDeError(clave: string, valor: ValidationErrors[string]): string {
       return `El valor máximo es ${valor.max}.`;
     case 'pattern':
       return 'El formato no es válido.';
+    case 'contrasenas':
+      return 'Las contraseñas no coinciden.';
     default:
       return 'El valor no es válido.';
   }

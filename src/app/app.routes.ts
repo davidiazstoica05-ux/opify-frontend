@@ -1,13 +1,16 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
+import { invitadoGuard } from './core/guards/invitado-guard';
 import { roleGuard } from './core/guards/role-guard';
+import { AccesoLayout } from './layout/acceso-layout/acceso-layout';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 /**
  * Mapa de rutas sacado del prototipo de Figma (U = rol USER, A = rol ADMIN).
  *
- * - Todas cargan de momento la página Pendiente con lazy loading (loadComponent).
+ * - Las rutas sin pantalla cargan de momento la página Pendiente con lazy loading (loadComponent).
  *   Para hacer una pantalla: cread su componente y cambiad SOLO su loadComponent.
+ * - La ruta '' de 'login' y 'registro' carga AccesoLayout (panel de la marca + formulario).
  * - Las rutas 'app' y 'admin' cargan MainLayout (menú lateral) y sus hijas se pintan a la derecha,
  *   en su <router-outlet />. `data.roles` lo usa roleGuard y `data.rol` llega como input al layout.
  * - Las confirmaciones de borrado (U7, U10, A5, A9, A11, A13, A17) son diálogos,
@@ -19,12 +22,24 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 
   // ---------- Públicas ----------
-  { path: 'login', title: 'Opify · Entrar', loadComponent: pendiente, data: { pantalla: 'Login' } },
+  // AccesoLayout pinta el panel verde de la marca y sus hijas el formulario.
+  // invitadoGuard: si ya hay sesión, manda al inicio de su rol.
   {
-    path: 'registro',
-    title: 'Opify · Registro',
-    loadComponent: pendiente,
-    data: { pantalla: 'Registro' },
+    path: '',
+    component: AccesoLayout,
+    canActivate: [invitadoGuard],
+    children: [
+      {
+        path: 'login',
+        title: 'Opify · Entrar',
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+      },
+      {
+        path: 'registro',
+        title: 'Opify · Registro',
+        loadComponent: () => import('./pages/registro/registro').then((m) => m.Registro),
+      },
+    ],
   },
 
   // ---------- Rol USER ----------

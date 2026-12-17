@@ -10,6 +10,7 @@
   // ---------- Colores (variables del Figma) ----------
   --color-primary: #007932; // botones principales, página activa, enlaces
   --color-primary-soft: #cce4d6;
+  --color-primary-hover: #00612a; // iconos del panel de la marca (login y registro)
   --color-accent: #368f3f; // logo, etiqueta ADMIN
   --color-success: #368f3f;
   --color-success-soft: #d7e9d9;
@@ -35,6 +36,7 @@
   --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   // Atajo `font: <peso> <tamaño>/<interlineado> <familia>`
+  --font-display: 700 32px/40px var(--font-family); // titular del panel de la marca
   --font-h1: 700 26px/34px var(--font-family);
   --font-h2: 600 20px/28px var(--font-family);
   --font-body: 400 14px/20px var(--font-family);
