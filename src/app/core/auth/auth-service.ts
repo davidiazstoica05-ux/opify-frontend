@@ -78,6 +78,15 @@ export class AuthService {
     this.router.navigate(['/login']);
   }
 
+  /**
+   * Tras editar el perfil (U9): guarda el usuario nuevo para que el menú lateral lo pinte
+   * y sobreviva a una recarga. No toca el token: el username y el rol no cambian.
+   */
+  actualizarUsuario(usuario: UsuarioResponse): void {
+    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+    this._usuario.set(usuario);
+  }
+
   /** Página de inicio de cada rol: a donde se va tras el login o si se entra donde no toca. */
   rutaInicio(rol: Rol | null = this.rol()): string {
     return rol === 'ADMIN' ? '/admin/panel' : '/app/inicio';
