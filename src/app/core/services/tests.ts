@@ -7,6 +7,7 @@ import {
   PageParams,
   PageResponse,
   TestDetalleResponse,
+  TestRequest,
   TestResumenResponse,
 } from '../models';
 
@@ -17,7 +18,7 @@ export interface TestFiltros extends PageParams {
   etiqueta?: number | null;
 }
 
-/** Llamadas a la API de tests para el catálogo (U2) y la ficha (U3). */
+/** Llamadas a la API de tests: catálogo (U2, A2), ficha (U3, A3) y gestión del admin (A4, A5). */
 @Injectable({ providedIn: 'root' })
 export class Tests {
   private readonly http = inject(HttpClient);
@@ -37,6 +38,16 @@ export class Tests {
   /** GET /tests/{id} */
   findById(id: number): Observable<TestDetalleResponse> {
     return this.http.get<TestDetalleResponse>(`${this.url}/${id}`);
+  }
+
+  /** A4 (crear). El back responde 201 con la ficha del test ya guardado. */
+  crear(test: TestRequest): Observable<TestDetalleResponse> {
+    return this.http.post<TestDetalleResponse>(this.url, test);
+  }
+
+  /** A4 (editar). 409 si ya se ha hecho y se cambian preguntas, puntuaciones, penalización o tiempo. */
+  actualizar(id: number, test: TestRequest): Observable<TestDetalleResponse> {
+    return this.http.put<TestDetalleResponse>(`${this.url}/${id}`, test);
   }
 
   /**

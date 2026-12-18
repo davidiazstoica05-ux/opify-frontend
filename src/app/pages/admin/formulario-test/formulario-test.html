@@ -1,0 +1,157 @@
+<section class="formulario">
+  <a routerLink="..">← Cancelar</a>
+  <h1>{{ id() ? 'Editar test' : 'Nuevo test' }}</h1>
+
+  <form class="formulario__form" [formGroup]="form" (ngSubmit)="guardar()">
+    <!-- ---------- Datos ---------- -->
+    <fieldset class="formulario__bloque">
+      <legend>Datos</legend>
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre" />
+        <app-error-campo [control]="form.controls.nombre" />
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción (opcional)</label>
+        <textarea id="descripcion" formControlName="descripcion"></textarea>
+        <app-error-campo [control]="form.controls.descripcion" />
+      </div>
+
+      <div class="formulario__fila">
+        <div class="campo">
+          <label for="tiempo">Tiempo límite en minutos (vacío = sin límite)</label>
+          <input id="tiempo" type="number" min="1" formControlName="tiempoLimiteMin" />
+          <app-error-campo [control]="form.controls.tiempoLimiteMin" />
+        </div>
+
+        <div class="campo">
+          <label for="penalizacion">Penalización por fallo</label>
+          <select id="penalizacion" formControlName="penalizacionFallo">
+            @for (opcion of penalizaciones; track opcion.valor) {
+              <option [value]="opcion.valor">{{ opcion.texto }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <label class="formulario__casilla">
+        <input type="checkbox" formControlName="publicado" />
+        Publicado (visible para los usuarios)
+      </label>
+    </fieldset>
+
+    <!-- ---------- Etiquetas ---------- -->
+    <fieldset class="formulario__bloque">
+      <legend>Etiquetas</legend>
+      <div class="formulario__etiquetas">
+        @for (etiqueta of etiquetas(); track etiqueta.id) {
+          <label class="formulario__casilla">
+            <input
+              type="checkbox"
+              [checked]="tieneEtiqueta(etiqueta.id)"
+              (change)="alternarEtiqueta(etiqueta.id, $any($event.target).checked)"
+            />
+            <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+              etiqueta.nombre
+            }}</span>
+          </label>
+        } @empty {
+          <p class="texto-secundario">No hay etiquetas creadas.</p>
+        }
+      </div>
+    </fieldset>
+
+    <!-- ---------- Preguntas del test ---------- -->
+    <fieldset class="formulario__bloque" formArrayName="preguntas">
+      <legend>Preguntas del test ({{ form.controls.preguntas.length }})</legend>
+
+      @if (form.controls.preguntas.length === 0) {
+        <p class="texto-secundario">Añade preguntas desde el banco de abajo.</p>
+      } @else {
+        <ol class="formulario__preguntas">
+          @for (pregunta of form.controls.preguntas.controls; track pregunta; let i = $index) {
+            <li class="formulario__pregunta" [formGroupName]="i">
+              <span class="formulario__enunciado">{{ pregunta.controls.enunciado.value }}</span>
+              <div class="campo formulario__puntuacion">
+                <input
+                  type="number"
+                  step="0.25"
+                  min="0.25"
+                  formControlName="puntuacion"
+                  aria-label="Puntuación de la pregunta"
+                />
+                <app-error-campo [control]="pregunta.controls.puntuacion" />
+              </div>
+              <div class="formulario__acciones">
+                <button
+                  type="button"
+                  class="btn btn--fantasma"
+                  [disabled]="i === 0"
+                  aria-label="Subir"
+                  (click)="mover(i, -1)"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--fantasma"
+                  [disabled]="i === form.controls.preguntas.length - 1"
+                  aria-label="Bajar"
+                  (click)="mover(i, 1)"
+                >
+                  ↓
+                </button>
+                <button type="button" class="btn btn--fantasma" (click)="quitarPregunta(i)">
+                  Quitar
+                </button>
+              </div>
+            </li>
+          }
+        </ol>
+      }
+    </fieldset>
+
+    <!-- ---------- Banco (selector) ---------- -->
+    <fieldset class="formulario__bloque">
+      <legend>Banco de preguntas</legend>
+
+      <div class="formulario__buscador campo">
+        <input
+          #caja
+          type="search"
+          placeholder="Buscar por enunciado"
+          aria-label="Buscar en el banco por enunciado"
+          (keydown.enter)="$event.preventDefault(); buscarEnBanco(caja.value)"
+        />
+        <button type="button" class="btn btn--secundario" (click)="buscarEnBanco(caja.value)">
+          Buscar
+        </button>
+      </div>
+
+      @if (banco(); as b) {
+        <ul class="formulario__banco">
+          @for (pregunta of b.content; track pregunta.id) {
+            <li>
+              <span>{{ pregunta.enunciado }}</span>
+              <button
+                type="button"
+                class="btn btn--secundario"
+                [disabled]="estaEnElTest(pregunta.id)"
+                (click)="anadirPregunta(pregunta)"
+              >
+                {{ estaEnElTest(pregunta.id) ? 'Añadida' : 'Añadir' }}
+              </button>
+            </li>
+          }
+        </ul>
+        <app-paginador [pagina]="b" etiqueta="preguntas" (cambioPagina)="cargarBanco($event)" />
+      }
+    </fieldset>
+
+    <div>
+      <button type="submit" class="btn btn--primario">Guardar</button>
+    </div>
+  </form>
+</section>

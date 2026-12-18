@@ -117,7 +117,12 @@ export const routes: Routes = [
           import('./pages/admin/tests-admin/tests-admin').then((m) => m.TestsAdmin),
         data: { pantalla: 'A2 · Tests' },
       },
-      { path: 'tests/nuevo', loadComponent: pendiente, data: { pantalla: 'A4 · Crear test' } },
+      {
+        path: 'tests/nuevo',
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
+        data: { pantalla: 'A4 · Crear test' },
+      },
       {
         path: 'tests/:id',
         loadComponent: () =>
@@ -128,7 +133,8 @@ export const routes: Routes = [
       },
       {
         path: 'tests/:id/editar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
         data: { pantalla: 'A4 · Editar test' },
       },
 
