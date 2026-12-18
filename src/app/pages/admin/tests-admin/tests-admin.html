@@ -61,6 +61,9 @@
             <td class="tests-admin__acciones">
               <a class="btn btn--fantasma" [routerLink]="[test.id]">Ver</a>
               <a class="btn btn--fantasma" [routerLink]="[test.id, 'editar']">Editar</a>
+              <button type="button" class="btn btn--peligro" (click)="borrar(test)">
+                Eliminar
+              </button>
             </td>
           </tr>
         }

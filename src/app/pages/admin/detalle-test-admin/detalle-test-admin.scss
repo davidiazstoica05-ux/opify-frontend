@@ -11,6 +11,11 @@
     gap: var(--space-4);
   }
 
+  &__acciones {
+    display: flex;
+    gap: var(--space-2);
+  }
+
   &__titulo {
     display: flex;
     align-items: center;

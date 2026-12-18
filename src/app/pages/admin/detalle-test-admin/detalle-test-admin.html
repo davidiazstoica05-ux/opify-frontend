@@ -11,7 +11,10 @@
           <span class="badge badge--gris">Borrador</span>
         }
       </div>
-      <a class="btn btn--primario" routerLink="editar">Editar</a>
+      <div class="detalle__acciones">
+        <button type="button" class="btn btn--peligro" (click)="borrar(t)">Eliminar</button>
+        <a class="btn btn--primario" routerLink="editar">Editar</a>
+      </div>
     </header>
 
     @if (t.etiquetas.length) {

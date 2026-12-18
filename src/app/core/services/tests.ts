@@ -50,6 +50,11 @@ export class Tests {
     return this.http.put<TestDetalleResponse>(`${this.url}/${id}`, test);
   }
 
+  /** A5. 204 sin cuerpo, o 409 si alguien ya lo ha hecho (entonces hay que despublicarlo). */
+  borrar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
   /**
    * GET /etiquetas, para el filtro del catálogo.
    * Va aquí para no crear el service de etiquetas, que es de la HU-12.
