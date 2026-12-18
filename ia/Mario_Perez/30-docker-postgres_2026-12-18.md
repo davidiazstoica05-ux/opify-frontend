@@ -29,3 +29,11 @@ El front solo se puede probar con el `docker-compose.yml` del back, porque nginx
 **Asistente:** Con `docker compose up --build` en el back: el login carga en `http://localhost`,
 recargar en `/login` no da 404 y el login responde "usuario o contraseña incorrectos", así que el
 proxy `/api` llega al back.
+
+---
+
+## Continuación: prueba completa con datos iniciales
+
+**Asistente:** Con la carga inicial del back (paso 2) se prueba la app completa en Docker desde el
+navegador: login de `admin` y `user`, 4 tests y 32 preguntas, un test completo que aparece en el
+historial y recarga en `/app/tests` sin 404. Tras `docker compose down` y `up`, no se duplica nada.
