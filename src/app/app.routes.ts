@@ -107,16 +107,35 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'panel' },
       {
         path: 'panel',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/panel-admin/panel-admin').then((m) => m.PanelAdmin),
         data: { pantalla: 'A1 · Panel de administración' },
       },
 
-      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'A2 · Tests' } },
-      { path: 'tests/nuevo', loadComponent: pendiente, data: { pantalla: 'A4 · Crear test' } },
-      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'A3 · Detalle de test' } },
+      {
+        path: 'tests',
+        loadComponent: () =>
+          import('./pages/admin/tests-admin/tests-admin').then((m) => m.TestsAdmin),
+        data: { pantalla: 'A2 · Tests' },
+      },
+      {
+        path: 'tests/nuevo',
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
+        data: { pantalla: 'A4 · Crear test' },
+      },
+      {
+        path: 'tests/:id',
+        loadComponent: () =>
+          import('./pages/admin/detalle-test-admin/detalle-test-admin').then(
+            (m) => m.DetalleTestAdmin,
+          ),
+        data: { pantalla: 'A3 · Detalle de test' },
+      },
       {
         path: 'tests/:id/editar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
         data: { pantalla: 'A4 · Editar test' },
       },
 

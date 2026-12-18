@@ -1,0 +1,85 @@
+<section class="detalle">
+  <a routerLink="..">← Volver a tests</a>
+
+  @if (test(); as t) {
+    <header class="detalle__cabecera">
+      <div class="detalle__titulo">
+        <h1>{{ t.nombre }}</h1>
+        @if (t.publicado) {
+          <span class="badge badge--verde">Publicado</span>
+        } @else {
+          <span class="badge badge--gris">Borrador</span>
+        }
+      </div>
+      <div class="detalle__acciones">
+        <button type="button" class="btn btn--peligro" (click)="borrar(t)">Eliminar</button>
+        <a class="btn btn--primario" routerLink="editar">Editar</a>
+      </div>
+    </header>
+
+    @if (t.etiquetas.length) {
+      <div class="detalle__etiquetas">
+        @for (etiqueta of t.etiquetas; track etiqueta.id) {
+          <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+            etiqueta.nombre
+          }}</span>
+        }
+      </div>
+    }
+
+    @if (t.descripcion) {
+      <p>{{ t.descripcion }}</p>
+    }
+
+    <dl class="detalle__datos">
+      <div>
+        <dt>Tiempo</dt>
+        <dd>{{ t.tiempoLimiteMin ? t.tiempoLimiteMin + ' min' : 'Sin límite' }}</dd>
+      </div>
+      <div>
+        <dt>Puntuación máxima</dt>
+        <dd>{{ t.puntuacionMaxima }}</dd>
+      </div>
+      <div>
+        <dt>Penalización</dt>
+        <dd>{{ penalizaciones[t.penalizacionFallo] }}</dd>
+      </div>
+      <div>
+        <dt>Creado</dt>
+        <dd>
+          {{ t.fechaCreacion | date: 'dd/MM/yyyy' }}{{ t.creadoPor ? ' por ' + t.creadoPor : '' }}
+        </dd>
+      </div>
+      @if (t.fechaActualizacion) {
+        <div>
+          <dt>Última edición</dt>
+          <dd>{{ t.fechaActualizacion | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+      }
+    </dl>
+
+    <h2>Preguntas ({{ t.preguntas.length }})</h2>
+    <table class="detalle__tabla">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Enunciado</th>
+          <th>Puntuación</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pregunta of t.preguntas; track pregunta.preguntaId) {
+          <tr>
+            <td>{{ pregunta.orden }}</td>
+            <td>
+              <a [routerLink]="['/admin/preguntas', pregunta.preguntaId]">{{
+                pregunta.enunciado
+              }}</a>
+            </td>
+            <td>{{ pregunta.puntuacion }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
