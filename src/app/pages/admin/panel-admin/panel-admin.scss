@@ -18,6 +18,12 @@
     gap: var(--space-4);
   }
 
+  // Chart.js se adapta al tamaño de este contenedor: necesita una altura fija
+  &__lienzo {
+    position: relative;
+    height: 280px;
+  }
+
   &__listas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));

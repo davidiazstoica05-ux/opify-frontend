@@ -36,6 +36,20 @@
       </article>
     </div>
 
+    <article class="tarjeta">
+      <h2 class="tarjeta__titulo">Realizaciones de los últimos 14 días</h2>
+      <div class="panel__lienzo">
+        <canvas
+          baseChart
+          type="line"
+          role="img"
+          [attr.aria-label]="textoGrafica()"
+          [data]="grafica()"
+          [options]="opcionesGrafica"
+        ></canvas>
+      </div>
+    </article>
+
     <div class="panel__listas">
       <article class="tarjeta">
         <h2 class="tarjeta__titulo">Tests más realizados este mes</h2>
