@@ -107,7 +107,8 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'panel' },
       {
         path: 'panel',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/panel-admin/panel-admin').then((m) => m.PanelAdmin),
         data: { pantalla: 'A1 · Panel de administración' },
       },
 
