@@ -35,6 +35,45 @@
         </p>
       </article>
     </div>
+
+    <div class="panel__listas">
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Tests más realizados este mes</h2>
+        @if (r.testsMasRealizados.length) {
+          <ol class="panel__lista">
+            @for (test of r.testsMasRealizados; track test.testId) {
+              <li>
+                <span>{{ test.nombre }}</span>
+                <span class="texto-secundario">
+                  {{ test.total }} {{ test.total === 1 ? 'realización' : 'realizaciones' }}
+                </span>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="texto-secundario">Este mes todavía no se ha realizado ningún test.</p>
+        }
+      </article>
+
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Últimos usuarios</h2>
+        @if (r.ultimosUsuarios.length) {
+          <ul class="panel__lista">
+            @for (u of r.ultimosUsuarios; track u.id) {
+              <li>
+                <div class="panel__usuario">
+                  <span>{{ u.nombre }} {{ u.apellidos }}</span>
+                  <span class="texto-secundario">{{ u.email }}</span>
+                </div>
+                <span class="texto-secundario">{{ u.fechaAlta | date: 'dd/MM/yyyy' }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="texto-secundario">Todavía no hay usuarios.</p>
+        }
+      </article>
+    </div>
   } @else if (fallo()) {
     <div class="panel__error">
       <p class="texto-secundario">No se ha podido cargar el resumen.</p>

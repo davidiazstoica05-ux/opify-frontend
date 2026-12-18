@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideDynamicIcon } from '@lucide/angular';
@@ -14,7 +14,7 @@ const NO_SON_GESTION = ['/admin/panel', '/admin/perfil'];
 /** A1: panel de administración, la pantalla de entrada del ADMIN. */
 @Component({
   selector: 'app-panel-admin',
-  imports: [DecimalPipe, RouterLink, LucideDynamicIcon],
+  imports: [DatePipe, DecimalPipe, RouterLink, LucideDynamicIcon],
   templateUrl: './panel-admin.html',
   styleUrl: './panel-admin.scss',
 })
