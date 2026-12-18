@@ -1,0 +1,61 @@
+<section class="panel">
+  <header class="panel__cabecera">
+    <h1>Panel de administración</h1>
+    <p class="texto-secundario">Resumen de la actividad de opify</p>
+  </header>
+
+  @if (resumen(); as r) {
+    <div class="panel__cifras">
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Usuarios</h2>
+        <p class="tarjeta__cifra">{{ r.totalUsuarios }}</p>
+        <p class="texto-secundario">{{ r.usuariosNuevosMes }} nuevos este mes</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Tests</h2>
+        <p class="tarjeta__cifra">{{ r.totalTests }}</p>
+        <p class="texto-secundario">
+          {{ r.testsPublicados }} publicados · {{ borradores() }} borradores
+        </p>
+      </article>
+
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Preguntas</h2>
+        <p class="tarjeta__cifra">{{ r.totalPreguntas }}</p>
+        <p class="texto-secundario">{{ r.mediaOpciones | number: '1.0-2' }} opciones de media</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Realizaciones del mes</h2>
+        <p class="tarjeta__cifra">{{ r.realizacionesMes }}</p>
+        <p class="texto-secundario">
+          {{ r.totalRealizaciones }} en total · Nota media:
+          {{ r.notaMediaMes === null ? '—' : (r.notaMediaMes | number: '1.1-2') }}
+        </p>
+      </article>
+    </div>
+  } @else if (fallo()) {
+    <div class="panel__error">
+      <p class="texto-secundario">No se ha podido cargar el resumen.</p>
+      <button type="button" class="btn btn--secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+
+  <!-- Fuera del @if: se puede entrar a las gestiones aunque el resumen falle -->
+  <nav class="panel__accesos" aria-labelledby="titulo-accesos">
+    <h2 id="titulo-accesos">Gestión</h2>
+    <ul>
+      @for (item of accesos; track item.ruta) {
+        <li>
+          <a class="btn btn--secundario" [routerLink]="item.ruta">
+            <svg [lucideIcon]="item.icono" [size]="18"></svg>
+            <span>{{ item.texto }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</section>

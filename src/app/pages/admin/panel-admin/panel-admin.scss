@@ -1,0 +1,60 @@
+// Pantalla A1 · Panel de administración.
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  // Tantas columnas como quepan: en pantallas estrechas bajan solas.
+  &__cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  &__accesos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  &__titulo {
+    font: var(--font-h3);
+  }
+
+  &__cifra {
+    font: var(--font-display);
+  }
+}
