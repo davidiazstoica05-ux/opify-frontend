@@ -5,6 +5,6 @@
  */
 export const environment = {
   production: true,
-  // TODO: poner la URL real cuando despleguemos la API.
-  apiUrl: 'https://api.opify.example.com',
+  // Ruta relativa: nginx reenvía /api/... al back (ver nginx.conf), así no hay CORS
+  apiUrl: '/api',
 };
