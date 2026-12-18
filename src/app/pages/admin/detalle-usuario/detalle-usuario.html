@@ -1,0 +1,43 @@
+<section class="detalle">
+  <a routerLink="..">← Volver a usuarios</a>
+
+  @if (usuario(); as u) {
+    <header class="detalle__cabecera">
+      <div class="detalle__titulo">
+        <h1>{{ u.nombre }} {{ u.apellidos }}</h1>
+        @if (u.activo) {
+          <span class="badge badge--verde">Activo</span>
+        } @else {
+          <span class="badge badge--rojo">De baja</span>
+        }
+      </div>
+      <div class="detalle__acciones">
+        <button type="button" class="btn btn--peligro" (click)="borrar(u)">Eliminar</button>
+        <a class="btn btn--primario" routerLink="editar">Editar</a>
+      </div>
+    </header>
+
+    <dl class="detalle__datos">
+      <div>
+        <dt>Usuario</dt>
+        <dd>{{ u.username }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ u.email }}</dd>
+      </div>
+      <div>
+        <dt>Rol</dt>
+        <dd>{{ u.rol === 'ADMIN' ? 'Administrador' : 'Usuario' }}</dd>
+      </div>
+      <div>
+        <dt>Alta</dt>
+        <dd>{{ u.fechaAlta | date: 'dd/MM/yyyy' }}</dd>
+      </div>
+      <div>
+        <dt>Último acceso</dt>
+        <dd>{{ u.ultimoAcceso ? (u.ultimoAcceso | date: 'dd/MM/yyyy HH:mm') : 'Nunca' }}</dd>
+      </div>
+    </dl>
+  }
+</section>

@@ -1,0 +1,58 @@
+<section class="formulario">
+  <a routerLink="..">← Cancelar</a>
+  <h1>{{ id() ? 'Editar usuario' : 'Nuevo usuario' }}</h1>
+
+  <form class="formulario__form" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="formulario__fila">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre" />
+        <app-error-campo [control]="form.controls.nombre" />
+      </div>
+      <div class="campo">
+        <label for="apellidos">Apellidos (opcional)</label>
+        <input id="apellidos" type="text" formControlName="apellidos" />
+        <app-error-campo [control]="form.controls.apellidos" />
+      </div>
+    </div>
+
+    <div class="formulario__fila">
+      <div class="campo">
+        <label for="username">Nombre de usuario</label>
+        <input id="username" type="text" autocomplete="off" formControlName="username" />
+        <app-error-campo [control]="form.controls.username" />
+      </div>
+      <div class="campo">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="off" formControlName="email" />
+        <app-error-campo [control]="form.controls.email" />
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="password">
+        {{ id() ? 'Nueva contraseña (vacía = no se cambia)' : 'Contraseña (mínimo 8 caracteres)' }}
+      </label>
+      <input id="password" type="password" autocomplete="new-password" formControlName="password" />
+      <app-error-campo [control]="form.controls.password" />
+    </div>
+
+    <div class="formulario__fila">
+      <div class="campo">
+        <label for="rol">Rol</label>
+        <select id="rol" formControlName="rol">
+          <option value="USER">Usuario</option>
+          <option value="ADMIN">Administrador</option>
+        </select>
+      </div>
+      <label class="formulario__casilla">
+        <input type="checkbox" formControlName="activo" />
+        Cuenta activa (si no, no puede iniciar sesión)
+      </label>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn--primario">Guardar</button>
+    </div>
+  </form>
+</section>
