@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+  import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { invitadoGuard } from './core/guards/invitado-guard';
 import { roleGuard } from './core/guards/role-guard';
@@ -51,8 +51,18 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
       { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
-      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'U2 · Catálogo de tests' } },
-      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'U3 · Detalle de test' } },
+      {
+        path: 'tests',
+        loadComponent: () =>
+          import('./pages/user/catalogo-tests/catalogo-tests').then((m) => m.CatalogoTests),
+        data: { pantalla: 'U2 · Catálogo de tests' },
+      },
+      {
+        path: 'tests/:id',
+        loadComponent: () =>
+          import('./pages/user/detalle-test/detalle-test').then((m) => m.DetalleTest),
+        data: { pantalla: 'U3 · Detalle de test' },
+      },
       {
         path: 'tests/:id/realizar',
         loadComponent: () =>
@@ -61,7 +71,10 @@ export const routes: Routes = [
       },
       {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/user/mis-realizaciones/mis-realizaciones').then(
+            (m) => m.MisRealizaciones,
+          ),
         data: { pantalla: 'U6 · Mis realizaciones' },
       },
       {
@@ -76,7 +89,11 @@ export const routes: Routes = [
           import('./pages/user/mis-favoritos/mis-favoritos').then((m) => m.MisFavoritos),
         data: { pantalla: 'U11 · Mis favoritos' },
       },
-      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'U9 · Mi perfil' } },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
+        data: { pantalla: 'U9 · Mi perfil' },
+      },
     ],
   },
 
@@ -131,7 +148,10 @@ export const routes: Routes = [
       { path: 'etiquetas', loadComponent: pendiente, data: { pantalla: 'A10 · Etiquetas' } },
       {
         path: 'realizaciones',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/realizaciones-admin/realizaciones-admin').then(
+            (m) => m.RealizacionesAdmin,
+          ),
         data: { pantalla: 'A12 · Realizaciones' },
       },
 
@@ -152,8 +172,12 @@ export const routes: Routes = [
         data: { pantalla: 'A16 · Editar usuario' },
       },
 
-      // "Mi perfil" del menú de admin (el Figma no tiene pantalla A propia: se decide en la HU-03)
-      { path: 'perfil', loadComponent: pendiente, data: { pantalla: 'Mi perfil (admin)' } },
+      // "Mi perfil" del admin: reutiliza U9 (el Figma no tiene pantalla A propia), sin la baja de la cuenta
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
+        data: { pantalla: 'Mi perfil (admin)' },
+      },
     ],
   },
 

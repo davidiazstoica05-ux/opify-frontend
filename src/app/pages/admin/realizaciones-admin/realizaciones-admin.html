@@ -1,0 +1,75 @@
+<section class="realizaciones">
+  <header class="realizaciones__cabecera">
+    <h1>Realizaciones</h1>
+  </header>
+
+  <!-- Filtros opcionales: se aplican con Enter o con el botón. Vacío = sin filtrar. -->
+  <div class="realizaciones__filtros">
+    <div class="campo">
+      <label for="filtro-usuario">Id de usuario</label>
+      <input
+        #usuario
+        id="filtro-usuario"
+        type="number"
+        min="1"
+        placeholder="Todos"
+        (keyup.enter)="filtrar(usuario.value, test.value)"
+      />
+    </div>
+    <div class="campo">
+      <label for="filtro-test">Id de test</label>
+      <input
+        #test
+        id="filtro-test"
+        type="number"
+        min="1"
+        placeholder="Todos"
+        (keyup.enter)="filtrar(usuario.value, test.value)"
+      />
+    </div>
+    <button type="button" class="btn btn--secundario" (click)="filtrar(usuario.value, test.value)">
+      Filtrar
+    </button>
+  </div>
+
+  @if (pagina(); as p) {
+    @if (p.totalElements > 0) {
+      <table class="realizaciones__tabla">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Test</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Nota</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of p.content; track r.id) {
+            <tr>
+              <td>{{ r.username }}</td>
+              <td>{{ r.testNombre }}</td>
+              <td>{{ r.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.badge--verde]="r.estado === 'FINALIZADA'"
+                  [class.badge--naranja]="r.estado === 'EN_CURSO'"
+                >
+                  {{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}
+                </span>
+              </td>
+              <td>{{ r.estado === 'FINALIZADA' ? (r.nota | number: '1.1-1') : '—' }}</td>
+              <td class="realizaciones__acciones">
+                <button type="button" class="btn btn--peligro" (click)="borrar(r)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    <app-paginador [pagina]="p" etiqueta="realizaciones" (cambioPagina)="cargar($event)" />
+  }
+</section>
