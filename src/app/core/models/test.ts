@@ -13,6 +13,8 @@ export interface TestResumenResponse {
   publicado: boolean;
   fechaCreacion: string;
   etiquetas: EtiquetaResponse[];
+  /** Si el usuario actual lo tiene en favoritos (corazón). */
+  favorito: boolean;
 }
 
 /** Pregunta dentro de un test, sin respuestas (para no revelar las correctas). */
@@ -37,6 +39,8 @@ export interface TestDetalleResponse {
   puntuacionMaxima: number;
   etiquetas: EtiquetaResponse[];
   preguntas: TestPreguntaResponse[];
+  /** Si el usuario actual lo tiene en favoritos (corazón). */
+  favorito: boolean;
 }
 
 /** El orden de las preguntas es el de la lista. */

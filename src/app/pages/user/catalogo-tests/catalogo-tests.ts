@@ -4,12 +4,13 @@ import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { EtiquetaResponse, PageResponse, TestResumenResponse } from '../../../core/models';
 import { Tests } from '../../../core/services/tests';
+import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
 import { Paginador } from '../../../shared/paginador/paginador';
 
 /** U2: catálogo de tests con buscador, filtro por etiqueta y paginador. */
 @Component({
   selector: 'app-catalogo-tests',
-  imports: [RouterLink, Paginador],
+  imports: [RouterLink, Paginador, BotonFavorito],
   templateUrl: './catalogo-tests.html',
   styleUrl: './catalogo-tests.scss',
 })
