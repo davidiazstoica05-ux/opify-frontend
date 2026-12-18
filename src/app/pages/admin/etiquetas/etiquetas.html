@@ -1,7 +1,7 @@
 <section class="etiquetas">
   <h1>Etiquetas</h1>
 
-  <form class="etiquetas__form" [formGroup]="form" (ngSubmit)="guardar()">
+  <form class="etiquetas__form" [formGroup]="form" (ngSubmit)="crear()">
     <div class="campo">
       <label for="nombre">Nombre</label>
       <input id="nombre" type="text" formControlName="nombre" maxlength="40" />
@@ -10,11 +10,7 @@
 
     <div class="campo">
       <label for="color">Color</label>
-      <select id="color" formControlName="color">
-        @for (color of colores; track color) {
-          <option [value]="color">{{ color.toLowerCase() }}</option>
-        }
-      </select>
+      <app-selector-color idBoton="color" formControlName="color" />
     </div>
 
     <span [class]="'badge badge--' + form.controls.color.value.toLowerCase()">
@@ -23,11 +19,9 @@
 
     <div class="etiquetas__botones">
       <button type="submit" class="btn btn--primario">
-        {{ editando() ? 'Guardar cambios' : 'Crear etiqueta' }}
+        <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+        Crear etiqueta
       </button>
-      @if (editando()) {
-        <button type="button" class="btn btn--secundario" (click)="cancelar()">Cancelar</button>
-      }
     </div>
   </form>
 
@@ -40,18 +34,30 @@
     </thead>
     <tbody>
       @for (etiqueta of etiquetas(); track etiqueta.id) {
-        <tr [class.etiquetas__fila--editando]="editando()?.id === etiqueta.id">
+        <tr>
           <td>
             <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
               etiqueta.nombre
             }}</span>
           </td>
           <td class="etiquetas__acciones">
-            <button type="button" class="btn btn--fantasma" (click)="editar(etiqueta)">
-              Editar
+            <button
+              type="button"
+              class="btn-icono"
+              title="Editar"
+              [attr.aria-label]="'Editar ' + etiqueta.nombre"
+              (click)="editar(etiqueta)"
+            >
+              <svg lucidePencil [size]="16"></svg>
             </button>
-            <button type="button" class="btn btn--peligro" (click)="borrar(etiqueta)">
-              Eliminar
+            <button
+              type="button"
+              class="btn-icono btn-icono--peligro"
+              title="Eliminar"
+              [attr.aria-label]="'Eliminar ' + etiqueta.nombre"
+              (click)="borrar(etiqueta)"
+            >
+              <svg lucideTrash2 [size]="16"></svg>
             </button>
           </td>
         </tr>

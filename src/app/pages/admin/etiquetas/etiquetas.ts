@@ -1,18 +1,22 @@
-import { HttpErrorResponse } from '@angular/common/http';
+import { Dialog } from '@angular/cdk/dialog';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucidePencil, LucidePlus, LucideTrash2 } from '@lucide/angular';
 import { filter, switchMap } from 'rxjs';
 import { Avisos } from '../../../core/errores/avisos';
-import { aplicarErroresDeCampo, mensajeDeError } from '../../../core/errores/problem-details';
+import { mensajeDeError } from '../../../core/errores/problem-details';
 import { ColorEtiqueta, EtiquetaResponse } from '../../../core/models';
 import { Etiquetas } from '../../../core/services/etiquetas';
 import { ConfirmarBorrado } from '../../../shared/confirmar-borrado/confirmar-borrado';
 import { ErrorCampo } from '../../../shared/error-campo/error-campo';
+import { EditarEtiquetaDialog } from './editar-etiqueta-dialog';
+import { errorAlGuardar } from './error-al-guardar';
+import { SelectorColor } from './selector-color';
 
-/** A10: listado y formulario de etiquetas (crear y editar en la misma pantalla) y A11, el borrado. */
+/** A10: listado y alta de etiquetas (se editan en un modal) y A11, el borrado. */
 @Component({
   selector: 'app-etiquetas',
-  imports: [ReactiveFormsModule, ErrorCampo],
+  imports: [ReactiveFormsModule, ErrorCampo, SelectorColor, LucidePencil, LucidePlus, LucideTrash2],
   templateUrl: './etiquetas.html',
   styleUrl: './etiquetas.scss',
 })
@@ -20,11 +24,9 @@ export class EtiquetasAdmin implements OnInit {
   private readonly api = inject(Etiquetas);
   private readonly avisos = inject(Avisos);
   private readonly confirmar = inject(ConfirmarBorrado);
+  private readonly dialog = inject(Dialog);
 
-  readonly colores: ColorEtiqueta[] = ['VERDE', 'AZUL', 'TURQUESA', 'GRIS', 'NARANJA', 'ROJO'];
   readonly etiquetas = signal<EtiquetaResponse[]>([]);
-  /** La que se está editando; null = el formulario crea una nueva. */
-  readonly editando = signal<EtiquetaResponse | null>(null);
 
   // maxLength 40: el mismo límite que el @Size del EtiquetaRequest del back
   readonly form = inject(FormBuilder).nonNullable.group({
@@ -44,37 +46,30 @@ export class EtiquetasAdmin implements OnInit {
   }
 
   editar(etiqueta: EtiquetaResponse): void {
-    this.editando.set(etiqueta);
-    this.form.setValue({ nombre: etiqueta.nombre, color: etiqueta.color });
+    this.dialog
+      .open<boolean, EtiquetaResponse, EditarEtiquetaDialog>(EditarEtiquetaDialog, {
+        data: etiqueta,
+        width: '440px',
+        maxWidth: 'calc(100vw - 32px)',
+        ariaLabelledBy: 'editar-etiqueta-titulo',
+        autoFocus: '#editar-nombre',
+      })
+      .closed.pipe(filter(Boolean))
+      .subscribe(() => this.cargar());
   }
 
-  cancelar(): void {
-    this.editando.set(null);
-    this.form.reset();
-  }
-
-  guardar(): void {
+  crear(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    const actual = this.editando();
-    const datos = this.form.getRawValue();
-    const peticion = actual ? this.api.editar(actual.id, datos) : this.api.crear(datos);
-    peticion.subscribe({
+    this.api.crear(this.form.getRawValue()).subscribe({
       next: () => {
         this.avisos.mostrar('Etiqueta guardada', 'exito');
-        this.cancelar();
+        this.form.reset();
         this.cargar();
       },
-      error: (err) => {
-        // El único 409 al guardar es el nombre repetido: se muestra debajo del campo
-        if (err instanceof HttpErrorResponse && err.status === 409) {
-          this.form.controls.nombre.setErrors({ servidor: mensajeDeError(err) });
-        } else if (!aplicarErroresDeCampo(this.form, err)) {
-          this.avisos.mostrar(mensajeDeError(err), 'error');
-        }
-      },
+      error: (err) => errorAlGuardar(err, this.form, this.avisos),
     });
   }
 
@@ -92,9 +87,6 @@ export class EtiquetasAdmin implements OnInit {
       .subscribe({
         next: () => {
           this.avisos.mostrar('Etiqueta eliminada', 'exito');
-          if (this.editando()?.id === etiqueta.id) {
-            this.cancelar();
-          }
           this.cargar();
         },
         // 409 si está en uso: el back manda el motivo
