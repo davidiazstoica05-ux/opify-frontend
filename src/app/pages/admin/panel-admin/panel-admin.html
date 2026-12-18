@@ -1,0 +1,169 @@
+<section class="panel">
+  <header class="panel__cabecera">
+    <div class="panel__titulo">
+      <h1>Panel de administración</h1>
+      <p class="texto-secundario">Resumen de la actividad de la plataforma</p>
+    </div>
+    <div class="panel__acciones">
+      <a class="btn btn--secundario" routerLink="/admin/usuarios/nuevo">
+        <svg lucidePlus [size]="16"></svg>
+        Nuevo usuario
+      </a>
+      <a class="btn btn--primario" routerLink="/admin/tests/nuevo">
+        <svg lucidePlus [size]="16"></svg>
+        Nuevo test
+      </a>
+    </div>
+  </header>
+
+  @if (resumen(); as r) {
+    <div class="panel__cifras">
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Usuarios registrados</h2>
+          <span class="cifra__icono cifra__icono--primario">
+            <svg lucideUsers [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.totalUsuarios | number: '1.0-0' : 'es' }}</p>
+        <p class="cifra__detalle">+{{ r.usuariosNuevosMes | number: '1.0-0' : 'es' }} este mes</p>
+      </article>
+
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Tests</h2>
+          <span class="cifra__icono cifra__icono--info">
+            <svg lucideFileText [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.totalTests | number: '1.0-0' : 'es' }}</p>
+        <p class="cifra__detalle">
+          {{ r.testsPublicados }} publicados · {{ borradores() }} borradores
+        </p>
+      </article>
+
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Preguntas en el banco</h2>
+          <span class="cifra__icono cifra__icono--aviso">
+            <svg lucideCircleQuestionMark [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.totalPreguntas | number: '1.0-0' : 'es' }}</p>
+        <p class="cifra__detalle">
+          media de {{ r.mediaOpciones | number: '1.0-2' : 'es' }} respuestas
+        </p>
+      </article>
+
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Realizaciones (mes)</h2>
+          <span class="cifra__icono cifra__icono--exito">
+            <svg lucideClock [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.realizacionesMes | number: '1.0-0' : 'es' }}</p>
+        <p class="cifra__detalle">
+          nota media
+          {{ r.notaMediaMes === null ? '—' : (r.notaMediaMes | number: '1.1-2' : 'es') }}
+        </p>
+      </article>
+    </div>
+
+    <div class="panel__fila">
+      <article class="bloque">
+        <header>
+          <h2 class="bloque__titulo">Realizaciones por día</h2>
+          <p class="bloque__subtitulo">Últimos 14 días</p>
+        </header>
+        <div class="panel__lienzo">
+          <canvas
+            baseChart
+            type="line"
+            role="img"
+            [attr.aria-label]="textoGrafica()"
+            [data]="grafica()"
+            [options]="opcionesGrafica"
+          ></canvas>
+        </div>
+      </article>
+
+      <article class="bloque">
+        <header>
+          <h2 class="bloque__titulo">Tests más realizados</h2>
+          <p class="bloque__subtitulo">Este mes</p>
+        </header>
+        @if (r.testsMasRealizados.length) {
+          <ol class="panel__ranking">
+            @for (test of r.testsMasRealizados; track test.testId) {
+              <li>
+                <span>{{ test.nombre }}</span>
+                <span class="badge">{{ test.total | number: '1.0-0' : 'es' }}</span>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="texto-secundario">Este mes todavía no se ha realizado ningún test.</p>
+        }
+      </article>
+    </div>
+
+    <article class="bloque bloque--usuarios">
+      <header class="bloque__cabecera">
+        <h2 class="bloque__titulo">Últimos usuarios registrados</h2>
+        <a class="btn btn--fantasma" routerLink="/admin/usuarios">Ver todos</a>
+      </header>
+      @if (r.ultimosUsuarios.length) {
+        <div class="panel__tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th class="panel__col-email">Email</th>
+                <th class="panel__col-rol">Rol</th>
+                <th class="panel__col-alta">Alta</th>
+                <th class="panel__col-ver" aria-label="Acciones"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (u of r.ultimosUsuarios; track u.id) {
+                <tr>
+                  <td>{{ u.nombre }} {{ u.apellidos }}</td>
+                  <td>{{ u.email }}</td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.badge--azul]="u.rol === 'USER'"
+                      [class.badge--naranja]="u.rol === 'ADMIN'"
+                    >
+                      {{ u.rol === 'ADMIN' ? 'ADMIN' : 'USUARIO' }}
+                    </span>
+                  </td>
+                  <td>{{ u.fechaAlta | date: 'dd/MM/yyyy' }}</td>
+                  <td>
+                    <a
+                      class="btn-icono"
+                      [routerLink]="['/admin/usuarios', u.id]"
+                      [attr.aria-label]="'Ver a ' + u.nombre"
+                    >
+                      <svg lucideEye [size]="16"></svg>
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="texto-secundario">Todavía no hay usuarios.</p>
+      }
+    </article>
+  } @else if (fallo()) {
+    <div class="panel__error">
+      <p class="texto-secundario">No se ha podido cargar el resumen.</p>
+      <button type="button" class="btn btn--secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+</section>

@@ -1,0 +1,14 @@
+# Lo que Docker no copia al construir la imagen (node_modules se reinstala dentro con npm ci)
+node_modules/
+dist/
+.angular/
+.git/
+.github/
+.vscode/
+.idea/
+ia/
+*.md
+*.log
+# Los secretos nunca dentro de la imagen
+.env
+*.env
