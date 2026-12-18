@@ -111,9 +111,21 @@ export const routes: Routes = [
         data: { pantalla: 'A1 · Panel de administración' },
       },
 
-      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'A2 · Tests' } },
+      {
+        path: 'tests',
+        loadComponent: () =>
+          import('./pages/admin/tests-admin/tests-admin').then((m) => m.TestsAdmin),
+        data: { pantalla: 'A2 · Tests' },
+      },
       { path: 'tests/nuevo', loadComponent: pendiente, data: { pantalla: 'A4 · Crear test' } },
-      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'A3 · Detalle de test' } },
+      {
+        path: 'tests/:id',
+        loadComponent: () =>
+          import('./pages/admin/detalle-test-admin/detalle-test-admin').then(
+            (m) => m.DetalleTestAdmin,
+          ),
+        data: { pantalla: 'A3 · Detalle de test' },
+      },
       {
         path: 'tests/:id/editar',
         loadComponent: pendiente,

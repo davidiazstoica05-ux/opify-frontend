@@ -1,0 +1,72 @@
+<section class="tests-admin">
+  <header class="tests-admin__cabecera">
+    <h1>Tests</h1>
+    <a class="btn btn--primario" routerLink="nuevo">Nuevo test</a>
+  </header>
+
+  <div class="tests-admin__filtros">
+    <div class="tests-admin__buscador campo">
+      <input
+        #caja
+        type="search"
+        placeholder="Buscar por nombre o descripción"
+        aria-label="Buscar por nombre o descripción"
+        (keyup.enter)="buscar(caja.value)"
+      />
+      <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
+    </div>
+
+    <div class="campo tests-admin__etiqueta">
+      <select #filtro aria-label="Filtrar por etiqueta" (change)="filtrarPorEtiqueta(filtro.value)">
+        <option value="">Todas las etiquetas</option>
+        @for (etiqueta of etiquetas(); track etiqueta.id) {
+          <option [value]="etiqueta.id">{{ etiqueta.nombre }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (pagina(); as p) {
+    <table class="tests-admin__tabla">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Etiquetas</th>
+          <th>Preguntas</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (test of p.content; track test.id) {
+          <tr>
+            <td>{{ test.nombre }}</td>
+            <td>
+              <div class="tests-admin__etiquetas">
+                @for (etiqueta of test.etiquetas; track etiqueta.id) {
+                  <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                    etiqueta.nombre
+                  }}</span>
+                }
+              </div>
+            </td>
+            <td>{{ test.numPreguntas }}</td>
+            <td>
+              @if (test.publicado) {
+                <span class="badge badge--verde">Publicado</span>
+              } @else {
+                <span class="badge badge--gris">Borrador</span>
+              }
+            </td>
+            <td class="tests-admin__acciones">
+              <a class="btn btn--fantasma" [routerLink]="[test.id]">Ver</a>
+              <a class="btn btn--fantasma" [routerLink]="[test.id, 'editar']">Editar</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <app-paginador [pagina]="p" etiqueta="tests" (cambioPagina)="cargar($event)" />
+  }
+</section>
