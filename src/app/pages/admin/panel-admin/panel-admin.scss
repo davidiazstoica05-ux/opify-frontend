@@ -1,61 +1,135 @@
-// Pantalla A1 · Panel de administración.
+// Pantalla A1 · Panel de administración. Medidas del Figma (nodo 12:948).
 
 .panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 
+  // Botones con las esquinas de A1 (8px)
+  .btn,
+  .btn-icono {
+    border-radius: 8px;
+  }
+
   &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  &__titulo {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
   }
 
-  // Tantas columnas como quepan: en pantallas estrechas bajan solas.
+  &__acciones {
+    display: flex;
+    gap: var(--space-3);
+  }
+
   &__cifras {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
+  }
+
+  // Gráfica que se estira y ranking de 360px
+  &__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 1100px) {
+    &__cifras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__fila {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   // Chart.js se adapta al tamaño de este contenedor: necesita una altura fija
   &__lienzo {
     position: relative;
-    height: 280px;
+    height: 210px; // 200px de dibujo más el margen de los puntos
   }
 
-  &__listas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    align-items: start;
+  &__ranking {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-4);
-  }
-
-  // Filas con el texto a la izquierda y el dato a la derecha.
-  &__lista {
     margin: 0;
     padding: 0;
     list-style: none;
 
     li {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: var(--space-3);
-      padding: var(--space-3) 0;
-      border-bottom: 1px solid var(--color-border);
-
-      &:last-child {
-        border-bottom: none;
-      }
+      padding: var(--space-2) 0;
+      overflow-wrap: anywhere;
     }
   }
 
-  &__usuario {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow-wrap: anywhere;
+  &__tabla {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px var(--space-2);
+      text-align: left;
+
+      &:first-child {
+        padding-left: 20px;
+      }
+
+      &:last-child {
+        padding-right: 20px;
+      }
+    }
+
+    th {
+      padding-block: var(--space-3);
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      font: var(--font-caption);
+      text-transform: uppercase;
+    }
+
+    tr:not(:last-child) td,
+    thead th {
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  // Anchos de columna del Figma (cada uno con sus 16px de separación)
+  &__col-email {
+    width: 236px;
+  }
+
+  &__col-rol {
+    width: 106px;
+  }
+
+  &__col-alta {
+    width: 116px;
+  }
+
+  &__col-ver {
+    width: 68px;
   }
 
   &__error {
@@ -64,37 +138,97 @@
     align-items: flex-start;
     gap: var(--space-3);
   }
+}
 
-  &__accesos {
+// Tarjetas blancas de A1: las cuatro cifras y los bloques de debajo
+.cifra,
+.bloque {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.cifra {
+  gap: var(--space-3);
+  padding: 20px;
+
+  &__cabecera {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
 
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    h2 {
+      font: var(--font-label);
+      color: var(--color-text-muted);
     }
+  }
+
+  &__icono {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+
+    &--primario {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    &--info {
+      background: var(--color-info-soft);
+      color: var(--color-info);
+    }
+
+    &--aviso {
+      background: var(--color-warning-soft);
+      color: var(--color-warning);
+    }
+
+    &--exito {
+      background: var(--color-success-soft);
+      color: var(--color-success);
+    }
+  }
+
+  &__valor {
+    font: var(--font-display);
+  }
+
+  &__detalle {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
   }
 }
 
-.tarjeta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.bloque {
+  gap: var(--space-4);
   padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  min-width: 0;
+
+  &--usuarios {
+    gap: var(--space-3);
+  }
+
+  &__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
 
   &__titulo {
     font: var(--font-h3);
   }
 
-  &__cifra {
-    font: var(--font-display);
+  &__subtitulo {
+    margin-top: 2px;
+    font: var(--font-caption);
+    color: var(--color-text-muted);
   }
 }
