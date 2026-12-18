@@ -12,7 +12,12 @@ export interface TestResumenResponse {
   penalizacionFallo: PenalizacionFallo;
   publicado: boolean;
   fechaCreacion: string;
+  fechaActualizacion: string | null;
+  /** Veces que se ha hecho (columna "Realiz." de A2). */
+  numRealizaciones: number;
   etiquetas: EtiquetaResponse[];
+  /** Si el usuario actual lo tiene en favoritos (corazón). */
+  favorito: boolean;
 }
 
 /** Pregunta dentro de un test, sin respuestas (para no revelar las correctas). */
@@ -37,6 +42,8 @@ export interface TestDetalleResponse {
   puntuacionMaxima: number;
   etiquetas: EtiquetaResponse[];
   preguntas: TestPreguntaResponse[];
+  /** Si el usuario actual lo tiene en favoritos (corazón). */
+  favorito: boolean;
 }
 
 /** El orden de las preguntas es el de la lista. */

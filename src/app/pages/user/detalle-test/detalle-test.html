@@ -4,7 +4,14 @@
   @if (test(); as t) {
     <header class="detalle__cabecera">
       <h1>{{ t.nombre }}</h1>
-      <a class="btn btn--primario" routerLink="realizar">Empezar</a>
+      <div class="detalle__acciones">
+        <app-boton-favorito
+          [testId]="t.id"
+          [favorito]="t.favorito"
+          (favoritoChange)="alCambiarFavorito($event)"
+        />
+        <a class="btn btn--primario" routerLink="realizar">Empezar</a>
+      </div>
     </header>
 
     @if (t.etiquetas.length) {

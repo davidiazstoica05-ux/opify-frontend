@@ -1,0 +1,136 @@
+<section class="tests-admin">
+  <header class="tests-admin__cabecera">
+    <div>
+      <h1>Tests</h1>
+      <p class="texto-secundario">Crea y gestiona los tests que verán los usuarios</p>
+    </div>
+    <a class="btn btn--primario tests-admin__nuevo" routerLink="nuevo">
+      <svg lucidePlus [size]="16"></svg>
+      Nuevo test
+    </a>
+  </header>
+
+  <div class="tests-admin__filtros">
+    <div class="tests-admin__buscador">
+      <svg lucideSearch [size]="16" class="tests-admin__lupa"></svg>
+      <input
+        type="search"
+        placeholder="Buscar test por nombre…"
+        aria-label="Buscar test por nombre o descripción"
+        (input)="buscar($any($event.target).value)"
+      />
+    </div>
+
+    <div class="tests-admin__desplegable">
+      <select
+        aria-label="Filtrar por etiqueta"
+        (change)="filtrarPorEtiqueta($any($event.target).value)"
+      >
+        <option value="">Etiqueta: Todas</option>
+        @for (etiqueta of etiquetas(); track etiqueta.id) {
+          <option [value]="etiqueta.id">Etiqueta: {{ etiqueta.nombre }}</option>
+        }
+      </select>
+      <svg lucideChevronDown [size]="16"></svg>
+    </div>
+
+    <div class="tests-admin__desplegable">
+      <select
+        aria-label="Filtrar por estado"
+        (change)="filtrarPorEstado($any($event.target).value)"
+      >
+        <option value="">Estado: Todos</option>
+        <option value="true">Estado: Publicado</option>
+        <option value="false">Estado: Borrador</option>
+      </select>
+      <svg lucideChevronDown [size]="16"></svg>
+    </div>
+
+    <div class="tests-admin__desplegable">
+      <select aria-label="Ordenar" (change)="ordenar($any($event.target).value)">
+        @for (orden of ordenes; track orden.valor) {
+          <option [value]="orden.valor">Ordenar: {{ orden.texto }}</option>
+        }
+      </select>
+      <svg lucideChevronDown [size]="16"></svg>
+    </div>
+  </div>
+
+  @if (pagina(); as p) {
+    <div class="tests-admin__tarjeta">
+      <table class="tests-admin__tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Etiquetas</th>
+            <th>Nº preg.</th>
+            <th>Puntos</th>
+            <th>Realiz.</th>
+            <th>Estado</th>
+            <th>Actualizado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (test of p.content; track test.id) {
+            <tr>
+              <td>{{ test.nombre }}</td>
+              <td>
+                <div class="tests-admin__etiquetas">
+                  @for (etiqueta of test.etiquetas; track etiqueta.id) {
+                    <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                      etiqueta.nombre
+                    }}</span>
+                  }
+                </div>
+              </td>
+              <td>{{ test.numPreguntas }}</td>
+              <td>{{ test.puntuacionMaxima }}</td>
+              <td>{{ test.numRealizaciones }}</td>
+              <td>
+                @if (test.publicado) {
+                  <span class="badge badge--verde">Publicado</span>
+                } @else {
+                  <span class="badge badge--gris">Borrador</span>
+                }
+              </td>
+              <td>{{ test.fechaActualizacion ?? test.fechaCreacion | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                <div class="tests-admin__acciones">
+                  <a class="btn-icono" [routerLink]="[test.id]" aria-label="Ver test" title="Ver">
+                    <svg lucideEye [size]="16"></svg>
+                  </a>
+                  <a
+                    class="btn-icono"
+                    [routerLink]="[test.id, 'editar']"
+                    aria-label="Editar test"
+                    title="Editar"
+                  >
+                    <svg lucidePencil [size]="16"></svg>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-icono btn-icono--peligro"
+                    aria-label="Eliminar test"
+                    title="Eliminar"
+                    (click)="borrar(test)"
+                  >
+                    <svg lucideTrash2 [size]="16"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="texto-secundario tests-admin__vacio">
+                No hay tests con estos filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-paginador [pagina]="p" etiqueta="tests" (cambioPagina)="cargar($event)" />
+    </div>
+  }
+</section>

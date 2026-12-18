@@ -83,7 +83,12 @@ export const routes: Routes = [
         data: { pantalla: 'U5 · Resultado' },
       },
       { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
-      { path: 'favoritos', loadComponent: pendiente, data: { pantalla: 'U11 · Mis favoritos' } },
+      {
+        path: 'favoritos',
+        loadComponent: () =>
+          import('./pages/user/mis-favoritos/mis-favoritos').then((m) => m.MisFavoritos),
+        data: { pantalla: 'U11 · Mis favoritos' },
+      },
       {
         path: 'perfil',
         loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
@@ -107,12 +112,30 @@ export const routes: Routes = [
         data: { pantalla: 'A1 · Panel de administración' },
       },
 
-      { path: 'tests', loadComponent: pendiente, data: { pantalla: 'A2 · Tests' } },
-      { path: 'tests/nuevo', loadComponent: pendiente, data: { pantalla: 'A4 · Crear test' } },
-      { path: 'tests/:id', loadComponent: pendiente, data: { pantalla: 'A3 · Detalle de test' } },
+      {
+        path: 'tests',
+        loadComponent: () =>
+          import('./pages/admin/tests-admin/tests-admin').then((m) => m.TestsAdmin),
+        data: { pantalla: 'A2 · Tests' },
+      },
+      {
+        path: 'tests/nuevo',
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
+        data: { pantalla: 'A4 · Crear test' },
+      },
+      {
+        path: 'tests/:id',
+        loadComponent: () =>
+          import('./pages/admin/detalle-test-admin/detalle-test-admin').then(
+            (m) => m.DetalleTestAdmin,
+          ),
+        data: { pantalla: 'A3 · Detalle de test' },
+      },
       {
         path: 'tests/:id/editar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-test/formulario-test').then((m) => m.FormularioTest),
         data: { pantalla: 'A4 · Editar test' },
       },
 

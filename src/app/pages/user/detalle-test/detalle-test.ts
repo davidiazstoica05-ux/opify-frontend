@@ -4,6 +4,7 @@ import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PenalizacionFallo, TestDetalleResponse } from '../../../core/models';
 import { Tests } from '../../../core/services/tests';
+import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
 
 /** Texto de cada penalización para mostrarlo en la ficha. */
 const PENALIZACIONES: Record<PenalizacionFallo, string> = {
@@ -16,7 +17,7 @@ const PENALIZACIONES: Record<PenalizacionFallo, string> = {
 /** U3: ficha de un test con el botón "Empezar" hacia U4. */
 @Component({
   selector: 'app-detalle-test',
-  imports: [RouterLink],
+  imports: [RouterLink, BotonFavorito],
   templateUrl: './detalle-test.html',
   styleUrl: './detalle-test.scss',
 })
@@ -38,5 +39,10 @@ export class DetalleTest implements OnInit {
       // Un test sin publicar llega como 404: mostramos el mensaje del back
       error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
+  }
+
+  /** El corazón ya ha llamado a la API: guardamos el nuevo estado en la ficha. */
+  alCambiarFavorito(favorito: boolean): void {
+    this.test.update((t) => (t ? { ...t, favorito } : t));
   }
 }

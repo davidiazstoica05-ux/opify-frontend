@@ -1,0 +1,94 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 900px;
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  &__bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    legend {
+      font: var(--font-label);
+    }
+  }
+
+  &__fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__casilla {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    input[type='checkbox'] {
+      width: auto;
+      height: auto;
+    }
+  }
+
+  &__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  &__preguntas,
+  &__banco {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  &__preguntas {
+    padding-left: var(--space-5); // espacio para el número
+  }
+
+  &__pregunta {
+    display: grid;
+    grid-template-columns: 1fr 110px auto;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  &__acciones {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  &__banco {
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  // Reutiliza los estilos de .campo; aquí lo ponemos en fila con el botón
+  &__buscador {
+    flex-direction: row;
+    gap: var(--space-3);
+    max-width: 520px;
+  }
+}
