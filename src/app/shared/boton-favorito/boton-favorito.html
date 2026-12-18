@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="btn-icono boton-favorito"
+  [class.boton-favorito--activo]="favorito()"
+  [attr.aria-pressed]="favorito()"
+  [attr.aria-label]="favorito() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+  [disabled]="enviando()"
+  (click)="alternar()"
+>
+  <svg lucideHeart [size]="16"></svg>
+</button>

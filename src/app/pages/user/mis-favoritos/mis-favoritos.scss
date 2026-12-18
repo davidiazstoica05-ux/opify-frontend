@@ -1,0 +1,51 @@
+.favoritos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  &__titulo {
+    font: var(--font-body-strong);
+    font-size: 16px;
+  }
+
+  &__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &__datos {
+    margin-top: auto;
+    font: var(--font-caption);
+  }
+
+  .btn {
+    align-self: flex-start;
+  }
+}

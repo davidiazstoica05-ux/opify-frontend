@@ -11,6 +11,12 @@
     gap: var(--space-4);
   }
 
+  &__acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
   &__etiquetas {
     display: flex;
     flex-wrap: wrap;
