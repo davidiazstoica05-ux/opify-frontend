@@ -36,7 +36,7 @@ export class Registro {
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     nombre: ['', [Validators.required, Validators.maxLength(60)]],
-    apellidos: ['', Validators.maxLength(100)],
+    apellidos: ['', [Validators.required, Validators.maxLength(100)]],
     username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(64)]],
@@ -66,9 +66,9 @@ export class Registro {
     this.enviando.set(true);
     this.errorFormulario.set('');
 
-    const { aceptaCondiciones, apellidos, ...datos } = this.form.getRawValue();
+    const { aceptaCondiciones, ...datos } = this.form.getRawValue();
 
-    this.auth.registro({ ...datos, apellidos: apellidos.trim() || undefined }).subscribe({
+    this.auth.registro({ ...datos, apellidos: datos.apellidos.trim() }).subscribe({
       next: () => this.router.navigateByUrl(this.auth.rutaInicio()),
       error: (err: unknown) => {
         this.enviando.set(false);

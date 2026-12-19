@@ -26,7 +26,7 @@ export class FormularioUsuario implements OnInit {
   // Las mismas reglas que UsuarioRequest en el back
   readonly form = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(60)]],
-    apellidos: ['', Validators.maxLength(100)],
+    apellidos: ['', [Validators.required, Validators.maxLength(100)]],
     username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
     email: ['', [Validators.required, Validators.email]],
     // Obligatoria al crear; al editar, vacía = no se cambia (se ajusta en ngOnInit)
@@ -66,7 +66,7 @@ export class FormularioUsuario implements OnInit {
     const d = this.form.getRawValue();
     const request: UsuarioRequest = {
       nombre: d.nombre.trim(),
-      apellidos: d.apellidos.trim() || undefined,
+      apellidos: d.apellidos.trim(),
       username: d.username.trim(),
       email: d.email.trim(),
       // Vacía no se envía: el back no la cambia (y @Size(min = 8) no salta con null)
