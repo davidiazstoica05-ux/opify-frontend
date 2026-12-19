@@ -22,7 +22,7 @@
             >
               {{ opcion.texto }}
               @if (respuesta.opcionesMarcadas.includes(opcion.id)) {
-                (tu respuesta)
+                {{ esAdmin ? '(respuesta marcada)' : '(tu respuesta)' }}
               }
             </li>
           }
@@ -37,6 +37,10 @@
       </article>
     }
 
-    <a class="btn btn--primario" routerLink="/app/tests">Volver al catálogo</a>
+    @if (esAdmin) {
+      <a class="btn btn--primario" routerLink="/admin/usuarios">Volver a usuarios</a>
+    } @else {
+      <a class="btn btn--primario" routerLink="/app/tests">Volver al catálogo</a>
+    }
   </section>
 }

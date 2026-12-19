@@ -173,6 +173,12 @@ export const routes: Routes = [
           ),
         data: { pantalla: 'A12 · Realizaciones' },
       },
+      {
+        // La corrección de U5, abierta por el admin desde A15
+        path: 'realizaciones/:id',
+        loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
+        data: { pantalla: 'U5 · Resultado' },
+      },
 
             {
         path: 'usuarios',

@@ -44,6 +44,18 @@ export class HistorialRealizaciones {
     );
   }
 
+  /** A15: una página (de las más grandes que admite el back) de las de un usuario. */
+  listarDeUsuario(
+    usuarioId: number,
+    page: number,
+  ): Observable<PageResponse<RealizacionResumenResponse>> {
+    const params = new HttpParams().set('usuarioId', usuarioId).set('page', page).set('size', 50);
+    return this.http.get<PageResponse<RealizacionResumenResponse>>(
+      `${environment.apiUrl}/admin/realizaciones`,
+      { params },
+    );
+  }
+
   /** U7 y A13. Da 204 sin cuerpo, 404 si no existe o 403 si es de otro usuario. */
   borrar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
