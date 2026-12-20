@@ -6,6 +6,7 @@ import {
   EtiquetaResponse,
   PageParams,
   PageResponse,
+  Tamano,
   TestDetalleResponse,
   TestRequest,
   TestResumenResponse,
@@ -18,6 +19,8 @@ export interface TestFiltros extends PageParams {
   etiqueta?: number | null;
   /** Solo para el ADMIN (A2): true = publicados, false = borradores, null = todos. */
   publicado?: boolean | null;
+  /** CORTO, MEDIO o LARGO. null = todos los tamaños. */
+  tamano?: Tamano | null;
 }
 
 /** Llamadas a la API de tests: catálogo (U2, A2), ficha (U3, A3) y gestión del admin (A4, A5). */
@@ -26,7 +29,7 @@ export class Tests {
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.apiUrl}/tests`;
 
-  /** GET /tests?q=&etiqueta=&publicado=&page=&size=&sort= */
+  /** GET /tests?q=&etiqueta=&publicado=&tamano=&page=&size=&sort= */
   findAll(filtros: TestFiltros = {}): Observable<PageResponse<TestResumenResponse>> {
     let params = new HttpParams();
     for (const [clave, valor] of Object.entries(filtros)) {
