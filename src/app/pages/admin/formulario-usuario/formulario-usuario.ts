@@ -37,6 +37,8 @@ export class FormularioUsuario implements OnInit {
 
   ngOnInit(): void {
     if (this.id()) {
+      // El username es el sub del JWT: no se puede cambiar (el back lo ignora en el PUT)
+      this.form.controls.username.disable();
       this.cargar();
     } else {
       this.form.controls.password.addValidators(Validators.required);

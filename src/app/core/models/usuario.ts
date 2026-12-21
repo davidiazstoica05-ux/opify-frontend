@@ -20,7 +20,7 @@ export interface UpdatePerfilRequest {
   email: string;
 }
 
-/** El ADMIN crea o edita usuarios (A16). Al editar, password vacío = no se cambia. */
+/** El ADMIN crea o edita usuarios (A16). Al editar, password vacío = no se cambia y username se ignora. */
 export interface UsuarioRequest {
   nombre: string;
   apellidos: string;
