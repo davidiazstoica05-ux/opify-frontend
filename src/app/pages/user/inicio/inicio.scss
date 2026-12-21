@@ -1,58 +1,231 @@
+// Pantalla U1 · Inicio. Misma estructura que A1 (panel-admin) y U8: cifras arriba y bloques debajo.
+
 .inicio {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 
+  .btn,
+  .btn-icono {
+    border-radius: 8px;
+  }
+
   &__cabecera {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: flex-end;
+    justify-content: space-between;
     gap: var(--space-4);
   }
 
-  &__filtro {
-    width: 200px;
+  &__titulo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
-  &__tarjeta,
-  &__accesos {
+  &__cifras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  // Gráfica que se estira y «Sigue practicando» de 340px
+  &__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 1100px) {
+    &__cifras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__fila {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__datos-grafica {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+
+    strong {
+      margin-left: var(--space-1);
+      color: var(--color-text);
+      font-weight: 600;
+    }
+  }
+
+  &__tendencia--sube {
+    color: var(--color-success) !important;
+  }
+
+  &__tendencia--baja {
+    color: var(--color-danger) !important;
+  }
+
+  // Chart.js se adapta al tamaño de su contenedor: necesita una altura fija
+  &__lienzo {
+    position: relative;
+    height: 190px;
+  }
+
+  &__tabla {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px var(--space-2);
+      text-align: left;
+
+      &:first-child {
+        padding-left: 20px;
+      }
+
+      &:last-child {
+        padding-right: 20px;
+      }
+    }
+
+    th {
+      padding-block: var(--space-3);
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      font: var(--font-caption);
+      text-transform: uppercase;
+    }
+
+    tr:not(:last-child) td,
+    thead th {
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  &__col-fecha {
+    width: 170px;
+  }
+
+  &__col-duracion {
+    width: 120px;
+  }
+
+  &__col-nota {
+    width: 100px;
+  }
+
+  &__col-ver {
+    width: 68px;
+  }
+
+  &__error {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
-    padding: var(--space-4);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
   }
+}
 
-  &__cifras {
+// Tarjetas blancas: las cuatro cifras y los bloques de debajo
+.cifra,
+.bloque {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.cifra {
+  gap: var(--space-3);
+  padding: 20px;
+
+  &__cabecera {
     display: flex;
-    gap: var(--space-6);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    h2 {
+      font: var(--font-label);
+      color: var(--color-text-muted);
+    }
   }
 
-  &__cifra {
-    display: block;
-    font: var(--font-h1);
+  &__extra {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
 
-    &--acierto {
+  &__icono {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+
+    &--info {
+      background: var(--color-info-soft);
+      color: var(--color-info);
+    }
+
+    &--exito {
+      background: var(--color-success-soft);
       color: var(--color-success);
     }
+  }
 
-    &--fallo {
-      color: var(--color-danger);
+  &__valor {
+    font: var(--font-display);
+  }
+
+  &__detalle {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  // «68 % de aciertos»
+  &__porcentaje {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-success);
+    font: var(--font-caption);
+
+    strong {
+      font: var(--font-h1);
     }
   }
 
-  // Barra horizontal dividida en tres tramos (aciertos, fallos, en blanco)
-  &__barra {
-    display: flex;
-    width: 100%;
-    height: 12px;
-    overflow: hidden;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
+  &--aciertos {
+    gap: var(--space-2);
   }
+}
+
+// Barra de aciertos, fallos y en blanco
+.barra {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
 
   &__tramo {
     height: 100%;
@@ -66,13 +239,136 @@
     }
 
     &--blanco {
-      background: #c4c4c4;
+      background: var(--color-warning);
     }
   }
+}
 
-  &__botones {
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--font-caption);
+  color: var(--color-text-muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  &__punto {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+
+    &--acierto {
+      background: var(--color-success);
+    }
+
+    &--fallo {
+      background: var(--color-danger);
+    }
+
+    &--blanco {
+      background: var(--color-warning);
+    }
+  }
+}
+
+.bloque {
+  gap: var(--space-4);
+  padding: var(--space-5);
+  min-width: 0;
+
+  &__cabecera {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
+  }
+
+  &__titulo {
+    font: var(--font-h3);
+  }
+
+  &__subtitulo {
+    margin-top: 2px;
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
+}
+
+// Selector «Últimas 10 / 20 / 50» con forma de pestañas
+.pestanas {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--color-bg);
+
+  &__opcion {
+    padding: var(--space-1) var(--space-3);
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: var(--font-label);
+    cursor: pointer;
+
+    &--activa {
+      background: var(--color-surface);
+      color: var(--color-primary);
+      box-shadow: 0 1px 2px rgba(46, 41, 37, 0.08);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+  }
+}
+
+// «Sigue practicando»: una tarjeta por test con su botón «Empezar»
+.pendientes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__test {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+
+    strong {
+      font: var(--font-body-strong);
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      font: var(--font-caption);
+    }
   }
 }
