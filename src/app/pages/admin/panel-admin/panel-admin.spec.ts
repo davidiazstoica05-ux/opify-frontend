@@ -41,7 +41,7 @@ function resumenDePrueba(cambios: Partial<AdminResumenResponse> = {}): AdminResu
       {
         id: 3,
         nombre: 'Lucía',
-        apellidos: null,
+        apellidos: 'García',
         username: 'lucia',
         email: 'lucia@correo.es',
         rol: 'USER',

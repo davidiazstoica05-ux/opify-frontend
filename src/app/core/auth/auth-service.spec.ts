@@ -81,6 +81,7 @@ describe('AuthService', () => {
     auth
       .registro({
         nombre: 'Lucía',
+        apellidos: 'Martín',
         username: 'user',
         email: 'user@opify.es',
         password: 'user1234',
