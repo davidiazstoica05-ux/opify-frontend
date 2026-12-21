@@ -31,13 +31,20 @@ describe('Estadisticas', () => {
   it('mias devuelve lo que responde el back', () => {
     const respuesta: EstadisticasResponse = {
       totalRealizaciones: 2,
+      realizacionesEnCurso: 0,
+      realizacionesEsteMes: 2,
       notaMedia: 6.5,
+      notaMediaAnterior: null,
       mejorNota: 8,
+      mejorNotaTest: 'Test de Java',
       aciertosTotales: 5,
       fallosTotales: 2,
       enBlancoTotales: 1,
+      tiempoMedioMinutos: 12.5,
       evolucion: [],
       porEtiqueta: [],
+      testsAReforzar: [],
+      testsPendientes: [],
     };
     let recibido: EstadisticasResponse | undefined;
 
