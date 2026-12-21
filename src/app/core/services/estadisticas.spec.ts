@@ -28,6 +28,23 @@ describe('Estadisticas', () => {
     req.flush({});
   });
 
+  it('delPeriodo pide los últimos N días y la etiqueta si la hay', () => {
+    service.delPeriodo(30, 4).subscribe();
+
+    const req = http.expectOne((r) => r.url === `${environment.apiUrl}/estadisticas/mias`);
+    expect(req.request.params.get('dias')).toBe('30');
+    expect(req.request.params.get('etiquetaId')).toBe('4');
+    req.flush({});
+  });
+
+  it('delPeriodo sin etiqueta no manda etiquetaId', () => {
+    service.delPeriodo(7, null).subscribe();
+
+    const req = http.expectOne((r) => r.url === `${environment.apiUrl}/estadisticas/mias`);
+    expect(req.request.params.has('etiquetaId')).toBe(false);
+    req.flush({});
+  });
+
   it('mias devuelve lo que responde el back', () => {
     const respuesta: EstadisticasResponse = {
       totalRealizaciones: 2,
@@ -53,4 +70,4 @@ describe('Estadisticas', () => {
 
     expect(recibido).toEqual(respuesta);
   });
-});
+});

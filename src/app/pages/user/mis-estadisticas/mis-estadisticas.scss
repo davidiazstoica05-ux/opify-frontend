@@ -1,58 +1,251 @@
+// Pantalla U8 · Estadísticas. Misma estructura que A1 (panel-admin): cifras arriba y bloques debajo.
+
 .estadisticas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: var(--space-5);
 
   &__cabecera {
-    grid-column: 1 / -1;
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: flex-end;
+    justify-content: space-between;
     gap: var(--space-4);
   }
 
-  &__filtro {
-    width: 200px;
-  }
-
-  &__resumen {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  &__dato {
+  &__titulo {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-4);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-
-    strong {
-      font: var(--font-h1);
-    }
   }
 
-  &__grafica {
+  &__filtros {
     display: flex;
-    flex-direction: column;
     gap: var(--space-3);
-    padding: var(--space-4);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+  }
 
-    &--ancha {
-      grid-column: 1 / -1;
+  // Desplegables compactos del Figma («Periodo: …», «Etiqueta: …»)
+  &__select {
+    height: 36px;
+    padding: 0 var(--space-6) 0 var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232e2925' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 10px center;
+    appearance: none;
+    color: var(--color-text);
+    font: var(--font-body);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
     }
   }
 
-  // Chart.js se adapta al tamaño de este contenedor: necesita una altura fija
+  &__cifras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  // Arriba: evolución que se estira y donut de 360px. Abajo: barras algo más anchas que la tabla.
+  &__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-5);
+
+    &--abajo {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    &__cifras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__fila,
+    &__fila--abajo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // Chart.js se adapta al tamaño de su contenedor: necesita una altura fija
   &__lienzo {
     position: relative;
-    height: 280px;
+    height: 220px;
+  }
+
+  &__donut {
+    position: relative;
+    height: 150px;
+  }
+
+  &__tabla {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px var(--space-2);
+      text-align: left;
+
+      &:first-child {
+        padding-left: var(--space-4);
+      }
+
+      &:last-child {
+        padding-right: var(--space-4);
+      }
+    }
+
+    th {
+      padding-block: var(--space-3);
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      font: var(--font-caption);
+      text-transform: uppercase;
+    }
+
+    tr:not(:last-child) td,
+    thead th {
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  &__col-num {
+    width: 72px;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
+
+// Tarjetas blancas: las cuatro cifras y los bloques de debajo (como en A1)
+.cifra,
+.bloque {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.cifra {
+  gap: var(--space-3);
+  padding: 20px;
+
+  &__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    h2 {
+      font: var(--font-label);
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__icono {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+
+    &--info {
+      background: var(--color-info-soft);
+      color: var(--color-info);
+    }
+
+    &--aviso {
+      background: var(--color-warning-soft);
+      color: var(--color-warning);
+    }
+
+    &--exito {
+      background: var(--color-success-soft);
+      color: var(--color-success);
+    }
+  }
+
+  &__valor {
+    font: var(--font-display);
+  }
+
+  &__detalle {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
+}
+
+.bloque {
+  gap: var(--space-4);
+  padding: var(--space-5);
+  min-width: 0;
+
+  &__titulo {
+    font: var(--font-h3);
+  }
+
+  &__subtitulo {
+    margin-top: 2px;
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
+}
+
+// Leyenda del donut: punto de color, nombre y «280 · 68 %» a la derecha
+.leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--font-body);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  strong {
+    margin-left: auto;
+    font: var(--font-body-strong);
+  }
+
+  &__punto {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+
+    &--acierto {
+      background: var(--color-success);
+    }
+
+    &--fallo {
+      background: var(--color-danger);
+    }
+
+    &--blanco {
+      background: var(--color-warning);
+    }
   }
 }
