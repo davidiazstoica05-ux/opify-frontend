@@ -164,7 +164,12 @@ export const routes: Routes = [
         data: { pantalla: 'A8 · Editar pregunta' },
       },
 
-      { path: 'etiquetas', loadComponent: pendiente, data: { pantalla: 'A10 · Etiquetas' } },
+      {
+        path: 'etiquetas',
+        loadComponent: () =>
+          import('./pages/admin/etiquetas/etiquetas').then((m) => m.EtiquetasAdmin),
+        data: { pantalla: 'A10 · Etiquetas' },
+      },
       {
         path: 'realizaciones',
         loadComponent: () =>
