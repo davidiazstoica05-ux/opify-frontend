@@ -1,0 +1,171 @@
+<section class="detalle">
+  @if (usuario(); as u) {
+    <header class="detalle__cabecera">
+      <div class="detalle__titulo">
+        <p class="detalle__miga"><a routerLink="/admin/usuarios">Usuarios</a> / Detalle</p>
+        <h1>{{ u.nombre }} {{ u.apellidos }}</h1>
+        <p class="texto-secundario">&#64;{{ u.username }} · {{ u.email }}</p>
+      </div>
+      <div class="detalle__acciones">
+        <button type="button" class="btn btn--peligro" (click)="borrar(u)">Eliminar</button>
+        <a class="btn btn--primario" routerLink="editar">Editar</a>
+      </div>
+    </header>
+
+    <div class="detalle__cuerpo">
+      <article class="tarjeta">
+        <h2 class="tarjeta__titulo">Datos de la cuenta</h2>
+        <dl class="detalle__datos">
+          <div>
+            <dt>Nombre</dt>
+            <dd>{{ u.nombre }}</dd>
+          </div>
+          <div>
+            <dt>Apellidos</dt>
+            <dd>{{ u.apellidos }}</dd>
+          </div>
+          <div>
+            <dt>Nombre de usuario</dt>
+            <dd>{{ u.username }}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{{ u.email }}</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>
+              <span
+                class="badge"
+                [class.badge--azul]="u.rol === 'USER'"
+                [class.badge--naranja]="u.rol === 'ADMIN'"
+              >
+                {{ u.rol === 'ADMIN' ? 'ADMIN' : 'USUARIO' }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>
+              <span class="badge" [class]="u.activo ? 'badge badge--verde' : 'badge badge--rojo'">
+                {{ u.activo ? 'Activo' : 'De baja' }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Fecha de alta</dt>
+            <dd>{{ u.fechaAlta | date: 'dd/MM/yyyy' }}</dd>
+          </div>
+          <div>
+            <dt>Último acceso</dt>
+            <dd>{{ u.ultimoAcceso ? (u.ultimoAcceso | date: 'dd/MM/yyyy HH:mm') : 'Nunca' }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <div class="detalle__actividad">
+        <div class="detalle__cifras">
+          <article class="tarjeta cifra">
+            <div class="cifra__cabecera">
+              <h2>Realizaciones</h2>
+              <span class="cifra__icono cifra__icono--primario">
+                <svg lucideFileText [size]="16"></svg>
+              </span>
+            </div>
+            <p class="cifra__valor">{{ cifras()?.total ?? '—' }}</p>
+          </article>
+
+          <article class="tarjeta cifra">
+            <div class="cifra__cabecera">
+              <h2>Nota media</h2>
+              <span class="cifra__icono cifra__icono--info">
+                <svg lucideTarget [size]="16"></svg>
+              </span>
+            </div>
+            <p class="cifra__valor">
+              {{ (cifras()?.notaMedia | number: '1.1-1' : 'es') ?? '—' }}
+            </p>
+          </article>
+
+          <article class="tarjeta cifra">
+            <div class="cifra__cabecera">
+              <h2>Tiempo total</h2>
+              <span class="cifra__icono cifra__icono--aviso">
+                <svg lucideClock [size]="16"></svg>
+              </span>
+            </div>
+            <p class="cifra__valor">{{ cifras()?.tiempoTotal ?? '—' }}</p>
+          </article>
+        </div>
+
+        <article class="tarjeta detalle__realizaciones">
+          <header>
+            <h2 class="tarjeta__titulo">Realizaciones del usuario</h2>
+            <p class="tarjeta__subtitulo">Las más recientes primero</p>
+          </header>
+
+          @if (realizaciones(); as todas) {
+            @if (todas.length) {
+              <div class="detalle__tabla">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Test</th>
+                      <th class="detalle__col-fecha">Fecha</th>
+                      <th class="detalle__col-nota">Nota</th>
+                      <th class="detalle__col-ver" aria-label="Acciones"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of pagina().content; track r.id) {
+                      <tr>
+                        <td>{{ r.testNombre }}</td>
+                        <td>{{ r.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
+                        <td>
+                          @if (r.estado === 'FINALIZADA') {
+                            <span
+                              class="badge"
+                              [class]="r.nota >= 5 ? 'badge badge--verde' : 'badge badge--rojo'"
+                            >
+                              {{ r.nota | number: '1.1-1' : 'es' }}
+                            </span>
+                          } @else {
+                            <span class="badge badge--naranja">En curso</span>
+                          }
+                        </td>
+                        <td>
+                          @if (r.estado === 'FINALIZADA') {
+                            <a
+                              class="btn-icono"
+                              [routerLink]="['/admin/realizaciones', r.id]"
+                              [attr.aria-label]="'Ver la corrección de ' + r.testNombre"
+                            >
+                              <svg lucideEye [size]="16"></svg>
+                            </a>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              @if (pagina().totalPages > 1) {
+                <app-paginador
+                  [pagina]="pagina()"
+                  etiqueta="realizaciones"
+                  (cambioPagina)="cambiarPagina($event)"
+                />
+              }
+            } @else {
+              <p class="texto-secundario">Todavía no ha realizado ningún test.</p>
+            }
+          } @else if (falloRealizaciones()) {
+            <p class="texto-secundario">No se han podido cargar las realizaciones.</p>
+          } @else {
+            <p class="texto-secundario">Cargando…</p>
+          }
+        </article>
+      </div>
+    </div>
+  }
+</section>

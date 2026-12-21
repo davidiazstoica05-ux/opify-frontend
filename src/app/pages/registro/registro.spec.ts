@@ -10,7 +10,7 @@ const urlLogin = `${environment.apiUrl}/auth/login`;
 
 const validos: Record<string, string> = {
   nombre: 'Lucía',
-  apellidos: '',
+  apellidos: 'Martín',
   username: 'luciamr',
   email: 'lucia@correo.es',
   password: 'secreta123',
@@ -73,6 +73,13 @@ describe('Registro', () => {
     ]);
   });
 
+  it('exige los apellidos', async () => {
+    const { enviar, errores, http } = await crear();
+    await enviar({ apellidos: '' });
+    http.expectNone(urlRegistro);
+    expect(errores()).toEqual(['Este campo es obligatorio.']);
+  });
+
   it('exige aceptar las condiciones', async () => {
     const { enviar, errores, http } = await crear();
     await enviar({}, false);
@@ -97,6 +104,7 @@ describe('Registro', () => {
     const registro = http.expectOne(urlRegistro);
     expect(registro.request.body).toEqual({
       nombre: 'Lucía',
+      apellidos: 'Martín',
       username: 'luciamr',
       email: 'lucia@correo.es',
       password: 'secreta123',
