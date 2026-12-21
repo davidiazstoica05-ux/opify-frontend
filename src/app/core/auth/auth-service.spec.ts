@@ -130,6 +130,21 @@ describe('AuthService', () => {
     expect(navegar).toHaveBeenCalledWith(['/login']);
   });
 
+  it('actualizarUsuario cambia el usuario guardado y deja el token igual', () => {
+    const token = tokenQueCaducaEn(3600);
+    localStorage.setItem('opify.token', token);
+    localStorage.setItem('opify.usuario', JSON.stringify(usuario));
+    const { auth } = crear();
+    const editado: UsuarioResponse = { ...usuario, email: 'nuevo@opify.es' };
+
+    auth.actualizarUsuario(editado);
+
+    expect(auth.usuario()).toEqual(editado);
+    expect(JSON.parse(localStorage.getItem('opify.usuario')!)).toEqual(editado);
+    expect(auth.token()).toBe(token);
+    expect(localStorage.getItem('opify.token')).toBe(token);
+  });
+
   it('rutaInicio según el rol', () => {
     const { auth } = crear();
     expect(auth.rutaInicio('USER')).toBe('/app/inicio');

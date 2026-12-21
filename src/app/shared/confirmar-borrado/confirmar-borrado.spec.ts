@@ -41,6 +41,39 @@ describe('ConfirmarBorrado', () => {
     expect(resultados).toEqual([true]);
   });
 
+  it('sin palabraConfirmacion no pinta el campo de la palabra', () => {
+    servicio.abrir({ titulo: 't', mensaje: 'm' }).subscribe();
+    TestBed.tick();
+
+    expect(document.querySelector('#confirmar-borrado-palabra')).toBeNull();
+    expect(boton('Sí, eliminar').disabled).toBe(false);
+    boton('Cancelar').click();
+  });
+
+  it('con palabraConfirmacion solo deja confirmar al escribirla bien', () => {
+    const resultados: boolean[] = [];
+    servicio
+      .abrir({ titulo: 't', mensaje: 'm', palabraConfirmacion: 'ELIMINAR' })
+      .subscribe((r) => resultados.push(r));
+    TestBed.tick();
+
+    const input = document.querySelector<HTMLInputElement>('#confirmar-borrado-palabra')!;
+    const escribir = (texto: string) => {
+      input.value = texto;
+      input.dispatchEvent(new Event('input'));
+      TestBed.tick();
+    };
+
+    expect(boton('Sí, eliminar').disabled).toBe(true);
+    escribir('eliminar'); // en minúsculas no vale
+    expect(boton('Sí, eliminar').disabled).toBe(true);
+    escribir(' ELIMINAR ');
+    expect(boton('Sí, eliminar').disabled).toBe(false);
+
+    boton('Sí, eliminar').click();
+    expect(resultados).toEqual([true]);
+  });
+
   it('emite false al pulsar "Cancelar"', () => {
     const resultados: boolean[] = [];
     servicio.abrir({ titulo: 't', mensaje: 'm' }).subscribe((r) => resultados.push(r));

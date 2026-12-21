@@ -27,7 +27,10 @@
     <ul class="catalogo__tarjetas">
       @for (test of p.content; track test.id) {
         <li class="tarjeta">
-          <h2 class="tarjeta__titulo">{{ test.nombre }}</h2>
+          <div class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">{{ test.nombre }}</h2>
+            <app-boton-favorito [testId]="test.id" [(favorito)]="test.favorito" />
+          </div>
           @if (test.descripcion) {
             <p class="texto-secundario tarjeta__descripcion">{{ test.descripcion }}</p>
           }

@@ -1,0 +1,9 @@
+// La base es el .btn-icono global; aquí solo el color cuando está marcado.
+.boton-favorito--activo {
+  color: var(--color-danger);
+
+  // Lucide pinta solo el contorno (fill="none"): relleno el corazón con el color del texto.
+  svg {
+    fill: currentColor;
+  }
+}

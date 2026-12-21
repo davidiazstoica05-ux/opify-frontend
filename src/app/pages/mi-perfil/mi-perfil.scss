@@ -1,0 +1,179 @@
+// Pantalla U9 · Mi perfil. Medidas del Figma (nodo 11:906).
+
+// Va antes que .perfil: así .perfil__peligro (misma especificidad) puede retocarla.
+// Tarjeta blanca con borde (Figma: tarjetas "Datos personales" y "Cambiar contraseña").
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  &__titulo {
+    margin: 0;
+    font: var(--font-h3);
+  }
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  // Datos a la izquierda (se estira) y contraseña a la derecha (380px).
+  &__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: var(--space-5);
+
+    // En pantallas estrechas, una columna.
+    @media (max-width: 1100px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__datos {
+    gap: 20px; // Figma: 20px entre bloques de la tarjeta de datos
+  }
+
+  &__usuario {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  &__avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font: var(--font-h2);
+  }
+
+  &__usuario-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; // Figma
+  }
+
+  &__nombre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__alta,
+  &__pista {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  // Figma: campos en dos columnas (Nombre | Apellidos, Usuario | Email).
+  &__campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+
+    // El username se ve pero no se edita.
+    input[readonly] {
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+
+  // Error del back que no es de un campo (como .error-formulario del login).
+  &__error {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    font: var(--font-label);
+  }
+
+  &__boton-ancho {
+    width: 100%;
+  }
+
+  // Figma: "Zona peligrosa", tarjeta con borde rojo y el botón a la derecha.
+  &__peligro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-color: var(--color-danger);
+
+    .tarjeta__titulo {
+      color: var(--color-danger);
+    }
+  }
+
+  &__peligro-texto {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  &__separador {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+// Campo de contraseña con el botón del ojo dentro, a la derecha (copiado de acceso-formulario.scss).
+.contrasena {
+  position: relative;
+
+  input {
+    padding-right: 44px;
+  }
+
+  &__ver {
+    position: absolute;
+    top: 50%;
+    right: var(--space-1);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+  }
+}
