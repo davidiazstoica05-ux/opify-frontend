@@ -1,6 +1,7 @@
 import { DecimalPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideEye, LucideTrash2 } from '@lucide/angular';
 import { filter, switchMap } from 'rxjs';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
@@ -12,7 +13,7 @@ import { Paginador } from '../../../shared/paginador/paginador';
 /** U6: mis realizaciones (y U7, el diálogo de borrado). */
 @Component({
   selector: 'app-mis-realizaciones',
-  imports: [DatePipe, DecimalPipe, RouterLink, Paginador],
+  imports: [DatePipe, DecimalPipe, RouterLink, Paginador, LucideEye, LucideTrash2],
   templateUrl: './mis-realizaciones.html',
   styleUrl: './mis-realizaciones.scss',
 })
@@ -33,6 +34,28 @@ export class MisRealizaciones implements OnInit {
       next: (respuesta) => this.pagina.set(respuesta),
       error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
+  }
+
+  /** Duración mm:ss entre inicio y fin; "—" si todavía está en curso. */
+  duracion(r: RealizacionResumenResponse): string {
+    if (!r.fechaFin) {
+      return '—';
+    }
+    const total = Math.max(
+      0,
+      Math.round((new Date(r.fechaFin).getTime() - new Date(r.fechaInicio).getTime()) / 1000),
+    );
+    const min = Math.floor(total / 60);
+    const seg = total % 60;
+    return `${min.toString().padStart(2, '0')}:${seg.toString().padStart(2, '0')}`;
+  }
+
+  /** Clase del badge de la nota: verde si aprueba (>= 5), rojo si suspende. */
+  claseNota(r: RealizacionResumenResponse): string {
+    if (r.estado !== 'FINALIZADA') {
+      return 'badge';
+    }
+    return r.nota >= 5 ? 'badge badge--verde' : 'badge badge--rojo';
   }
 
   borrar(realizacion: RealizacionResumenResponse): void {

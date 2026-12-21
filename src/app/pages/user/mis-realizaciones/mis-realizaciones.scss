@@ -1,3 +1,4 @@
+// Figma: U6 · Mis realizaciones (listado)
 .historial {
   display: flex;
   flex-direction: column;
@@ -6,8 +7,12 @@
   &__cabecera {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-4);
+
+    p {
+      margin-top: var(--space-1);
+    }
   }
 
   &__vacio {
@@ -21,22 +26,45 @@
     border-radius: var(--radius-md);
   }
 
+  // Tabla dentro de una tarjeta con el paginador debajo
+  &__tarjeta {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    app-paginador {
+      display: block;
+      padding: 0 var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
   &__tabla {
     width: 100%;
     border-collapse: collapse;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
 
     th,
     td {
       padding: var(--space-3) var(--space-4);
       text-align: left;
-      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
     }
 
     th {
-      font: var(--font-label);
+      font: var(--font-caption);
       color: var(--color-text-muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    td {
+      height: 60px;
+      font: var(--font-body);
+    }
+
+    tbody tr + tr td {
+      border-top: 1px solid var(--color-border);
     }
   }
 

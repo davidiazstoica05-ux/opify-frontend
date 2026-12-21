@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { LucideCheck, LucideClock } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PreguntaEnCursoResponse, RealizacionEnCursoResponse } from '../../../core/models';
@@ -9,6 +10,7 @@ import { ConfirmarBorrado } from '../../../shared/confirmar-borrado/confirmar-bo
 /** U4: hacer un test. */
 @Component({
   selector: 'app-realizar-test',
+  imports: [RouterLink, LucideCheck, LucideClock],
   templateUrl: './realizar-test.html',
   styleUrl: './realizar-test.scss',
 })
@@ -50,6 +52,7 @@ export class RealizarTest implements OnInit, OnDestroy {
     if (guardado?.realizacion.testId === testId) {
       this.marcadas = guardado.marcadas;
       this.actual = guardado.actual;
+      this.maxVisitada = guardado.actual;
       this.cargar(guardado.realizacion, guardado.finEn);
       return;
     }
@@ -115,12 +118,56 @@ export class RealizarTest implements OnInit, OnDestroy {
     }
   }
 
+  // Posición más lejana que ha visto el usuario: sirve para distinguir "en blanco" de "sin responder".
+  private maxVisitada = 0;
+
   anterior(): void {
-    this.actual--;
+    this.ir(this.actual - 1);
   }
 
   siguiente(): void {
-    this.actual++;
+    this.ir(this.actual + 1);
+  }
+
+  /** Salta a una pregunta desde el panel lateral. */
+  ir(posicion: number): void {
+    this.actual = posicion;
+    this.maxVisitada = Math.max(this.maxVisitada, posicion);
+  }
+
+  /** Botón "Dejar en blanco": quita lo marcado en la pregunta actual y pasa a la siguiente. */
+  dejarEnBlanco(r: RealizacionEnCursoResponse): void {
+    for (const opcion of r.preguntas[this.actual].opciones) {
+      this.quitar(opcion.id);
+    }
+    if (this.actual < r.preguntas.length - 1) {
+      this.siguiente();
+    }
+  }
+
+  /** ¿Tiene alguna opción marcada esta pregunta? */
+  respondida(pregunta: PreguntaEnCursoResponse): boolean {
+    return pregunta.opciones.some((o) => this.estaMarcada(o.id));
+  }
+
+  /** Estado de la pregunta para colorear su número en el panel lateral. */
+  estado(pregunta: PreguntaEnCursoResponse, posicion: number): string {
+    if (posicion === this.actual) {
+      return 'actual';
+    }
+    if (this.respondida(pregunta)) {
+      return 'respondida';
+    }
+    return posicion < this.maxVisitada ? 'blanco' : 'pendiente';
+  }
+
+  totalRespondidas(r: RealizacionEnCursoResponse): number {
+    return r.preguntas.filter((p) => this.respondida(p)).length;
+  }
+
+  /** Letra de la opción: A, B, C... */
+  letra(posicion: number): string {
+    return String.fromCharCode(65 + posicion);
   }
 
   // Calcula lo que queda a partir de finEn: así el tiempo sigue corriendo fuera de U4.

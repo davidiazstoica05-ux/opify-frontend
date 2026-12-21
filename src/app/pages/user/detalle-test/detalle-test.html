@@ -1,50 +1,114 @@
 <section class="detalle">
-  <a routerLink="..">← Volver al catálogo</a>
-
   @if (test(); as t) {
     <header class="detalle__cabecera">
-      <h1>{{ t.nombre }}</h1>
+      <div class="detalle__titulo">
+        <nav class="detalle__migas" aria-label="Migas de pan">
+          <a routerLink="..">Catálogo de tests</a> <span aria-hidden="true">/</span> Detalle
+        </nav>
+        <h1>{{ t.nombre }}</h1>
+        @if (t.descripcion) {
+          <p class="texto-secundario">{{ t.descripcion }}</p>
+        }
+      </div>
       <div class="detalle__acciones">
-        <app-boton-favorito
-          [testId]="t.id"
-          [favorito]="t.favorito"
-          (favoritoChange)="alCambiarFavorito($event)"
-        />
-        <a class="btn btn--primario" routerLink="realizar">Empezar</a>
+        <button
+          type="button"
+          class="btn detalle__favorito"
+          [class.detalle__favorito--activo]="t.favorito"
+          [attr.aria-pressed]="t.favorito"
+          [disabled]="enviandoFavorito()"
+          (click)="alternarFavorito()"
+        >
+          <svg lucideHeart [size]="16" aria-hidden="true"></svg>
+          {{ t.favorito ? 'En favoritos' : 'Añadir a favoritos' }}
+        </button>
+        <a class="btn btn--secundario" routerLink="..">Volver</a>
+        <a class="btn btn--primario" routerLink="realizar">Empezar test</a>
       </div>
     </header>
 
-    @if (t.etiquetas.length) {
-      <div class="detalle__etiquetas">
-        @for (etiqueta of t.etiquetas; track etiqueta.id) {
-          <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
-            etiqueta.nombre
-          }}</span>
+    <div class="detalle__cuerpo">
+      <article class="detalle__tarjeta">
+        <h2 class="detalle__subtitulo">Información del test</h2>
+
+        <dl class="detalle__datos">
+          <div>
+            <dt>Nº de preguntas</dt>
+            <dd>{{ t.preguntas.length }}</dd>
+          </div>
+          <div>
+            <dt>Tiempo límite</dt>
+            <dd>{{ t.tiempoLimiteMin ? t.tiempoLimiteMin + ' minutos' : 'Sin límite' }}</dd>
+          </div>
+          <div>
+            <dt>Puntuación total</dt>
+            <dd>{{ t.puntuacionMaxima }} puntos</dd>
+          </div>
+          <div>
+            <dt>Penaliza fallos</dt>
+            <dd>{{ penalizaciones[t.penalizacionFallo] }}</dd>
+          </div>
+          @if (t.creadoPor) {
+            <div>
+              <dt>Creado por</dt>
+              <dd>{{ t.creadoPor }}</dd>
+            </div>
+          }
+          @if (t.fechaActualizacion) {
+            <div>
+              <dt>Última actualización</dt>
+              <dd>{{ t.fechaActualizacion | date: 'dd/MM/yyyy' }}</dd>
+            </div>
+          }
+        </dl>
+
+        @if (t.etiquetas.length) {
+          <div class="detalle__etiquetas">
+            <span class="detalle__etiqueta-titulo">Etiquetas</span>
+            <div class="detalle__etiquetas-lista">
+              @for (etiqueta of t.etiquetas; track etiqueta.id) {
+                <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                  etiqueta.nombre
+                }}</span>
+              }
+            </div>
+          </div>
         }
-      </div>
-    }
+      </article>
 
-    @if (t.descripcion) {
-      <p>{{ t.descripcion }}</p>
-    }
+      <aside class="detalle__tarjeta">
+        <h2 class="detalle__subtitulo">Tus intentos</h2>
+        <p class="texto-secundario detalle__intentos-resumen">
+          {{ intentos().length === 1 ? '1 realización de este test' : intentos().length + ' realizaciones de este test' }}
+        </p>
 
-    <dl class="detalle__datos">
-      <div>
-        <dt>Preguntas</dt>
-        <dd>{{ t.preguntas.length }}</dd>
-      </div>
-      <div>
-        <dt>Tiempo</dt>
-        <dd>{{ t.tiempoLimiteMin ? t.tiempoLimiteMin + ' min' : 'Sin límite' }}</dd>
-      </div>
-      <div>
-        <dt>Puntuación máxima</dt>
-        <dd>{{ t.puntuacionMaxima }}</dd>
-      </div>
-      <div>
-        <dt>Penalización</dt>
-        <dd>{{ penalizaciones[t.penalizacionFallo] }}</dd>
-      </div>
-    </dl>
+        @if (mejorNota() !== null) {
+          <p class="detalle__mejor">
+            <span>Mejor nota</span>
+            <strong>{{ mejorNota() | number: '1.1-1' }}</strong>
+          </p>
+        }
+
+        <ul class="detalle__intentos">
+          @for (r of intentos(); track r.id) {
+            <li>
+              <span>{{ r.fechaInicio | date: 'dd/MM/yyyy' }}</span>
+              <span class="detalle__intento-nota">
+                <span [class]="'badge ' + (r.nota >= 5 ? 'badge--verde' : 'badge--rojo')">{{
+                  r.nota | number: '1.1-1'
+                }}</span>
+                <a
+                  class="btn-icono"
+                  [routerLink]="['/app/realizaciones', r.id]"
+                  aria-label="Ver resultado"
+                >
+                  <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                </a>
+              </span>
+            </li>
+          }
+        </ul>
+      </aside>
+    </div>
   }
 </section>

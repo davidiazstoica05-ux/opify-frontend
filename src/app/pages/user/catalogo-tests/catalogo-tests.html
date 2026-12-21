@@ -1,26 +1,58 @@
 <section class="catalogo">
-  <h1>Catálogo de tests</h1>
+  <header class="catalogo__cabecera">
+    <h1>Catálogo de tests</h1>
+    @if (pagina(); as p) {
+      <p class="texto-secundario">
+        {{ p.totalElements }} tests disponibles. Filtra por etiqueta para encontrar el que necesitas.
+      </p>
+    }
+  </header>
 
   <div class="catalogo__filtros">
-    <div class="catalogo__buscador campo">
+    <label class="catalogo__buscador">
+      <svg lucideSearch [size]="16" aria-hidden="true"></svg>
       <input
         #caja
         type="search"
-        placeholder="Buscar por nombre o descripción"
-        aria-label="Buscar por nombre o descripción"
+        placeholder="Buscar test por nombre…"
+        aria-label="Buscar test por nombre"
         (keyup.enter)="buscar(caja.value)"
+        (search)="buscar(caja.value)"
       />
-      <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
-    </div>
+    </label>
 
-    <div class="campo catalogo__etiqueta">
+    <label class="catalogo__select">
       <select aria-label="Filtrar por etiqueta" (change)="filtrarPorEtiqueta(filtro.value)" #filtro>
-        <option value="">Todas las etiquetas</option>
+        <option value="">Etiqueta: Todas</option>
         @for (etiqueta of etiquetas(); track etiqueta.id) {
-          <option [value]="etiqueta.id">{{ etiqueta.nombre }}</option>
+          <option [value]="etiqueta.id" [selected]="etiqueta.id === etiquetaActiva()">
+            {{ etiqueta.nombre }}
+          </option>
         }
       </select>
-    </div>
+      <svg lucideChevronDown [size]="16" aria-hidden="true"></svg>
+    </label>
+  </div>
+
+  <div class="catalogo__chips" role="group" aria-label="Filtro rápido por etiqueta">
+    <button
+      type="button"
+      class="badge catalogo__chip"
+      [class.catalogo__chip--activo]="etiquetaActiva() === null"
+      (click)="filtrarPorEtiqueta('')"
+    >
+      Todas
+    </button>
+    @for (etiqueta of etiquetas(); track etiqueta.id) {
+      <button
+        type="button"
+        [class]="'badge catalogo__chip badge--' + etiqueta.color.toLowerCase()"
+        [class.catalogo__chip--activo]="etiquetaActiva() === etiqueta.id"
+        (click)="filtrarPorEtiqueta('' + etiqueta.id)"
+      >
+        {{ etiqueta.nombre }}
+      </button>
+    }
   </div>
 
   @if (pagina(); as p) {
@@ -28,24 +60,33 @@
       @for (test of p.content; track test.id) {
         <li class="tarjeta">
           <div class="tarjeta__cabecera">
-            <h2 class="tarjeta__titulo">{{ test.nombre }}</h2>
+            <div class="tarjeta__etiquetas">
+              @for (etiqueta of test.etiquetas; track etiqueta.id) {
+                <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                  etiqueta.nombre
+                }}</span>
+              }
+            </div>
             <app-boton-favorito [testId]="test.id" [(favorito)]="test.favorito" />
           </div>
+
+          <h2 class="tarjeta__titulo">{{ test.nombre }}</h2>
           @if (test.descripcion) {
             <p class="texto-secundario tarjeta__descripcion">{{ test.descripcion }}</p>
           }
-          <div class="tarjeta__etiquetas">
-            @for (etiqueta of test.etiquetas; track etiqueta.id) {
-              <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
-                etiqueta.nombre
-              }}</span>
-            }
+
+          <ul class="tarjeta__datos">
+            <li><svg lucideCircleHelp [size]="14" aria-hidden="true"></svg>{{ test.numPreguntas }} preguntas</li>
+            <li>
+              <svg lucideClock [size]="14" aria-hidden="true"></svg>
+              {{ test.tiempoLimiteMin ? test.tiempoLimiteMin + ' min' : 'Sin límite' }}
+            </li>
+            <li><svg lucideTarget [size]="14" aria-hidden="true"></svg>{{ test.puntuacionMaxima }} pts</li>
+          </ul>
+
+          <div class="tarjeta__pie">
+            <a class="btn btn--secundario" [routerLink]="[test.id]">Ver test</a>
           </div>
-          <p class="texto-secundario tarjeta__datos">
-            {{ test.numPreguntas }} preguntas ·
-            {{ test.tiempoLimiteMin ? test.tiempoLimiteMin + ' min' : 'Sin límite' }}
-          </p>
-          <a class="btn btn--primario" [routerLink]="[test.id]">Ver test</a>
         </li>
       }
     </ul>

@@ -1,5 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import {
+  LucideChevronDown,
+  LucideCircleHelp,
+  LucideClock,
+  LucideSearch,
+  LucideTarget,
+} from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { EtiquetaResponse, PageResponse, TestResumenResponse } from '../../../core/models';
@@ -10,7 +17,16 @@ import { Paginador } from '../../../shared/paginador/paginador';
 /** U2: catálogo de tests con buscador, filtro por etiqueta y paginador. */
 @Component({
   selector: 'app-catalogo-tests',
-  imports: [RouterLink, Paginador, BotonFavorito],
+  imports: [
+    RouterLink,
+    Paginador,
+    BotonFavorito,
+    LucideSearch,
+    LucideChevronDown,
+    LucideCircleHelp,
+    LucideClock,
+    LucideTarget,
+  ],
   templateUrl: './catalogo-tests.html',
   styleUrl: './catalogo-tests.scss',
 })
@@ -25,6 +41,8 @@ export class CatalogoTests implements OnInit {
   /** Filtros activos: se mantienen al cambiar de página. */
   private texto = '';
   private etiquetaId: number | null = null;
+  /** Etiqueta activa, para marcar el chip y el select. */
+  readonly etiquetaActiva = signal<number | null>(null);
 
   ngOnInit(): void {
     this.tests.etiquetas().subscribe({
@@ -51,6 +69,7 @@ export class CatalogoTests implements OnInit {
   /** El <select> da el id como texto; "" es "Todas las etiquetas". */
   filtrarPorEtiqueta(valor: string): void {
     this.etiquetaId = valor ? Number(valor) : null;
+    this.etiquetaActiva.set(this.etiquetaId);
     this.cargar(0);
   }
 }

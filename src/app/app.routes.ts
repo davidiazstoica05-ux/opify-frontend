@@ -42,6 +42,16 @@ export const routes: Routes = [
     ],
   },
 
+  // U4 es a pantalla completa (sin menú lateral), por eso va fuera de MainLayout.
+  // Debe ir ANTES de 'app' para que no la capture su ruta con hijas.
+  {
+    path: 'app/tests/:id/realizar',
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['USER'], rol: 'USER', pantalla: 'U4 · Realizar test' },
+    loadComponent: () =>
+      import('./pages/user/realizar-test/realizar-test').then((m) => m.RealizarTest),
+  },
+
   // ---------- Rol USER ----------
   {
     path: 'app',
@@ -62,12 +72,6 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/user/detalle-test/detalle-test').then((m) => m.DetalleTest),
         data: { pantalla: 'U3 · Detalle de test' },
-      },
-      {
-        path: 'tests/:id/realizar',
-        loadComponent: () =>
-          import('./pages/user/realizar-test/realizar-test').then((m) => m.RealizarTest),
-        data: { pantalla: 'U4 · Realizar test' },
       },
       {
         path: 'realizaciones',

@@ -1,6 +1,10 @@
 <section class="historial">
   <header class="historial__cabecera">
-    <h1>Mis realizaciones</h1>
+    <div>
+      <h1>Mis realizaciones</h1>
+      <p class="texto-secundario">Historial de todos los tests que has hecho</p>
+    </div>
+    <a class="btn btn--primario" routerLink="/app/tests">Hacer un test</a>
   </header>
 
   @if (pagina(); as p) {
@@ -10,52 +14,70 @@
         <a class="btn btn--primario" routerLink="/app/tests">Ir al catálogo</a>
       </div>
     } @else {
-      <table class="historial__tabla">
-        <thead>
-          <tr>
-            <th>Test</th>
-            <th>Fecha</th>
-            <th>Estado</th>
-            <th>Nota</th>
-            <th>Aciertos</th>
-            <th>Fallos</th>
-            <th>En blanco</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (r of p.content; track r.id) {
+      <div class="historial__tarjeta">
+        <table class="historial__tabla">
+          <thead>
             <tr>
-              <td>{{ r.testNombre }}</td>
-              <td>{{ r.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
-              <td>
-                <span
-                  class="badge"
-                  [class.badge--verde]="r.estado === 'FINALIZADA'"
-                  [class.badge--naranja]="r.estado === 'EN_CURSO'"
-                >
-                  {{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}
-                </span>
-              </td>
-              <!-- Una realización en curso aún no tiene nota -->
-              <td>{{ r.estado === 'FINALIZADA' ? (r.nota | number: '1.1-1') : '—' }}</td>
-              <td>{{ r.aciertos }}</td>
-              <td>{{ r.fallos }}</td>
-              <td>{{ r.enBlanco }}</td>
-              <td class="historial__acciones">
-                @if (r.estado === 'FINALIZADA') {
-                  <a class="btn btn--fantasma" [routerLink]="['/app/realizaciones', r.id]">
-                    Ver resultado
-                  </a>
-                }
-                <button type="button" class="btn btn--peligro" (click)="borrar(r)">Eliminar</button>
-              </td>
+              <th>Test</th>
+              <th>Fecha</th>
+              <th>Duración</th>
+              <th>Aciertos</th>
+              <th>Puntos</th>
+              <th>Nota</th>
+              <th>Estado</th>
+              <th>Acciones</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    }
+          </thead>
+          <tbody>
+            @for (r of p.content; track r.id) {
+              <tr>
+                <td>{{ r.testNombre }}</td>
+                <td>{{ r.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ duracion(r) }}</td>
+                <td>{{ r.aciertos }} / {{ r.aciertos + r.fallos + r.enBlanco }}</td>
+                <!-- Una realización en curso aún no tiene puntos ni nota -->
+                <td>{{ r.estado === 'FINALIZADA' ? (r.puntuacionObtenida | number: '1.2-2') : '—' }}</td>
+                <td>
+                  <span [class]="claseNota(r)">{{
+                    r.estado === 'FINALIZADA' ? (r.nota | number: '1.1-1') : '—'
+                  }}</span>
+                </td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.badge--naranja]="r.estado === 'EN_CURSO'"
+                  >
+                    {{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="historial__acciones">
+                    @if (r.estado === 'FINALIZADA') {
+                      <a
+                        class="btn-icono"
+                        [routerLink]="['/app/realizaciones', r.id]"
+                        aria-label="Ver resultado"
+                      >
+                        <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                      </a>
+                    }
+                    <button
+                      type="button"
+                      class="btn-icono btn-icono--peligro"
+                      aria-label="Eliminar realización"
+                      (click)="borrar(r)"
+                    >
+                      <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
 
-    <app-paginador [pagina]="p" etiqueta="realizaciones" (cambioPagina)="cargar($event)" />
+        <app-paginador [pagina]="p" etiqueta="realizaciones" (cambioPagina)="cargar($event)" />
+      </div>
+    }
   }
 </section>

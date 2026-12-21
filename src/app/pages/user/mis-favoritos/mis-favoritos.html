@@ -1,5 +1,16 @@
 <section class="favoritos">
-  <h1>Mis favoritos</h1>
+  <header class="favoritos__cabecera">
+    <div>
+      <h1>Mis favoritos</h1>
+      @if (pagina(); as p) {
+        <p class="texto-secundario">
+          {{ p.totalElements === 1 ? '1 test guardado' : p.totalElements + ' tests guardados' }} para
+          practicar más a menudo
+        </p>
+      }
+    </div>
+    <a class="btn btn--secundario" routerLink="/app/tests">Ir al catálogo</a>
+  </header>
 
   @if (pagina(); as p) {
     @if (p.totalElements === 0) {
@@ -12,27 +23,39 @@
         @for (favorito of p.content; track favorito.test.id) {
           <li class="tarjeta">
             <div class="tarjeta__cabecera">
-              <h2 class="tarjeta__titulo">{{ favorito.test.nombre }}</h2>
+              <div class="tarjeta__etiquetas">
+                @for (etiqueta of favorito.test.etiquetas; track etiqueta.id) {
+                  <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                    etiqueta.nombre
+                  }}</span>
+                }
+              </div>
               <app-boton-favorito
                 [testId]="favorito.test.id"
                 [favorito]="true"
                 (favoritoChange)="alQuitar()"
               />
             </div>
-            <div class="tarjeta__etiquetas">
-              @for (etiqueta of favorito.test.etiquetas; track etiqueta.id) {
-                <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
-                  etiqueta.nombre
-                }}</span>
-              }
+
+            <h2 class="tarjeta__titulo">{{ favorito.test.nombre }}</h2>
+
+            <ul class="tarjeta__datos">
+              <li>
+                <svg lucideCircleHelp [size]="14" aria-hidden="true"></svg>
+                {{ favorito.test.numPreguntas }} preguntas
+              </li>
+              <li>
+                <svg lucideClock [size]="14" aria-hidden="true"></svg>
+                {{ favorito.test.tiempoLimiteMin ? favorito.test.tiempoLimiteMin + ' min' : 'Sin límite' }}
+              </li>
+            </ul>
+
+            <div class="tarjeta__pie">
+              <span class="texto-secundario">
+                Añadido el {{ favorito.fechaAnadido | date: 'dd/MM/yyyy' }}
+              </span>
+              <a class="btn btn--primario" [routerLink]="['/app/tests', favorito.test.id]">Ver test</a>
             </div>
-            <p class="texto-secundario tarjeta__datos">
-              {{ favorito.test.numPreguntas }} preguntas · Añadido el
-              {{ favorito.fechaAnadido | date: 'dd/MM/yyyy' }}
-            </p>
-            <a class="btn btn--primario" [routerLink]="['/app/tests', favorito.test.id]"
-              >Ver test</a
-            >
           </li>
         }
       </ul>

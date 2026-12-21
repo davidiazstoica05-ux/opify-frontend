@@ -1,14 +1,35 @@
+// Figma: U3 · Detalle de test
 .detalle {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-width: 760px;
 
   &__cabecera {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  &__titulo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  &__migas {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
   &__acciones {
@@ -17,33 +38,127 @@
     gap: var(--space-3);
   }
 
-  &__etiquetas {
+  &__favorito {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+
+    &--activo {
+      background: var(--color-danger-soft);
+      border-color: var(--color-danger-soft);
+      color: var(--color-danger);
+
+      svg {
+        fill: currentColor;
+      }
+    }
+  }
+
+  // 2/3 información, 1/3 intentos
+  &__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  &__tarjeta {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  &__subtitulo {
+    font: var(--font-h3);
   }
 
   &__datos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: var(--space-3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
     margin: 0;
 
-    div {
-      padding: var(--space-4);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-    }
-
     dt {
-      font: var(--font-label);
+      font: var(--font-caption);
       color: var(--color-text-muted);
     }
 
     dd {
-      margin: var(--space-1) 0 0;
+      margin: 0;
       font: var(--font-body-strong);
     }
+  }
+
+  &__etiquetas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  &__etiqueta-titulo {
+    font: var(--font-caption);
+    color: var(--color-text-muted);
+  }
+
+  &__etiquetas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__intentos-resumen {
+    margin-top: calc(-1 * var(--space-3));
+    font: var(--font-caption);
+  }
+
+  &__mejor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font: var(--font-body-strong);
+
+    strong {
+      font: var(--font-h2);
+      font-size: 24px;
+    }
+  }
+
+  &__intentos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  &__intento-nota {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 1000px) {
+  .detalle__cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle__datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

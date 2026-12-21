@@ -25,20 +25,20 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
   &__logo {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 10px;
     padding: 0 var(--space-2);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
   }
 
   &__logo-marca {
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: var(--radius-sm);
     background: var(--color-accent);
     color: var(--color-text-inverse);
-    font: var(--font-body-strong);
+    font: var(--font-h2);
   }
 
   &__logo-texto {
@@ -58,8 +58,7 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
 
   // Título de la sección: MENÚ / GESTIÓN
   &__titulo {
-    padding: 0 var(--space-2);
-    margin-bottom: var(--space-2);
+    padding: 0 var(--space-3) var(--space-2);
     font: var(--font-caption);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -85,11 +84,11 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    height: 36px;
-    padding: 0 var(--space-2);
+    height: 40px;
+    padding: 0 var(--space-3);
     border-radius: var(--radius-sm);
     color: $texto-sidebar;
-    font: var(--font-label);
+    font: var(--font-body-strong);
     text-decoration: none;
     transition: background-color 0.15s;
 
@@ -120,9 +119,9 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
   &__usuario {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 10px;
     padding: var(--space-3);
-    border-radius: var(--radius-md);
+    border-radius: 10px;
     background: var(--color-sidebar-active);
   }
 
@@ -130,12 +129,12 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: var(--radius-full);
     background: var(--color-primary-soft);
     color: var(--color-primary);
-    font: var(--font-caption);
+    font: var(--font-label);
   }
 
   &__usuario-datos {
@@ -161,13 +160,13 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    height: 36px;
-    padding: 0 var(--space-2);
+    height: 40px;
+    padding: 0 var(--space-3);
     border: none;
     border-radius: var(--radius-sm);
     background: transparent;
     color: $texto-sidebar;
-    font: var(--font-label);
+    font: var(--font-body-strong);
     cursor: pointer;
 
     &:hover {
@@ -185,7 +184,7 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
 // ---------- Contenido (la pantalla de cada ruta) ----------
 .contenido {
   min-width: 0; // evita que una tabla ancha empuje el layout
-  padding: var(--space-6) var(--space-7);
+  padding: var(--space-6) 40px var(--space-7);
 }
 
 // Aviso de test a medias, encima de la pantalla actual.
