@@ -1,37 +1,118 @@
 @if (realizacion(); as r) {
-  <section class="realizar">
-    <h1>{{ r.testNombre }}</h1>
-    @if (segundos() > 0) {
-      <p>Tiempo restante: {{ textoReloj() }}</p>
-    }
-    <p>Pregunta {{ actual + 1 }} de {{ r.preguntas.length }}</p>
-
-    <!-- La pregunta que toca: r.preguntas[actual] -->
-    <h2>{{ r.preguntas[actual].enunciado }}</h2>
-
-    @for (opcion of r.preguntas[actual].opciones; track opcion.id) {
-      <label class="realizar__opcion">
-        <!-- checkbox si hay varias correctas, radio si solo una -->
-        <input
-          [type]="r.preguntas[actual].multiple ? 'checkbox' : 'radio'"
-          [checked]="estaMarcada(opcion.id)"
-          (change)="marcar(r.preguntas[actual], opcion.id)"
-        />
-        {{ opcion.texto }}
-      </label>
-    }
-
-    <div class="realizar__botones">
-      <button type="button" class="btn btn--secundario" [disabled]="actual === 0" (click)="anterior()">
-        Anterior
-      </button>
-
-      <!-- En la última pregunta, en vez de "Siguiente" sale "Finalizar" -->
-      @if (actual < r.preguntas.length - 1) {
-        <button type="button" class="btn btn--primario" (click)="siguiente()">Siguiente</button>
-      } @else {
-        <button type="button" class="btn btn--primario" (click)="finalizar()">Finalizar</button>
+  @let p = r.preguntas[actual];
+  <div class="realizar">
+    <header class="realizar__barra">
+      <span class="realizar__logo" aria-hidden="true">o</span>
+      <div class="realizar__test">
+        <strong>{{ r.testNombre }}</strong>
+        <span>{{ r.preguntas.length }} preguntas · {{ puntosTotales(r) }} puntos</span>
+      </div>
+      @if (segundos() > 0) {
+        <span class="realizar__reloj" [class.realizar__reloj--poco]="segundos() < 60">
+          <svg lucideClock [size]="16" aria-hidden="true"></svg>
+          {{ textoReloj() }} restantes
+        </span>
       }
-    </div>
-  </section>
+      <a class="btn btn--secundario" routerLink="/app/tests">Guardar y salir</a>
+    </header>
+
+    <main class="realizar__cuerpo">
+      <section class="realizar__pregunta">
+        <div class="realizar__meta">
+          <span class="texto-secundario">Pregunta {{ actual + 1 }} de {{ r.preguntas.length }}</span>
+          <span class="realizar__chips">
+            @if (p.multiple) {
+              <span class="badge badge--turquesa">Varias correctas</span>
+            }
+            <span class="badge">{{ p.puntuacion }} {{ p.puntuacion === 1 ? 'punto' : 'puntos' }}</span>
+          </span>
+        </div>
+
+        <div
+          class="realizar__progreso"
+          role="progressbar"
+          [attr.aria-valuenow]="actual + 1"
+          aria-valuemin="1"
+          [attr.aria-valuemax]="r.preguntas.length"
+        >
+          <span [style.width.%]="((actual + 1) / r.preguntas.length) * 100"></span>
+        </div>
+
+        <h1 class="realizar__enunciado">{{ p.enunciado }}</h1>
+        @if (p.multiple) {
+          <p class="texto-secundario">Selecciona todas las respuestas que consideres correctas.</p>
+        }
+
+        <div class="realizar__opciones">
+          @for (opcion of p.opciones; track opcion.id; let i = $index) {
+            <label class="realizar__opcion" [class.realizar__opcion--marcada]="estaMarcada(opcion.id)">
+              <input
+                class="realizar__input"
+                [type]="p.multiple ? 'checkbox' : 'radio'"
+                [checked]="estaMarcada(opcion.id)"
+                (change)="marcar(p, opcion.id)"
+              />
+              <span class="realizar__marca" [class.realizar__marca--radio]="!p.multiple">
+                @if (estaMarcada(opcion.id)) {
+                  <svg lucideCheck [size]="14" [strokeWidth]="3" aria-hidden="true"></svg>
+                }
+              </span>
+              <span class="realizar__letra">{{ letra(i) }}</span>
+              <span>{{ opcion.texto }}</span>
+            </label>
+          }
+        </div>
+
+        <div class="realizar__botones">
+          <button type="button" class="btn btn--secundario" [disabled]="actual === 0" (click)="anterior()">
+            Anterior
+          </button>
+          <span class="realizar__derecha">
+            <button type="button" class="btn btn--fantasma" (click)="dejarEnBlanco(r)">
+              Dejar en blanco
+            </button>
+            @if (actual < r.preguntas.length - 1) {
+              <button type="button" class="btn btn--primario" (click)="siguiente()">Siguiente</button>
+            } @else {
+              <button type="button" class="btn btn--primario" (click)="finalizar()">Finalizar</button>
+            }
+          </span>
+        </div>
+      </section>
+
+      <aside class="realizar__panel">
+        <div>
+          <h2 class="realizar__panel-titulo">Preguntas</h2>
+          <p class="texto-secundario realizar__panel-resumen">
+            {{ totalRespondidas(r) }} respondidas · {{ r.preguntas.length - totalRespondidas(r) }} pendientes
+          </p>
+        </div>
+
+        <div class="realizar__numeros">
+          @for (pregunta of r.preguntas; track pregunta.preguntaId; let i = $index) {
+            <button
+              type="button"
+              [class]="'realizar__numero realizar__numero--' + estado(pregunta, i)"
+              [attr.aria-current]="i === actual ? 'step' : null"
+              (click)="ir(i)"
+            >
+              {{ i + 1 }}
+            </button>
+          }
+        </div>
+
+        <ul class="realizar__leyenda">
+          <li><span class="realizar__numero--respondida"></span>Respondida</li>
+          <li><span class="realizar__numero--blanco"></span>Dejada en blanco</li>
+          <li><span class="realizar__numero--actual"></span>Actual</li>
+          <li><span class="realizar__numero--pendiente"></span>Sin responder</li>
+        </ul>
+
+        <div class="realizar__finalizar">
+          <button type="button" class="btn btn--primario" (click)="finalizar()">Finalizar y corregir</button>
+          <p class="texto-secundario">Al finalizar se guarda la realización y se calcula tu nota.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
 }
