@@ -50,7 +50,11 @@ export const routes: Routes = [
     data: { roles: ['USER'], rol: 'USER' },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-      { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
+      {
+        path: 'inicio',
+        loadComponent: () => import('./pages/user/inicio/inicio').then((m) => m.Inicio),
+        data: { pantalla: 'U1 · Inicio' },
+      },
       {
         path: 'tests',
         loadComponent: () =>
@@ -82,7 +86,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
         data: { pantalla: 'U5 · Resultado' },
       },
-      { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
+      {
+        path: 'estadisticas',
+        loadComponent: () =>
+          import('./pages/user/mis-estadisticas/mis-estadisticas').then((m) => m.MisEstadisticas),
+        data: { pantalla: 'U8 · Estadísticas' },
+      },
       {
         path: 'favoritos',
         loadComponent: () =>
