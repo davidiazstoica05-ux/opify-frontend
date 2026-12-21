@@ -1,0 +1,284 @@
+// Figma: U4 · Realizar test (en curso). Pantalla completa, sin menú lateral.
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.realizar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__barra {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) 32px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    font: var(--font-h2);
+  }
+
+  &__test {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      font: var(--font-body-strong);
+    }
+
+    span {
+      font: var(--font-caption);
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__reloj {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+    font: var(--font-body-strong);
+
+    &--poco {
+      background: var(--color-danger-soft);
+      color: var(--color-danger);
+    }
+  }
+
+  &__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--space-5);
+    flex: 1;
+    padding: var(--space-5) var(--space-6) var(--space-5) 40px;
+  }
+
+  &__pregunta,
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5) 32px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__chips {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  &__progreso {
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: var(--color-primary);
+    }
+  }
+
+  &__enunciado {
+    font: var(--font-h2);
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  &__opciones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  &__opcion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-bg);
+    }
+
+    &:has(.realizar__input:focus-visible) {
+      box-shadow: var(--focus-ring);
+    }
+
+    &--marcada,
+    &--marcada:hover {
+      border: 2px solid var(--color-primary);
+      padding: 15px;
+      background: var(--color-primary-soft);
+    }
+  }
+
+  // El input real queda oculto pero accesible; lo que se ve es .realizar__marca
+  &__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__marca {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-text-inverse);
+
+    &--radio {
+      border-radius: var(--radius-full);
+    }
+  }
+
+  &__opcion--marcada &__marca {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  &__letra {
+    width: 16px;
+    color: var(--color-text-muted);
+  }
+
+  &__botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: var(--space-5);
+  }
+
+  &__derecha {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  // ---------- Panel de preguntas ----------
+  &__panel-titulo {
+    font: var(--font-h3);
+  }
+
+  &__panel-resumen {
+    font: var(--font-caption);
+  }
+
+  &__numeros {
+    display: grid;
+    grid-template-columns: repeat(5, 44px);
+    gap: var(--space-2);
+  }
+
+  &__numero {
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: var(--font-body-strong);
+    cursor: pointer;
+
+    &--respondida {
+      border-color: var(--color-primary-soft);
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    &--blanco {
+      border-color: var(--color-warning-soft);
+      background: var(--color-warning-soft);
+      color: var(--color-warning);
+    }
+
+    &--actual {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    &--pendiente {
+      background: var(--color-surface);
+    }
+  }
+
+  &__leyenda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-muted);
+    font: var(--font-caption);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    span {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--color-border);
+      // pierden el tamaño de botón al reutilizar las clases de color
+      font-size: 0;
+    }
+  }
+
+  &__finalizar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: auto;
+
+    p {
+      font: var(--font-caption);
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .realizar__cuerpo {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+  }
+}

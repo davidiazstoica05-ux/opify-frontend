@@ -1,0 +1,52 @@
+<nav class="paginador" aria-label="Paginación">
+  <p class="paginador__resumen">
+    @if (pagina().totalElements === 0) {
+      No hay {{ etiqueta() }}
+    } @else {
+      Mostrando {{ desde() }}–{{ hasta() }} de {{ pagina().totalElements }} {{ etiqueta() }}
+    }
+  </p>
+
+  @if (pagina().totalPages > 0) {
+    <ul class="paginador__botones">
+      <li>
+        <button
+          type="button"
+          class="paginador__boton"
+          [disabled]="pagina().first"
+          (click)="ir(pagina().page - 1)"
+          aria-label="Página anterior"
+        >
+          <svg lucideChevronLeft [size]="16"></svg>
+        </button>
+      </li>
+
+      @for (n of numeros(); track n) {
+        <li>
+          <button
+            type="button"
+            class="paginador__boton"
+            [class.paginador__boton--activa]="n === pagina().page"
+            [attr.aria-current]="n === pagina().page ? 'page' : null"
+            [attr.aria-label]="'Página ' + (n + 1)"
+            (click)="ir(n)"
+          >
+            {{ n + 1 }}
+          </button>
+        </li>
+      }
+
+      <li>
+        <button
+          type="button"
+          class="paginador__boton"
+          [disabled]="pagina().last"
+          (click)="ir(pagina().page + 1)"
+          aria-label="Página siguiente"
+        >
+          <svg lucideChevronRight [size]="16"></svg>
+        </button>
+      </li>
+    </ul>
+  }
+</nav>

@@ -1,0 +1,59 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="sidebar__logo">
+    <span class="sidebar__logo-marca" aria-hidden="true">o</span>
+    <span class="sidebar__logo-texto">opify</span>
+    @if (esAdmin()) {
+      <span class="sidebar__logo-admin">ADMIN</span>
+    }
+  </div>
+
+  <!-- Enlaces -->
+  <nav class="sidebar__nav" [attr.aria-label]="esAdmin() ? 'Gestión' : 'Menú'">
+    <p class="sidebar__titulo">{{ esAdmin() ? 'Gestión' : 'Menú' }}</p>
+
+    <ul class="sidebar__lista">
+      @for (item of items(); track item.texto) {
+        <li>
+          <a
+            class="sidebar__enlace"
+            [routerLink]="item.ruta"
+            routerLinkActive="sidebar__enlace--activo"
+            ariaCurrentWhenActive="page"
+          >
+            <svg [lucideIcon]="item.icono" [size]="18"></svg>
+            <span>{{ item.texto }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <!-- Usuario y cerrar sesión -->
+  <div class="sidebar__pie">
+    <div class="sidebar__usuario">
+      <span class="sidebar__avatar" aria-hidden="true">{{ iniciales() }}</span>
+      <div class="sidebar__usuario-datos">
+        <span class="sidebar__usuario-nombre">{{ usuario().nombre }}</span>
+        <span class="sidebar__usuario-email">{{ usuario().email }}</span>
+      </div>
+    </div>
+
+    <button type="button" class="sidebar__salir" (click)="cerrarSesion()">
+      <svg lucideLogOut [size]="18"></svg>
+      <span>Cerrar sesión</span>
+    </button>
+  </div>
+</aside>
+
+<main class="contenido">
+  @if (enCurso(); as t) {
+    <div class="contenido__en-curso">
+      Tienes a medias «{{ t.realizacion.testNombre }}».
+      <a class="btn btn--primario" [routerLink]="['/app/tests', t.realizacion.testId, 'realizar']">
+        Volver al test
+      </a>
+    </div>
+  }
+  <router-outlet />
+</main>

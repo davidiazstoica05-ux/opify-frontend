@@ -1,0 +1,225 @@
+<section class="estadisticas">
+  <header class="estadisticas__cabecera">
+    <div class="estadisticas__titulo">
+      <h1>Estadísticas</h1>
+      <p class="texto-secundario">Analiza tu evolución y detecta qué temas reforzar</p>
+    </div>
+
+    <div class="estadisticas__filtros">
+      <select
+        #periodo
+        class="estadisticas__select"
+        aria-label="Periodo"
+        (change)="cambiarDias(periodo.value)"
+      >
+        @for (n of opcionesDias; track n) {
+          <option [value]="n" [selected]="n === dias()">Periodo: {{ textoDias[n] }}</option>
+        }
+      </select>
+
+      <select
+        #etiqueta
+        class="estadisticas__select"
+        aria-label="Etiqueta"
+        (change)="cambiarEtiqueta(etiqueta.value)"
+      >
+        <option value="" [selected]="etiquetaId() === null">Etiqueta: Todas</option>
+        @for (e of etiquetas(); track e.id) {
+          <option [value]="e.id" [selected]="e.id === etiquetaId()">Etiqueta: {{ e.nombre }}</option>
+        }
+      </select>
+    </div>
+  </header>
+
+  @if (datos(); as d) {
+    @if (hayDatos()) {
+      <div class="estadisticas__cifras">
+        <article class="cifra">
+          <div class="cifra__cabecera">
+            <h2>Tests realizados</h2>
+            <span class="cifra__icono cifra__icono--exito">
+              <svg lucideFileText [size]="16"></svg>
+            </span>
+          </div>
+          <p class="cifra__valor">{{ realizados() }}</p>
+          <p class="cifra__detalle">
+            {{ d.totalRealizaciones }} finalizados · {{ d.realizacionesEnCurso }} en curso
+          </p>
+        </article>
+
+        <article class="cifra">
+          <div class="cifra__cabecera">
+            <h2>Nota media</h2>
+            <span class="cifra__icono cifra__icono--info">
+              <svg lucideTarget [size]="16"></svg>
+            </span>
+          </div>
+          <p class="cifra__valor">{{ d.notaMedia | number: '1.1-1' : 'es' }}</p>
+          <p class="cifra__detalle">
+            @if (diferencia(); as dif) {
+              {{ dif > 0 ? '+' : '' }}{{ dif | number: '1.1-1' : 'es' }} vs. {{ textoAnterior() }}
+            } @else if (diferencia() === 0) {
+              igual que el {{ textoAnterior() }}
+            } @else {
+              sin datos del {{ textoAnterior() }}
+            }
+          </p>
+        </article>
+
+        <article class="cifra">
+          <div class="cifra__cabecera">
+            <h2>% de aciertos</h2>
+            <span class="cifra__icono cifra__icono--exito">
+              <svg lucideCheck [size]="16"></svg>
+            </span>
+          </div>
+          <p class="cifra__valor">{{ porcentaje(d.aciertosTotales) | number: '1.0-0' : 'es' }} %</p>
+          <p class="cifra__detalle">sobre {{ preguntas() | number: '1.0-0' : 'es' }} preguntas</p>
+        </article>
+
+        <article class="cifra">
+          <div class="cifra__cabecera">
+            <h2>Tiempo medio por test</h2>
+            <span class="cifra__icono cifra__icono--aviso">
+              <svg lucideClock [size]="16"></svg>
+            </span>
+          </div>
+          <p class="cifra__valor">{{ d.tiempoMedioMinutos | number: '1.0-0' : 'es' }} min</p>
+          <p class="cifra__detalle">en tests finalizados</p>
+        </article>
+      </div>
+
+      <div class="estadisticas__fila">
+        <article class="bloque">
+          <header>
+            <h2 class="bloque__titulo">Evolución de la nota</h2>
+            <p class="bloque__subtitulo">Nota (0–10) de cada realización finalizada</p>
+          </header>
+          <div class="estadisticas__lienzo">
+            <canvas
+              baseChart
+              type="line"
+              role="img"
+              [attr.aria-label]="textoEvolucion()"
+              [data]="evolucion()"
+              [options]="opcionesEvolucion"
+            ></canvas>
+          </div>
+        </article>
+
+        <article class="bloque">
+          <header>
+            <h2 class="bloque__titulo">Resultado global</h2>
+            <p class="bloque__subtitulo">
+              {{ preguntas() | number: '1.0-0' : 'es' }} preguntas respondidas
+            </p>
+          </header>
+          <div class="estadisticas__donut">
+            <canvas
+              baseChart
+              type="doughnut"
+              role="img"
+              aria-label="Aciertos, fallos y preguntas en blanco"
+              [data]="resultados()"
+              [options]="opcionesResultados"
+            ></canvas>
+          </div>
+          <ul class="leyenda">
+            <li>
+              <span class="leyenda__punto leyenda__punto--acierto"></span>
+              <span>Aciertos</span>
+              <strong>
+                {{ d.aciertosTotales }} · {{ porcentaje(d.aciertosTotales) | number: '1.0-0' : 'es' }} %
+              </strong>
+            </li>
+            <li>
+              <span class="leyenda__punto leyenda__punto--fallo"></span>
+              <span>Fallos</span>
+              <strong>
+                {{ d.fallosTotales }} · {{ porcentaje(d.fallosTotales) | number: '1.0-0' : 'es' }} %
+              </strong>
+            </li>
+            <li>
+              <span class="leyenda__punto leyenda__punto--blanco"></span>
+              <span>En blanco</span>
+              <strong>
+                {{ d.enBlancoTotales }} · {{ porcentaje(d.enBlancoTotales) | number: '1.0-0' : 'es' }} %
+              </strong>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="estadisticas__fila estadisticas__fila--abajo">
+        <article class="bloque">
+          <header>
+            <h2 class="bloque__titulo">% de aciertos por etiqueta</h2>
+            <p class="bloque__subtitulo">Te ayuda a saber qué temas dominas</p>
+          </header>
+          <div class="estadisticas__lienzo">
+            <canvas
+              baseChart
+              type="bar"
+              role="img"
+              [attr.aria-label]="textoEtiquetas()"
+              [data]="porEtiqueta()"
+              [options]="opcionesPorEtiqueta"
+              [plugins]="pluginsPorEtiqueta"
+            ></canvas>
+          </div>
+        </article>
+
+        <article class="bloque">
+          <header>
+            <h2 class="bloque__titulo">Tests a reforzar</h2>
+            <p class="bloque__subtitulo">Tu nota media más baja</p>
+          </header>
+          @if (d.testsAReforzar.length) {
+            <div class="estadisticas__tabla">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Test</th>
+                    <th class="estadisticas__col-num">Intentos</th>
+                    <th class="estadisticas__col-num">Media</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (t of d.testsAReforzar; track t.testId) {
+                    <tr>
+                      <td>{{ t.testNombre }}</td>
+                      <td>{{ t.intentos }}</td>
+                      <td>
+                        <span
+                          class="badge"
+                          [class.badge--rojo]="t.notaMedia < 5"
+                          [class.badge--verde]="t.notaMedia >= 5"
+                        >
+                          {{ t.notaMedia | number: '1.1-1' : 'es' }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="texto-secundario">No hay tests que reforzar en este periodo.</p>
+          }
+        </article>
+      </div>
+    } @else {
+      <p class="texto-secundario">
+        No hay tests terminados en este periodo: cambia el filtro o termina alguno para ver tu
+        progreso.
+      </p>
+    }
+  } @else if (fallo()) {
+    <div class="estadisticas__error">
+      <p class="texto-secundario">No se han podido cargar las estadísticas.</p>
+      <button type="button" class="btn btn--secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+</section>

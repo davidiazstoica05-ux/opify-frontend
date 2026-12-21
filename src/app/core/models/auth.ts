@@ -12,7 +12,7 @@ export interface LoginResponse {
 
 export interface RegisterRequest {
   nombre: string;
-  apellidos?: string;
+  apellidos: string;
   username: string;
   email: string;
   password: string;

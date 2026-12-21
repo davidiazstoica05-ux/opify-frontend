@@ -1,0 +1,197 @@
+<section class="perfil">
+  <header class="perfil__cabecera">
+    <h1>Mi perfil</h1>
+    <p class="texto-secundario">Gestiona tus datos personales y tu contraseña</p>
+  </header>
+
+  @if (usuario(); as u) {
+    <div class="perfil__fila">
+      <!-- Datos personales (U9) -->
+      <article class="tarjeta perfil__datos">
+        <div class="perfil__usuario">
+          <span class="perfil__avatar" aria-hidden="true">{{ iniciales() }}</span>
+          <div class="perfil__usuario-texto">
+            <div class="perfil__nombre">
+              <h2>{{ nombreCompleto() }}</h2>
+              <span class="badge badge--azul">{{ esAdmin() ? 'ADMIN' : 'USUARIO' }}</span>
+            </div>
+            <p class="perfil__alta">Miembro desde el {{ u.fechaAlta | date: 'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <hr class="perfil__separador" />
+
+        <form class="perfil__form" [formGroup]="datosForm" (ngSubmit)="guardarDatos()" novalidate>
+          <h3 class="tarjeta__titulo">Datos personales</h3>
+
+          <div class="perfil__campos">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" formControlName="nombre" autocomplete="given-name" />
+              <app-error-campo [control]="datosForm.controls.nombre" />
+            </div>
+            <div class="campo">
+              <label for="apellidos">Apellidos</label>
+              <input id="apellidos" formControlName="apellidos" autocomplete="family-name" />
+              <app-error-campo [control]="datosForm.controls.apellidos" />
+            </div>
+            <div class="campo">
+              <label for="username">Nombre de usuario</label>
+              <!-- Fuera del formulario: PUT /auth/me no cambia el username -->
+              <input id="username" [value]="u.username" readonly />
+              <p class="perfil__pista">No se puede cambiar</p>
+            </div>
+            <div class="campo">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" autocomplete="email" />
+              <app-error-campo [control]="datosForm.controls.email" />
+            </div>
+          </div>
+
+          <div class="perfil__acciones">
+            <button
+              type="button"
+              class="btn btn--secundario"
+              [disabled]="datosForm.pristine || guardandoDatos()"
+              (click)="descartarDatos()"
+            >
+              Descartar
+            </button>
+            <button
+              type="submit"
+              class="btn btn--primario"
+              [disabled]="datosForm.pristine || guardandoDatos()"
+            >
+              {{ guardandoDatos() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Cambiar contraseña (U9) -->
+      <article class="tarjeta perfil__contrasena">
+        <header>
+          <h3 class="tarjeta__titulo">Cambiar contraseña</h3>
+          <p class="perfil__pista">Por seguridad te pediremos la actual</p>
+        </header>
+        <form
+          class="perfil__form"
+          [formGroup]="passwordForm"
+          (ngSubmit)="cambiarPassword()"
+          novalidate
+        >
+          <div class="campo">
+            <label for="oldPassword">Contraseña actual</label>
+            <div class="contrasena">
+              <input
+                id="oldPassword"
+                [type]="verOld() ? 'text' : 'password'"
+                formControlName="oldPassword"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verOld() ? 'Ocultar contraseña actual' : 'Mostrar contraseña actual'
+                "
+                (click)="verOld.set(!verOld())"
+              >
+                @if (verOld()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <app-error-campo [control]="passwordForm.controls.oldPassword" />
+          </div>
+          <div class="campo">
+            <label for="newPassword">Nueva contraseña</label>
+            <div class="contrasena">
+              <input
+                id="newPassword"
+                [type]="verNew() ? 'text' : 'password'"
+                formControlName="newPassword"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verNew() ? 'Ocultar nueva contraseña' : 'Mostrar nueva contraseña'
+                "
+                (click)="verNew.set(!verNew())"
+              >
+                @if (verNew()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <p class="perfil__pista">Entre 8 y 64 caracteres</p>
+            <app-error-campo [control]="passwordForm.controls.newPassword" />
+          </div>
+          <div class="campo">
+            <label for="verifyNewPassword">Repetir nueva contraseña</label>
+            <div class="contrasena">
+              <input
+                id="verifyNewPassword"
+                [type]="verVerify() ? 'text' : 'password'"
+                formControlName="verifyNewPassword"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="contrasena__ver"
+                [attr.aria-label]="
+                  verVerify()
+                    ? 'Ocultar repetir nueva contraseña'
+                    : 'Mostrar repetir nueva contraseña'
+                "
+                (click)="verVerify.set(!verVerify())"
+              >
+                @if (verVerify()) {
+                  <svg lucideEyeOff [size]="16"></svg>
+                } @else {
+                  <svg lucideEye [size]="16"></svg>
+                }
+              </button>
+            </div>
+            <app-error-campo [control]="passwordForm.controls.verifyNewPassword" />
+          </div>
+
+          @if (errorPassword()) {
+            <p class="perfil__error" role="alert">{{ errorPassword() }}</p>
+          }
+
+          <button
+            type="submit"
+            class="btn btn--primario perfil__boton-ancho"
+            [disabled]="guardandoPassword()"
+          >
+            {{ guardandoPassword() ? 'Actualizando…' : 'Actualizar contraseña' }}
+          </button>
+        </form>
+      </article>
+    </div>
+
+    <!-- Zona de peligro (U10). Solo USER: el back no deja darse de baja a un ADMIN -->
+    @if (!esAdmin()) {
+      <article class="tarjeta perfil__peligro">
+        <div class="perfil__peligro-texto">
+          <h3 class="tarjeta__titulo">Eliminar mi cuenta</h3>
+          <p class="texto-secundario">
+            No podrás volver a entrar con esta cuenta. Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <button type="button" class="btn btn--peligro" (click)="eliminarCuenta()">
+          Eliminar cuenta
+        </button>
+      </article>
+    }
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+</section>

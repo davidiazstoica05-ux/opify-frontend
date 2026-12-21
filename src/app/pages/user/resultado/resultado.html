@@ -1,0 +1,196 @@
+@if (resultado(); as res) {
+  @let r = res.resumen;
+  @let total = r.aciertos + r.fallos + r.enBlanco;
+  <section class="resultado">
+    <header class="resultado__cabecera">
+      <div class="resultado__titulo">
+        <nav class="resultado__migas" aria-label="Migas de pan">
+          @if (esAdmin) {
+            <a routerLink="/admin/realizaciones">Realizaciones</a>
+          } @else {
+            <a routerLink="/app/realizaciones">Mis realizaciones</a>
+          }
+          <span aria-hidden="true">/</span> Detalle
+        </nav>
+        <h1>{{ r.testNombre }}</h1>
+        <p class="texto-secundario">
+          Realizado el {{ r.fechaInicio | date: "dd/MM/yyyy 'a las' HH:mm" }} ·
+          {{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}
+          @if (esAdmin) {
+            · {{ r.username }}
+          }
+        </p>
+      </div>
+      <div class="resultado__acciones">
+        @if (esAdmin) {
+          <button type="button" class="btn btn--secundario" (click)="volver()">Volver</button>
+        } @else {
+          <a class="btn btn--secundario" routerLink="/app/realizaciones">Volver</a>
+          <a class="btn btn--primario" [routerLink]="['/app/tests', r.testId, 'realizar']">Repetir test</a>
+        }
+      </div>
+    </header>
+
+    <!-- Resumen: nota y contadores -->
+    <div class="resultado__resumen">
+      @if (r.estado === 'FINALIZADA') {
+      <article class="resultado__nota" [class.resultado__nota--suspenso]="r.nota < 5">
+        <span class="resultado__nota-titulo">Nota final</span>
+        <p class="resultado__nota-valor">{{ r.nota | number: '1.1-1': 'es' }} <small>/ 10</small></p>
+        <span class="badge" [class.badge--verde]="r.nota >= 5" [class.badge--rojo]="r.nota < 5">
+          {{ r.nota >= 5 ? 'Aprobado' : 'Suspenso' }}
+        </span>
+        <span class="resultado__nota-puntos">
+          {{ r.puntuacionObtenida | number: '1.2-2': 'es' }} de {{ r.puntuacionMaxima | number: '1.0-2': 'es' }} puntos
+        </span>
+      </article>
+      } @else {
+        <article class="resultado__dato">
+          <div class="resultado__dato-cabecera"><span>Nota final</span></div>
+          <strong>—</strong>
+          <span class="texto-secundario">test sin terminar</span>
+        </article>
+      }
+
+      <article class="resultado__dato">
+        <div class="resultado__dato-cabecera">
+          <span>Aciertos</span>
+          <span class="resultado__icono resultado__icono--verde"><svg lucideCheck [size]="16" aria-hidden="true"></svg></span>
+        </div>
+        <strong>{{ r.aciertos }}</strong>
+        <span class="texto-secundario">
+          {{ total ? ((r.aciertos / total) * 100 | number: '1.0-0': 'es') : 0 }} % de las preguntas
+        </span>
+      </article>
+
+      <article class="resultado__dato">
+        <div class="resultado__dato-cabecera">
+          <span>Fallos</span>
+          <span class="resultado__icono resultado__icono--rojo"><svg lucideX [size]="16" aria-hidden="true"></svg></span>
+        </div>
+        <strong>{{ r.fallos }}</strong>
+        <span class="texto-secundario">
+          @if (penalizacion() < 0) {
+            {{ penalizacion() | number: '1.2-2' : 'es' }} puntos por penalización
+          } @else {
+            sin penalización
+          }
+        </span>
+      </article>
+
+      <article class="resultado__dato">
+        <div class="resultado__dato-cabecera">
+          <span>En blanco</span>
+          <span class="resultado__icono resultado__icono--naranja"><svg lucideCircleHelp [size]="16" aria-hidden="true"></svg></span>
+        </div>
+        <strong>{{ r.enBlanco }}</strong>
+        <span class="texto-secundario">no puntúan</span>
+      </article>
+
+      <article class="resultado__dato">
+        <div class="resultado__dato-cabecera">
+          <span>Duración</span>
+          <span class="resultado__icono resultado__icono--turquesa"><svg lucideClock [size]="16" aria-hidden="true"></svg></span>
+        </div>
+        <strong>{{ duracion() }}</strong>
+        <span class="texto-secundario">mm:ss</span>
+      </article>
+    </div>
+
+    <!-- Corrección de cada pregunta -->
+    <section class="resultado__correccion">
+      <header class="resultado__correccion-cabecera">
+        <div>
+          <h2>Corrección pregunta a pregunta</h2>
+          <p class="texto-secundario">
+            {{ esAdmin ? 'Se muestran las respuestas marcadas y las correctas' : 'Se muestran tus respuestas y las correctas' }}
+          </p>
+        </div>
+        <div class="resultado__filtros" role="group" aria-label="Filtrar la corrección">
+          <button
+            type="button"
+            class="badge"
+            [class.badge--verde]="filtro() === 'todas'"
+            (click)="filtro.set('todas')"
+          >
+            Todas ({{ total }})
+          </button>
+          <button
+            type="button"
+            class="badge"
+            [class.badge--verde]="filtro() === 'fallos'"
+            (click)="filtro.set('fallos')"
+          >
+            Fallos ({{ r.fallos }})
+          </button>
+          <button
+            type="button"
+            class="badge"
+            [class.badge--verde]="filtro() === 'blanco'"
+            (click)="filtro.set('blanco')"
+          >
+            En blanco ({{ r.enBlanco }})
+          </button>
+        </div>
+      </header>
+
+      @for (item of visibles(); track item.respuesta.preguntaId) {
+        @let respuesta = item.respuesta;
+        <article class="resultado__pregunta">
+          <div class="resultado__pregunta-cabecera">
+            <span class="texto-secundario">Pregunta {{ item.numero }}</span>
+            <span
+              class="badge"
+              [class.badge--verde]="estado(respuesta) === 'correcta'"
+              [class.badge--rojo]="estado(respuesta) === 'incorrecta'"
+              [class.badge--naranja]="estado(respuesta) === 'blanco'"
+            >
+              @switch (estado(respuesta)) {
+                @case ('correcta') {
+                  Correcta · {{ respuesta.puntos > 0 ? '+' : '' }}{{ respuesta.puntos | number: '1.2-2': 'es' }}
+                }
+                @case ('incorrecta') {
+                  Incorrecta · {{ respuesta.puntos | number: '1.2-2': 'es' }}
+                }
+                @default {
+                  En blanco
+                }
+              }
+            </span>
+          </div>
+
+          <h3 class="resultado__enunciado">{{ respuesta.enunciado }}</h3>
+
+          <ul class="resultado__opciones">
+            @for (opcion of respuesta.opciones; track opcion.id; let i = $index) {
+              @let marcada = respuesta.opcionesMarcadas.includes(opcion.id);
+              <li
+                class="resultado__opcion"
+                [class.resultado__opcion--correcta]="opcion.correcta"
+                [class.resultado__opcion--fallada]="!opcion.correcta && marcada"
+              >
+                <span class="resultado__marca">
+                  @if (opcion.correcta) {
+                    <svg lucideCheck [size]="14" [strokeWidth]="3" aria-label="Respuesta correcta"></svg>
+                  } @else if (marcada) {
+                    <svg lucideX [size]="14" [strokeWidth]="3" aria-label="Respuesta marcada, incorrecta"></svg>
+                  }
+                </span>
+                <span class="resultado__letra">{{ letra(i) }}</span>
+                <span>{{ opcion.texto }}</span>
+              </li>
+            }
+          </ul>
+
+          @if (respuesta.explicacion) {
+            <p class="resultado__explicacion">Explicación: {{ respuesta.explicacion }}</p>
+          }
+        </article>
+      } @empty {
+        <p class="texto-secundario">
+          {{ res.respuestas.length ? 'No hay preguntas con este filtro.' : 'Esta realización no tiene respuestas guardadas.' }}
+        </p>
+      }
+    </section>
+  </section>
+}

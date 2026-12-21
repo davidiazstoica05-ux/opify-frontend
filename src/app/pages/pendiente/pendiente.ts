@@ -18,8 +18,10 @@ import { Component, input } from '@angular/core';
   `,
   styles: `
     .pendiente {
-      padding: 2rem;
-      font-family: system-ui, sans-serif;
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
     }
   `,
 })

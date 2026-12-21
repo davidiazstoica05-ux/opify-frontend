@@ -1,0 +1,120 @@
+<section class="etiquetas">
+  <header class="etiquetas__cabecera">
+    <div>
+      <h1>Etiquetas</h1>
+      <p class="texto-secundario">Clasifican los tests (dificultad, tipo de examen, temática…)</p>
+    </div>
+    <button type="button" class="btn btn--primario" (click)="nueva()">
+      <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+      Nueva etiqueta
+    </button>
+  </header>
+
+  <div class="etiquetas__cuerpo">
+    <div class="etiquetas__lista">
+      <div class="etiquetas__buscador campo">
+        <svg lucideSearch [size]="16" aria-hidden="true"></svg>
+        <input
+          #caja
+          type="search"
+          placeholder="Buscar etiqueta…"
+          aria-label="Buscar etiqueta"
+          (input)="busqueda.set(caja.value)"
+        />
+      </div>
+
+      <div class="etiquetas__caja">
+        <table class="etiquetas__tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Color</th>
+              <th class="etiquetas__col-acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (etiqueta of visibles(); track etiqueta.id) {
+              <tr>
+                <td>
+                  <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                    etiqueta.nombre
+                  }}</span>
+                </td>
+                <td>{{ nombreColor[etiqueta.color] }}</td>
+                <td>
+                  <div class="etiquetas__acciones">
+                    <button
+                      type="button"
+                      class="btn-icono"
+                      title="Editar"
+                      [attr.aria-label]="'Editar ' + etiqueta.nombre"
+                      (click)="editar(etiqueta)"
+                    >
+                      <svg lucidePencil [size]="16"></svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-icono btn-icono--peligro"
+                      title="Eliminar"
+                      [attr.aria-label]="'Eliminar ' + etiqueta.nombre"
+                      (click)="borrar(etiqueta)"
+                    >
+                      <svg lucideTrash2 [size]="16"></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="texto-secundario">
+                  {{ etiquetas().length ? 'Ninguna etiqueta coincide.' : 'Todavía no hay etiquetas.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    @if (panel(); as abierto) {
+      <aside class="etiquetas__panel" aria-labelledby="panel-titulo">
+        <header class="etiquetas__panel-cabecera">
+          <h2 id="panel-titulo">{{ abierto === 'nueva' ? 'Nueva etiqueta' : 'Editar etiqueta' }}</h2>
+          <button type="button" class="etiquetas__cerrar" aria-label="Cerrar" (click)="cerrar()">
+            <svg lucideX [size]="18"></svg>
+          </button>
+        </header>
+
+        <form class="etiquetas__form" [formGroup]="form" (ngSubmit)="guardar()">
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input #campoNombre id="nombre" type="text" formControlName="nombre" maxlength="40" />
+            <p class="etiquetas__pista">Único. Máximo 40 caracteres</p>
+            <app-error-campo [control]="form.controls.nombre" />
+          </div>
+
+          <div class="campo">
+            <label for="color">Color *</label>
+            <select id="color" formControlName="color">
+              @for (color of colores; track color) {
+                <option [value]="color">{{ nombreColor[color] }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="etiquetas__previa">
+            <span class="etiquetas__previa-titulo">Vista previa</span>
+            <span [class]="'badge badge--' + form.controls.color.value.toLowerCase()">
+              {{ form.controls.nombre.value || 'Etiqueta' }}
+            </span>
+          </div>
+
+          <div class="etiquetas__botones">
+            <button type="button" class="btn btn--secundario" (click)="cerrar()">Cancelar</button>
+            <button type="submit" class="btn btn--primario">Guardar</button>
+          </div>
+        </form>
+      </aside>
+    }
+  </div>
+</section>

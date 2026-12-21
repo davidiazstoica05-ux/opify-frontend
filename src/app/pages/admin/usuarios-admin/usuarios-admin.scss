@@ -1,0 +1,160 @@
+// Mismo estilo que A2 (tests-admin)
+.usuarios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+
+    p {
+      margin-top: var(--space-1);
+    }
+  }
+
+  &__nuevo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  // ---------- Filtros ----------
+  &__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  &__buscador,
+  &__desplegable {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input,
+    select {
+      height: 40px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font: var(--font-body);
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: var(--focus-ring);
+      }
+    }
+
+    svg {
+      position: absolute;
+      pointer-events: none;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__buscador {
+    flex: 0 1 292px;
+
+    input {
+      width: 100%;
+      padding: 0 var(--space-3) 0 36px; // hueco para la lupa
+
+      &::placeholder {
+        color: var(--color-text-muted);
+      }
+    }
+
+    svg {
+      left: var(--space-3);
+    }
+  }
+
+  &__desplegable {
+    select {
+      appearance: none; // quitamos la flecha del navegador y ponemos la de Lucide
+      padding: 0 36px 0 var(--space-3);
+      cursor: pointer;
+    }
+
+    svg {
+      right: var(--space-3);
+    }
+  }
+
+  // ---------- Tabla ----------
+  &__tarjeta {
+    overflow: hidden; // para que la tabla respete las esquinas redondeadas
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    app-paginador {
+      display: block;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  &__tabla {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: var(--space-3) var(--space-4);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font: var(--font-caption);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    td {
+      font: var(--font-body);
+    }
+
+    tbody tr + tr td {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  &__etiquetas,
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &__acciones {
+    flex-wrap: nowrap;
+  }
+
+  &__vacio {
+    text-align: center;
+  }
+}
+
+.usuarios__nombre {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.usuarios__avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font: var(--font-caption);
+}

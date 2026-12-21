@@ -1,0 +1,66 @@
+<section class="catalogo">
+  <h1>Catálogo de tests</h1>
+
+  <div class="catalogo__filtros">
+    <div class="catalogo__buscador campo">
+      <input
+        #caja
+        type="search"
+        placeholder="Buscar por nombre o descripción"
+        aria-label="Buscar por nombre o descripción"
+        (keyup.enter)="buscar(caja.value)"
+      />
+      <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
+    </div>
+
+    <div class="campo catalogo__etiqueta">
+      <select aria-label="Filtrar por etiqueta" (change)="filtrarPorEtiqueta(filtro.value)" #filtro>
+        <option value="">Todas las etiquetas</option>
+        @for (etiqueta of etiquetas(); track etiqueta.id) {
+          <option [value]="etiqueta.id">{{ etiqueta.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo catalogo__etiqueta">
+      <select aria-label="Filtrar por tamaño" (change)="filtrarPorTamano(tamano.value)" #tamano>
+        <option value="">Todos los tamaños</option>
+        <option value="CORTO">Corto (hasta 10 preguntas)</option>
+        <option value="MEDIO">Medio (11-20 preguntas)</option>
+        <option value="LARGO">Largo (más de 20 preguntas)</option>
+      </select>
+    </div>
+  </div>
+
+  @if (pagina(); as p) {
+    <ul class="catalogo__tarjetas">
+      @for (test of p.content; track test.id) {
+        <li class="tarjeta">
+          <div class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">{{ test.nombre }}</h2>
+            <app-boton-favorito [testId]="test.id" [(favorito)]="test.favorito" />
+          </div>
+          @if (test.descripcion) {
+            <p class="texto-secundario tarjeta__descripcion">{{ test.descripcion }}</p>
+          }
+          <div class="tarjeta__etiquetas">
+            @for (etiqueta of test.etiquetas; track etiqueta.id) {
+              <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                etiqueta.nombre
+              }}</span>
+            }
+          </div>
+          <p class="texto-secundario tarjeta__datos">
+            {{ test.numPreguntas }} preguntas ·
+            {{ test.tiempoLimiteMin ? test.tiempoLimiteMin + ' min' : 'Sin límite' }}
+          </p>
+          <a class="btn btn--primario" [routerLink]="[test.id]">Ver test</a>
+        </li>
+      } @empty {
+        <li class="texto-secundario">No hay tests con estos filtros.</li>
+      }
+    </ul>
+
+    <app-paginador [pagina]="p" etiqueta="tests" (cambioPagina)="cargar($event)" />
+  }
+</section>

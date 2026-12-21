@@ -34,6 +34,15 @@ export interface RespuestaUsuarioRequest {
   opcionIds: number[];
 }
 
+/** Test empezado y sin entregar, guardado al salir de U4 para poder volver. */
+export interface TestEnCurso {
+  realizacion: RealizacionEnCursoResponse;
+  marcadas: number[];
+  actual: number;
+  /** Momento (ms) en que se acaba el tiempo; null = sin límite. */
+  finEn: number | null;
+}
+
 export interface FinalizarRealizacionRequest {
   respuestas: RespuestaUsuarioRequest[];
 }

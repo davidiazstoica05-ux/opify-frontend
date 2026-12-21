@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+  <header class="cabecera">
+    <h1>Iniciar sesión</h1>
+    <p class="texto-secundario">
+      Accede con tu nombre de usuario. Válido para usuarios y administradores.
+    </p>
+  </header>
+
+  <div class="campo">
+    <label for="username">Nombre de usuario</label>
+    <input id="username" formControlName="username" autocomplete="username" />
+    <app-error-campo [control]="form.controls.username" />
+  </div>
+
+  <div class="campo">
+    <label for="password">Contraseña</label>
+    <div class="contrasena">
+      <input
+        id="password"
+        [type]="verContrasena() ? 'text' : 'password'"
+        formControlName="password"
+        autocomplete="current-password"
+      />
+      <button
+        type="button"
+        class="contrasena__ver"
+        [attr.aria-label]="verContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        (click)="verContrasena.set(!verContrasena())"
+      >
+        @if (verContrasena()) {
+          <svg lucideEyeOff [size]="16"></svg>
+        } @else {
+          <svg lucideEye [size]="16"></svg>
+        }
+      </button>
+    </div>
+    <app-error-campo [control]="form.controls.password" />
+  </div>
+
+  @if (errorFormulario()) {
+    <p class="error-formulario" role="alert">{{ errorFormulario() }}</p>
+  }
+
+  <button type="submit" class="btn btn--primario" [disabled]="enviando()">
+    {{ enviando() ? 'Entrando…' : 'Entrar' }}
+  </button>
+
+  <p class="pie">¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+</form>

@@ -1,0 +1,12 @@
+@if (avisos.actual(); as aviso) {
+  <!-- role="alert" lo lee el lector de pantalla al momento; "status" espera a que termine lo que está leyendo -->
+  <div
+    [class]="'aviso aviso--' + aviso.tipo"
+    [attr.role]="aviso.tipo === 'error' ? 'alert' : 'status'"
+  >
+    <p class="aviso__texto">{{ aviso.texto }}</p>
+    <button type="button" class="aviso__cerrar" (click)="avisos.cerrar()" aria-label="Cerrar aviso">
+      <svg lucideX [size]="16"></svg>
+    </button>
+  </div>
+}
