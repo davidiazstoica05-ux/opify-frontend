@@ -4,7 +4,7 @@ import { Rol } from './enums';
 export interface UsuarioResponse {
   id: number;
   nombre: string;
-  apellidos: string | null;
+  apellidos: string;
   username: string;
   email: string;
   rol: Rol;
@@ -20,10 +20,10 @@ export interface UpdatePerfilRequest {
   email: string;
 }
 
-/** El ADMIN crea o edita usuarios (A16). Al editar, password vacío = no se cambia. */
+/** El ADMIN crea o edita usuarios (A16). Al editar, password vacío = no se cambia y username se ignora. */
 export interface UsuarioRequest {
   nombre: string;
-  apellidos?: string;
+  apellidos: string;
   username: string;
   email: string;
   password?: string;

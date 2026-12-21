@@ -1,0 +1,213 @@
+<section class="inicio">
+  <header class="inicio__cabecera">
+    <div class="inicio__titulo">
+      <h1>Hola, {{ nombre() }}</h1>
+      <p class="texto-secundario">Este es tu resumen de estudio de los últimos 30 días</p>
+    </div>
+    <a class="btn btn--primario" routerLink="/app/tests">Hacer un test</a>
+  </header>
+
+  @if (resumen(); as r) {
+    <div class="inicio__cifras">
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Tests realizados</h2>
+          <span class="cifra__icono cifra__icono--exito">
+            <svg lucideFileText [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ realizados() }}</p>
+        <p class="cifra__detalle">+{{ r.realizacionesEsteMes }} este mes</p>
+      </article>
+
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Nota media</h2>
+          <span class="cifra__icono cifra__icono--info">
+            <svg lucideTarget [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.notaMedia | number: '1.1-1' : 'es' }}</p>
+        <p class="cifra__detalle">sobre 10</p>
+      </article>
+
+      <article class="cifra">
+        <div class="cifra__cabecera">
+          <h2>Mejor nota</h2>
+          <span class="cifra__icono cifra__icono--exito">
+            <svg lucideAward [size]="16"></svg>
+          </span>
+        </div>
+        <p class="cifra__valor">{{ r.mejorNota | number: '1.1-1' : 'es' }}</p>
+        <p class="cifra__detalle">{{ r.mejorNotaTest ?? 'Sin realizaciones' }}</p>
+      </article>
+
+      <article class="cifra cifra--aciertos">
+        <div class="cifra__cabecera">
+          <h2>Aciertos y fallos</h2>
+          <span class="cifra__extra">{{ preguntas() | number: '1.0-0' : 'es' }} preguntas</span>
+        </div>
+        <p class="cifra__porcentaje">
+          <strong>{{ porcentajes().aciertos | number: '1.0-0' : 'es' }} %</strong>
+          <span>de aciertos</span>
+        </p>
+        <div class="barra" aria-hidden="true">
+          <span class="barra__tramo barra__tramo--acierto" [style.width.%]="porcentajes().aciertos"></span>
+          <span class="barra__tramo barra__tramo--fallo" [style.width.%]="porcentajes().fallos"></span>
+          <span class="barra__tramo barra__tramo--blanco" [style.width.%]="porcentajes().enBlanco"></span>
+        </div>
+        <ul class="leyenda">
+          <li><span class="leyenda__punto leyenda__punto--acierto"></span>{{ r.aciertosTotales }} aciertos</li>
+          <li><span class="leyenda__punto leyenda__punto--fallo"></span>{{ r.fallosTotales }} fallos</li>
+          <li><span class="leyenda__punto leyenda__punto--blanco"></span>{{ r.enBlancoTotales }} blanco</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="inicio__fila">
+      <article class="bloque">
+        <header class="bloque__cabecera">
+          <div>
+            <h2 class="bloque__titulo">Evolución de tu nota</h2>
+            <p class="bloque__subtitulo">Compara tu nota en las últimas 10, 20 o 50 realizaciones</p>
+          </div>
+          <div class="pestanas" role="group" aria-label="Realizaciones que se muestran">
+            @for (n of opciones; track n) {
+              <button
+                type="button"
+                class="pestanas__opcion"
+                [class.pestanas__opcion--activa]="n === ultimas()"
+                [attr.aria-pressed]="n === ultimas()"
+                (click)="cambiarUltimas(n)"
+              >
+                Últimas {{ n }}
+              </button>
+            }
+          </div>
+        </header>
+
+        @if (resumenGrafica(); as g) {
+          <p class="inicio__datos-grafica">
+            <span>Media del periodo <strong>{{ g.media | number: '1.1-1' : 'es' }}</strong></span>
+            <span>Mejor <strong>{{ g.mejor | number: '1.1-1' : 'es' }}</strong></span>
+            <span>Peor <strong>{{ g.peor | number: '1.1-1' : 'es' }}</strong></span>
+            <span>
+              Tendencia
+              <strong
+                [class.inicio__tendencia--sube]="g.tendencia > 0"
+                [class.inicio__tendencia--baja]="g.tendencia < 0"
+              >
+                {{ g.tendencia > 0 ? '▲ +' : g.tendencia < 0 ? '▼ ' : '' }}{{
+                  g.tendencia | number: '1.1-1' : 'es'
+                }}
+              </strong>
+            </span>
+          </p>
+          <div class="inicio__lienzo">
+            <canvas
+              baseChart
+              type="line"
+              role="img"
+              [attr.aria-label]="textoGrafica()"
+              [data]="grafica()"
+              [options]="opcionesGrafica"
+            ></canvas>
+          </div>
+        } @else {
+          <p class="texto-secundario">Todavía no has terminado ningún test.</p>
+        }
+      </article>
+
+      <article class="bloque">
+        <header>
+          <h2 class="bloque__titulo">Sigue practicando</h2>
+          <p class="bloque__subtitulo">Tests que aún no has aprobado</p>
+        </header>
+        @if (r.testsPendientes.length) {
+          <ul class="pendientes">
+            @for (t of r.testsPendientes; track t.id) {
+              <li class="pendientes__test">
+                <div class="pendientes__info">
+                  <strong>{{ t.nombre }}</strong>
+                  <p>
+                    @for (e of t.etiquetas; track e.id) {
+                      <span [class]="'badge badge--' + e.color.toLowerCase()">{{ e.nombre }}</span>
+                    }
+                    <span class="texto-secundario">{{ t.numPreguntas }} preg.</span>
+                  </p>
+                </div>
+                <a class="btn btn--secundario" [routerLink]="['/app/tests', t.id, 'realizar']">
+                  Empezar
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="texto-secundario">¡Has aprobado todos los tests publicados!</p>
+        }
+      </article>
+    </div>
+
+    <article class="bloque">
+      <header class="bloque__cabecera">
+        <h2 class="bloque__titulo">Últimas realizaciones</h2>
+        <a class="btn btn--fantasma" routerLink="/app/realizaciones">Ver todas</a>
+      </header>
+      @if (ultimasRealizaciones().length) {
+        <div class="inicio__tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th class="inicio__col-fecha">Fecha</th>
+                <th class="inicio__col-duracion">Duración</th>
+                <th class="inicio__col-nota">Nota</th>
+                <th class="inicio__col-ver" aria-label="Acciones"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (real of ultimasRealizaciones(); track real.id) {
+                <tr>
+                  <td>{{ real.testNombre }}</td>
+                  <td>{{ real.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
+                  <td>{{ duracion(real) }}</td>
+                  <td>
+                    @if (real.estado === 'FINALIZADA') {
+                      <span
+                        class="badge"
+                        [class.badge--rojo]="real.nota < 5"
+                        [class.badge--verde]="real.nota >= 5"
+                      >
+                        {{ real.nota | number: '1.1-1' : 'es' }}
+                      </span>
+                    } @else {
+                      <span class="badge">En curso</span>
+                    }
+                  </td>
+                  <td>
+                    <a
+                      class="btn-icono"
+                      [routerLink]="['/app/realizaciones', real.id]"
+                      [attr.aria-label]="'Ver la realización de ' + real.testNombre"
+                    >
+                      <svg lucideEye [size]="16"></svg>
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="texto-secundario">Todavía no has hecho ningún test.</p>
+      }
+    </article>
+  } @else if (fallo()) {
+    <div class="inicio__error">
+      <p class="texto-secundario">No se ha podido cargar tu resumen.</p>
+      <button type="button" class="btn btn--secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="texto-secundario">Cargando…</p>
+  }
+</section>

@@ -50,7 +50,11 @@ export const routes: Routes = [
     data: { roles: ['USER'], rol: 'USER' },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-      { path: 'inicio', loadComponent: pendiente, data: { pantalla: 'U1 · Inicio' } },
+      {
+        path: 'inicio',
+        loadComponent: () => import('./pages/user/inicio/inicio').then((m) => m.Inicio),
+        data: { pantalla: 'U1 · Inicio' },
+      },
       {
         path: 'tests',
         loadComponent: () =>
@@ -82,7 +86,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
         data: { pantalla: 'U5 · Resultado' },
       },
-      { path: 'estadisticas', loadComponent: pendiente, data: { pantalla: 'U8 · Estadísticas' } },
+      {
+        path: 'estadisticas',
+        loadComponent: () =>
+          import('./pages/user/mis-estadisticas/mis-estadisticas').then((m) => m.MisEstadisticas),
+        data: { pantalla: 'U8 · Estadísticas' },
+      },
       {
         path: 'favoritos',
         loadComponent: () =>
@@ -178,21 +187,39 @@ export const routes: Routes = [
           ),
         data: { pantalla: 'A12 · Realizaciones' },
       },
+      {
+        // La corrección de U5, abierta por el admin desde A15
+        path: 'realizaciones/:id',
+        loadComponent: () => import('./pages/user/resultado/resultado').then((m) => m.Resultado),
+        data: { pantalla: 'U5 · Resultado' },
+      },
 
-      { path: 'usuarios', loadComponent: pendiente, data: { pantalla: 'A14 · Usuarios' } },
+            {
+        path: 'usuarios',
+        loadComponent: () =>
+          import('./pages/admin/usuarios-admin/usuarios-admin').then((m) => m.UsuariosAdmin),
+        data: { pantalla: 'A14 · Usuarios' },
+      },
       {
         path: 'usuarios/nuevo',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-usuario/formulario-usuario').then(
+            (m) => m.FormularioUsuario,
+          ),
         data: { pantalla: 'A16 · Crear usuario' },
       },
       {
         path: 'usuarios/:id',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/detalle-usuario/detalle-usuario').then((m) => m.DetalleUsuario),
         data: { pantalla: 'A15 · Detalle de usuario' },
       },
       {
         path: 'usuarios/:id/editar',
-        loadComponent: pendiente,
+        loadComponent: () =>
+          import('./pages/admin/formulario-usuario/formulario-usuario').then(
+            (m) => m.FormularioUsuario,
+          ),
         data: { pantalla: 'A16 · Editar usuario' },
       },
 
