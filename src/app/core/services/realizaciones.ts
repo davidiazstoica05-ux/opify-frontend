@@ -15,8 +15,16 @@ export class Realizaciones {
   private readonly http = inject(HttpClient);
   private readonly url = environment.apiUrl;
 
-  /** El servicio no se destruye al cambiar de pantalla: aquí sobrevive el test a medias. */
-  readonly enCurso = signal<TestEnCurso | null>(null);
+  /** Test a medias. Al abrir la app se recupera el que hubiera en localStorage. */
+  readonly enCurso = signal<TestEnCurso | null>(
+    JSON.parse(localStorage.getItem('opify.enCurso') ?? 'null'),
+  );
+
+  /** Guarda el test a medias para que no se pierda al recargar. null = ya no hay ninguno. */
+  guardarEnCurso(test: TestEnCurso | null): void {
+    this.enCurso.set(test);
+    localStorage.setItem('opify.enCurso', JSON.stringify(test));
+  }
 
   /** U4: empieza el test. El back responde 201 con las preguntas, sin decir cuál es la correcta. */
   iniciar(testId: number): Observable<RealizacionEnCursoResponse> {
