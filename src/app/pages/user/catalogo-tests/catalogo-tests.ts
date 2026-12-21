@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
-import { EtiquetaResponse, PageResponse, TestResumenResponse } from '../../../core/models';
+import { EtiquetaResponse, PageResponse, Tamano, TestResumenResponse } from '../../../core/models';
 import { Tests } from '../../../core/services/tests';
 import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
 import { Paginador } from '../../../shared/paginador/paginador';
@@ -25,6 +25,7 @@ export class CatalogoTests implements OnInit {
   /** Filtros activos: se mantienen al cambiar de página. */
   private texto = '';
   private etiquetaId: number | null = null;
+  private tamano: Tamano | null = null;
 
   ngOnInit(): void {
     this.tests.etiquetas().subscribe({
@@ -36,7 +37,13 @@ export class CatalogoTests implements OnInit {
 
   cargar(numeroPagina: number): void {
     this.tests
-      .findAll({ q: this.texto, etiqueta: this.etiquetaId, page: numeroPagina, size: 9 })
+      .findAll({
+        q: this.texto,
+        etiqueta: this.etiquetaId,
+        tamano: this.tamano,
+        page: numeroPagina,
+        size: 9,
+      })
       .subscribe({
         next: (respuesta) => this.pagina.set(respuesta),
         error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
@@ -51,6 +58,12 @@ export class CatalogoTests implements OnInit {
   /** El <select> da el id como texto; "" es "Todas las etiquetas". */
   filtrarPorEtiqueta(valor: string): void {
     this.etiquetaId = valor ? Number(valor) : null;
+    this.cargar(0);
+  }
+
+  /** "" es "Todos los tamaños". */
+  filtrarPorTamano(valor: string): void {
+    this.tamano = valor ? (valor as Tamano) : null;
     this.cargar(0);
   }
 }

@@ -21,6 +21,15 @@
         }
       </select>
     </div>
+
+    <div class="campo catalogo__etiqueta">
+      <select aria-label="Filtrar por tamaño" (change)="filtrarPorTamano(tamano.value)" #tamano>
+        <option value="">Todos los tamaños</option>
+        <option value="CORTO">Corto (hasta 10 preguntas)</option>
+        <option value="MEDIO">Medio (11-20 preguntas)</option>
+        <option value="LARGO">Largo (más de 20 preguntas)</option>
+      </select>
+    </div>
   </div>
 
   @if (pagina(); as p) {
@@ -47,6 +56,8 @@
           </p>
           <a class="btn btn--primario" [routerLink]="[test.id]">Ver test</a>
         </li>
+      } @empty {
+        <li class="texto-secundario">No hay tests con estos filtros.</li>
       }
     </ul>
 
