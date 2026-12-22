@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { LucidePlus, LucideSave, LucideX } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { EtiquetaResponse, TemaResponse } from '../../../core/models';
@@ -12,7 +13,7 @@ import { ErrorCampo } from '../../../shared/error-campo/error-campo';
 /** A8: crear (/admin/preguntas/nueva) y editar (/admin/preguntas/:id/editar) una pregunta. */
 @Component({
   selector: 'app-formulario-pregunta',
-  imports: [ReactiveFormsModule, RouterLink, ErrorCampo],
+  imports: [ReactiveFormsModule, RouterLink, ErrorCampo, LucidePlus, LucideSave, LucideX],
   templateUrl: './formulario-pregunta.html',
   styleUrl: './formulario-pregunta.scss',
 })

@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideEye } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { FavoritoResponse, PageResponse } from '../../../core/models';
@@ -11,7 +12,7 @@ import { Paginador } from '../../../shared/paginador/paginador';
 /** U11: mis tests favoritos, con el corazón para quitarlos. */
 @Component({
   selector: 'app-mis-favoritos',
-  imports: [RouterLink, DatePipe, BotonFavorito, Paginador],
+  imports: [RouterLink, DatePipe, BotonFavorito, Paginador, LucideEye],
   templateUrl: './mis-favoritos.html',
   styleUrl: './mis-favoritos.scss',
 })

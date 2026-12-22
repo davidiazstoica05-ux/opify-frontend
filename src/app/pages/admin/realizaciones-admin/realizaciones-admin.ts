@@ -1,5 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { LucideFunnel, LucideTrash2 } from '@lucide/angular';
 import { filter, switchMap } from 'rxjs';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
@@ -24,7 +25,7 @@ function aFiltro(texto: string): number | null {
 /** A12: realizaciones de todos los usuarios (y A13, el diálogo de borrado). */
 @Component({
   selector: 'app-realizaciones-admin',
-  imports: [DatePipe, DecimalPipe, Paginador],
+  imports: [DatePipe, DecimalPipe, Paginador, LucideFunnel, LucideTrash2],
   templateUrl: './realizaciones-admin.html',
   styleUrl: './realizaciones-admin.scss',
 })

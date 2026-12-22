@@ -2,7 +2,7 @@ import { DatePipe, DecimalPipe, formatDate, registerLocaleData } from '@angular/
 import localeEs from '@angular/common/locales/es';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideAward, LucideEye, LucideFileText, LucideTarget } from '@lucide/angular';
+import { LucideAward, LucideEye, LucideFileText, LucidePlay, LucideTarget } from '@lucide/angular';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { AuthService } from '../../../core/auth/auth-service';
@@ -37,6 +37,7 @@ const MAX_REALIZACIONES = 3;
     LucideEye,
     LucideFileText,
     LucideTarget,
+    LucidePlay,
   ],
   // Aquí y no en app.config: así Chart.js solo se descarga al abrir una pantalla con gráficas
   providers: [provideCharts(withDefaultRegisterables())],

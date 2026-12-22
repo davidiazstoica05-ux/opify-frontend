@@ -28,6 +28,7 @@
       />
     </div>
     <button type="button" class="btn btn--secundario" (click)="filtrar(usuario.value, test.value)">
+      <svg lucideFunnel [size]="16" aria-hidden="true"></svg>
       Filtrar
     </button>
   </div>
@@ -62,7 +63,10 @@
               </td>
               <td>{{ r.estado === 'FINALIZADA' ? (r.nota | number: '1.1-1') : '—' }}</td>
               <td class="realizaciones__acciones">
-                <button type="button" class="btn btn--peligro" (click)="borrar(r)">Eliminar</button>
+                <button type="button" class="btn btn--peligro" (click)="borrar(r)">
+                  <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+                  Eliminar
+                </button>
               </td>
             </tr>
           }

@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { LucidePencil, LucideTrash2 } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PenalizacionFallo, TestDetalleResponse } from '../../../core/models';
@@ -18,7 +19,7 @@ const PENALIZACIONES: Record<PenalizacionFallo, string> = {
 /** A3: ficha del test para el ADMIN, con sus preguntas y puntuaciones. */
 @Component({
   selector: 'app-detalle-test-admin',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, LucidePencil, LucideTrash2],
   templateUrl: './detalle-test-admin.html',
   styleUrl: './detalle-test-admin.scss',
 })

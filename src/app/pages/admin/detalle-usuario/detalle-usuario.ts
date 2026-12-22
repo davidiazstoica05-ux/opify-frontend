@@ -2,7 +2,14 @@ import { DatePipe, DecimalPipe, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { LucideClock, LucideEye, LucideFileText, LucideTarget } from '@lucide/angular';
+import {
+  LucideClock,
+  LucideEye,
+  LucideFileText,
+  LucidePencil,
+  LucideTarget,
+  LucideTrash2,
+} from '@lucide/angular';
 import { EMPTY, expand, reduce } from 'rxjs';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
@@ -36,6 +43,8 @@ function duracion(ms: number): string {
     LucideEye,
     LucideFileText,
     LucideTarget,
+    LucidePencil,
+    LucideTrash2,
   ],
   templateUrl: './detalle-usuario.html',
   styleUrl: './detalle-usuario.scss',

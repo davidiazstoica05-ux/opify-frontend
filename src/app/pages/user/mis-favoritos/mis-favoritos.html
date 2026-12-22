@@ -30,9 +30,10 @@
               {{ favorito.test.numPreguntas }} preguntas · Añadido el
               {{ favorito.fechaAnadido | date: 'dd/MM/yyyy' }}
             </p>
-            <a class="btn btn--primario" [routerLink]="['/app/tests', favorito.test.id]"
-              >Ver test</a
-            >
+            <a class="btn btn--primario" [routerLink]="['/app/tests', favorito.test.id]">
+              <svg lucideEye [size]="16" aria-hidden="true"></svg>
+              Ver test
+            </a>
           </li>
         }
       </ul>

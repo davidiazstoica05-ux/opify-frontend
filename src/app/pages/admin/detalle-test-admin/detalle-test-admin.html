@@ -12,8 +12,14 @@
         }
       </div>
       <div class="detalle__acciones">
-        <button type="button" class="btn btn--peligro" (click)="borrar(t)">Eliminar</button>
-        <a class="btn btn--primario" routerLink="editar">Editar</a>
+        <button type="button" class="btn btn--peligro" (click)="borrar(t)">
+          <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+          Eliminar
+        </button>
+        <a class="btn btn--primario" routerLink="editar">
+          <svg lucidePencil [size]="16" aria-hidden="true"></svg>
+          Editar
+        </a>
       </div>
     </header>
 

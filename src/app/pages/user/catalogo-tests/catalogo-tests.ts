@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideEye, LucideSearch } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { EtiquetaResponse, PageResponse, Tamano, TestResumenResponse } from '../../../core/models';
@@ -10,7 +11,7 @@ import { Paginador } from '../../../shared/paginador/paginador';
 /** U2: catálogo de tests con buscador, filtro por etiqueta y paginador. */
 @Component({
   selector: 'app-catalogo-tests',
-  imports: [RouterLink, Paginador, BotonFavorito],
+  imports: [RouterLink, Paginador, BotonFavorito, LucideEye, LucideSearch],
   templateUrl: './catalogo-tests.html',
   styleUrl: './catalogo-tests.scss',
 })
