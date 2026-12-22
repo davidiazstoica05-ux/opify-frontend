@@ -21,7 +21,7 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
   background: var(--color-sidebar);
   color: $texto-sidebar;
 
-  // Logo: cuadrado verde con la "o" + "opify" (+ etiqueta ADMIN)
+  // Logo: imagen de Opify (+ etiqueta ADMIN)
   &__logo {
     display: flex;
     align-items: center;
@@ -30,20 +30,12 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
     margin-bottom: var(--space-6);
   }
 
-  &__logo-marca {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
-    font: var(--font-body-strong);
-  }
-
-  &__logo-texto {
-    font: var(--font-h2);
-    color: var(--color-text-inverse);
+  &__logo-img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
   }
 
   &__logo-admin {

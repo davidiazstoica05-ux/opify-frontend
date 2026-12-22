@@ -10,7 +10,10 @@
         aria-label="Buscar por nombre o descripción"
         (keyup.enter)="buscar(caja.value)"
       />
-      <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
+      <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">
+        <svg lucideSearch [size]="16" aria-hidden="true"></svg>
+        Buscar
+      </button>
     </div>
 
     <div class="campo catalogo__etiqueta">
@@ -54,7 +57,10 @@
             {{ test.numPreguntas }} preguntas ·
             {{ test.tiempoLimiteMin ? test.tiempoLimiteMin + ' min' : 'Sin límite' }}
           </p>
-          <a class="btn btn--primario" [routerLink]="[test.id]">Ver test</a>
+          <a class="btn btn--primario" [routerLink]="[test.id]">
+            <svg lucideEye [size]="16" aria-hidden="true"></svg>
+            Ver test
+          </a>
         </li>
       } @empty {
         <li class="texto-secundario">No hay tests con estos filtros.</li>

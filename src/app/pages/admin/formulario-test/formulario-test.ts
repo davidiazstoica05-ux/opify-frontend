@@ -1,6 +1,15 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import {
+  LucideArrowDown,
+  LucideArrowUp,
+  LucideCheck,
+  LucidePlus,
+  LucideSave,
+  LucideSearch,
+  LucideX,
+} from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import {
@@ -26,7 +35,19 @@ const PENALIZACIONES: { valor: PenalizacionFallo; texto: string }[] = [
 /** A4: crear (/admin/tests/nuevo) y editar (/admin/tests/:id/editar) un test. */
 @Component({
   selector: 'app-formulario-test',
-  imports: [ReactiveFormsModule, RouterLink, ErrorCampo, Paginador],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    ErrorCampo,
+    Paginador,
+    LucideArrowDown,
+    LucideArrowUp,
+    LucideCheck,
+    LucidePlus,
+    LucideSave,
+    LucideSearch,
+    LucideX,
+  ],
   templateUrl: './formulario-test.html',
   styleUrl: './formulario-test.scss',
 })

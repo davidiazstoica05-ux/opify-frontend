@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucidePencil } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PreguntaResponse } from '../../../core/models';
@@ -8,7 +9,7 @@ import { Preguntas } from '../../../core/services/preguntas';
 /** A7: detalle de una pregunta del banco. */
 @Component({
   selector: 'app-detalle-pregunta',
-  imports: [RouterLink],
+  imports: [RouterLink, LucidePencil],
   templateUrl: './detalle-pregunta.html',
   styleUrl: './detalle-pregunta.scss',
 })

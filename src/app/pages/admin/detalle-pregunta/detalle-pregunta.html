@@ -4,7 +4,10 @@
   @if (pregunta(); as p) {
     <header class="detalle__cabecera">
       <h1>{{ p.enunciado }}</h1>
-      <a class="btn btn--primario" routerLink="editar">Editar</a>
+      <a class="btn btn--primario" routerLink="editar">
+        <svg lucidePencil [size]="16" aria-hidden="true"></svg>
+        Editar
+      </a>
     </header>
 
     <div class="detalle__datos">

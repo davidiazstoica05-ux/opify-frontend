@@ -92,7 +92,7 @@
                   aria-label="Subir"
                   (click)="mover(i, -1)"
                 >
-                  ↑
+                  <svg lucideArrowUp [size]="16" aria-hidden="true"></svg>
                 </button>
                 <button
                   type="button"
@@ -101,9 +101,10 @@
                   aria-label="Bajar"
                   (click)="mover(i, 1)"
                 >
-                  ↓
+                  <svg lucideArrowDown [size]="16" aria-hidden="true"></svg>
                 </button>
                 <button type="button" class="btn btn--fantasma" (click)="quitarPregunta(i)">
+                  <svg lucideX [size]="16" aria-hidden="true"></svg>
                   Quitar
                 </button>
               </div>
@@ -126,6 +127,7 @@
           (keydown.enter)="$event.preventDefault(); buscarEnBanco(caja.value)"
         />
         <button type="button" class="btn btn--secundario" (click)="buscarEnBanco(caja.value)">
+          <svg lucideSearch [size]="16" aria-hidden="true"></svg>
           Buscar
         </button>
       </div>
@@ -141,6 +143,11 @@
                 [disabled]="estaEnElTest(pregunta.id)"
                 (click)="anadirPregunta(pregunta)"
               >
+                @if (estaEnElTest(pregunta.id)) {
+                  <svg lucideCheck [size]="16" aria-hidden="true"></svg>
+                } @else {
+                  <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+                }
                 {{ estaEnElTest(pregunta.id) ? 'Añadida' : 'Añadir' }}
               </button>
             </li>
@@ -151,7 +158,10 @@
     </fieldset>
 
     <div>
-      <button type="submit" class="btn btn--primario">Guardar</button>
+      <button type="submit" class="btn btn--primario">
+        <svg lucideSave [size]="16" aria-hidden="true"></svg>
+        Guardar
+      </button>
     </div>
   </form>
 </section>

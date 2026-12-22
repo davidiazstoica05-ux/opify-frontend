@@ -7,7 +7,10 @@
     @if (p.totalElements === 0) {
       <div class="historial__vacio">
         <p class="texto-secundario">Todavía no has hecho ningún test.</p>
-        <a class="btn btn--primario" routerLink="/app/tests">Ir al catálogo</a>
+        <a class="btn btn--primario" routerLink="/app/tests">
+          <svg lucideFileText [size]="16" aria-hidden="true"></svg>
+          Ir al catálogo
+        </a>
       </div>
     } @else {
       <table class="historial__tabla">
@@ -45,10 +48,14 @@
               <td class="historial__acciones">
                 @if (r.estado === 'FINALIZADA') {
                   <a class="btn btn--fantasma" [routerLink]="['/app/realizaciones', r.id]">
-                    Ver resultado
+                    <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                    Ver
                   </a>
                 }
-                <button type="button" class="btn btn--peligro" (click)="borrar(r)">Eliminar</button>
+                <button type="button" class="btn btn--peligro" (click)="borrar(r)">
+                  <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+                  Eliminar
+                </button>
               </td>
             </tr>
           }

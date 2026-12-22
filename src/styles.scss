@@ -72,6 +72,11 @@ a {
     background-color 0.15s,
     border-color 0.15s;
 
+  // El icono no se encoge si falta sitio
+  svg {
+    flex-shrink: 0;
+  }
+
   &:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);

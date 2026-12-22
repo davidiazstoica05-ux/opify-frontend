@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, input } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { LucideSave } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { Rol, UsuarioRequest } from '../../../core/models';
@@ -10,7 +11,7 @@ import { ErrorCampo } from '../../../shared/error-campo/error-campo';
 /** A16: crear (/admin/usuarios/nuevo) y editar (/admin/usuarios/:id/editar) un usuario. */
 @Component({
   selector: 'app-formulario-usuario',
-  imports: [ReactiveFormsModule, RouterLink, ErrorCampo],
+  imports: [ReactiveFormsModule, RouterLink, ErrorCampo, LucideSave],
   templateUrl: './formulario-usuario.html',
   styleUrl: './formulario-usuario.scss',
 })
