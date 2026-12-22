@@ -14,33 +14,12 @@
   background: var(--color-primary);
   color: var(--color-text-inverse);
 
-  &__logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  // Cuadrado blanco con la "o" en verde
-  &__logo-o {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background: var(--color-text-inverse);
-    color: var(--color-primary);
-    font: var(--font-h1);
-  }
-
-  &__logo-texto {
-    font: var(--font-h1);
-  }
-
   &__centro {
     display: flex;
     flex-direction: column;
     gap: 20px;
     max-width: 440px;
+    margin-block: auto; // sin logo arriba, mantiene el bloque centrado en vertical
   }
 
   &__titular {
@@ -85,10 +64,21 @@
 
 // ---------- Zona del formulario ----------
 .formulario {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-6) var(--space-5);
+
+  &__logo {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
 }
 
 // En pantallas estrechas (móvil, tablet vertical) el panel de la marca no cabe: solo el formulario.
