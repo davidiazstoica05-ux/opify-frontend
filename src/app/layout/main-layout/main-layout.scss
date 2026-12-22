@@ -186,15 +186,59 @@ $texto-sidebar-tenue: rgba(255, 255, 255, 0.5);
 .contenido {
   min-width: 0; // evita que una tabla ancha empuje el layout
   padding: var(--space-6) var(--space-7);
+
+  // Hueco para que el botón flotante no tape el paginador
+  &--con-boton {
+    padding-bottom: 120px;
+  }
 }
 
-// Aviso de test a medias, encima de la pantalla actual.
-.contenido__en-curso {
+// Botón flotante para continuar el test a medias, con el tiempo en pausa.
+.en-curso {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 800; // por debajo de los avisos (900) y los diálogos (1000)
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-warning-soft);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-dialog);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &__texto {
+    display: flex;
+    flex-direction: column;
+    font: var(--font-caption);
+  }
+
+  // Si el nombre es largo, se corta con puntos suspensivos
+  &__nombre {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+  }
+
+  &__tiempo {
+    color: var(--color-warning);
+  }
+
+  &__boton {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+
+  &:hover &__boton {
+    background: var(--color-primary-hover);
+  }
 }
