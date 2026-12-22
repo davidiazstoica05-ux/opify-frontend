@@ -113,7 +113,7 @@ export class EtiquetasAdmin implements OnInit {
       .abrir({
         titulo: `¿Eliminar la etiqueta «${etiqueta.nombre}»?`,
         mensaje:
-          'Solo se puede borrar si no está en ningún test. Esta acción no se puede deshacer.',
+          'Se quitará de los tests y preguntas que la tengan. Esta acción no se puede deshacer.',
       })
       .pipe(
         filter(Boolean),
@@ -128,7 +128,6 @@ export class EtiquetasAdmin implements OnInit {
           }
           this.cargar();
         },
-        // 409 si está en uso: el back manda el motivo
         error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
       });
   }

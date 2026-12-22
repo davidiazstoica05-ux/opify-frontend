@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { AuthService } from '../auth/auth-service';
 import {
   FinalizarRealizacionRequest,
   RealizacionDetalleResponse,
@@ -13,16 +14,23 @@ import {
 @Injectable({ providedIn: 'root' })
 export class Realizaciones {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly url = environment.apiUrl;
 
   /** Test a medias. Al abrir la app se recupera el que hubiera en localStorage. */
-  readonly enCurso = signal<TestEnCurso | null>(
+  private readonly guardado = signal<TestEnCurso | null>(
     JSON.parse(localStorage.getItem('opify.enCurso') ?? 'null'),
   );
 
+  /** El test a medias, solo si es del usuario conectado: ni el ADMIN ni otro USER lo ven. */
+  readonly enCurso = computed(() => {
+    const test = this.guardado();
+    return test?.usuarioId === this.auth.usuario()?.id ? test : null;
+  });
+
   /** Guarda el test a medias para que no se pierda al recargar. null = ya no hay ninguno. */
   guardarEnCurso(test: TestEnCurso | null): void {
-    this.enCurso.set(test);
+    this.guardado.set(test);
     localStorage.setItem('opify.enCurso', JSON.stringify(test));
   }
 
