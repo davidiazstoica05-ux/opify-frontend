@@ -36,6 +36,8 @@ export interface RespuestaUsuarioRequest {
 
 /** Test empezado y sin entregar, guardado al salir de U4 para poder volver. */
 export interface TestEnCurso {
+  /** De quién es: en un mismo navegador pueden entrar varios usuarios. */
+  usuarioId: number;
   realizacion: RealizacionEnCursoResponse;
   marcadas: number[];
   actual: number;

@@ -32,10 +32,8 @@ import { ItemMenu, MENU_ADMIN, MENU_USER } from '../menu';
 export class MainLayout {
   private readonly auth = inject(AuthService);
 
-  private readonly realizaciones = inject(Realizaciones);
-
   /** Test a medias: si hay uno, se muestra el botón flotante para volver. */
-  readonly enCurso = this.realizaciones.enCurso;
+  readonly enCurso = inject(Realizaciones).enCurso;
 
   /** Rol de la sección, viene de `data.rol` de la ruta. */
   readonly rol = input<Rol>('USER');
@@ -68,7 +66,6 @@ export class MainLayout {
 
   /** Botón "Cerrar sesión" (USER y ADMIN comparten este componente). */
   cerrarSesion(): void {
-    this.realizaciones.guardarEnCurso(null); // que no lo vea el siguiente usuario
     this.auth.logout();
   }
 }
