@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideCheck, LucideClock } from '@lucide/angular';
+import { AuthService } from '../../../core/auth/auth-service';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PreguntaEnCursoResponse, RealizacionEnCursoResponse } from '../../../core/models';
@@ -15,6 +16,7 @@ import { ConfirmarBorrado } from '../../../shared/confirmar-borrado/confirmar-bo
   styleUrl: './realizar-test.scss',
 })
 export class RealizarTest implements OnInit, OnDestroy {
+  private readonly auth = inject(AuthService);
   private readonly realizaciones = inject(Realizaciones);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -65,6 +67,7 @@ export class RealizarTest implements OnInit, OnDestroy {
   // Se llama en cada cambio y no al salir: al recargar la página no se ejecuta ngOnDestroy.
   private guardar(): void {
     this.realizaciones.guardarEnCurso({
+      usuarioId: this.auth.usuario()!.id,
       realizacion: this.realizacion()!,
       marcadas: this.marcadas,
       actual: this.actual,
