@@ -55,7 +55,14 @@ describe('RealizarTest: test a medias', () => {
     return pantalla;
   }
 
-  beforeEach(() => localStorage.clear());
+  function entrar(usuarioId: number): void {
+    localStorage.setItem('opify.usuario', JSON.stringify({ id: usuarioId }));
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    entrar(1);
+  });
   afterEach(() => localStorage.clear());
 
   it('al recargar sigue en la misma pregunta con lo marcado', () => {
@@ -77,6 +84,17 @@ describe('RealizarTest: test a medias', () => {
 
     expect(abrir().segundos()).toBe(30 * 60 - 10);
     vi.useRealTimers();
+  });
+
+  it('otro usuario no ve el test a medias y su dueño lo recupera al volver', () => {
+    empezar();
+
+    entrar(2);
+    abrir();
+    http.expectOne(url); // empieza el suyo de cero
+
+    entrar(1);
+    expect(abrir().marcadas).toEqual([11]);
   });
 
   it('al entregar se borra el progreso', () => {
