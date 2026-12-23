@@ -1,0 +1,112 @@
+<section class="usuarios">
+  <header class="usuarios__cabecera">
+    <div>
+      <h1>Usuarios</h1>
+      <p class="texto-secundario">Da de alta, edita y borra las cuentas de la aplicación</p>
+    </div>
+    <a class="btn btn--primario usuarios__nuevo" routerLink="nuevo">
+      <svg lucidePlus [size]="16"></svg>
+      Nuevo usuario
+    </a>
+  </header>
+
+  <div class="usuarios__filtros">
+    <div class="usuarios__buscador">
+      <svg lucideSearch [size]="16"></svg>
+      <input
+        type="search"
+        placeholder="Buscar por nombre, usuario o email…"
+        aria-label="Buscar por nombre, usuario o email"
+        (input)="buscar($any($event.target).value)"
+      />
+    </div>
+
+    <div class="usuarios__desplegable">
+      <select aria-label="Filtrar por rol" (change)="filtrarPorRol($any($event.target).value)">
+        <option value="">Rol: Todos</option>
+        <option value="USER">Rol: Usuario</option>
+        <option value="ADMIN">Rol: Administrador</option>
+      </select>
+      <svg lucideChevronDown [size]="16"></svg>
+    </div>
+  </div>
+
+  @if (pagina(); as p) {
+    <div class="usuarios__tarjeta">
+      <table class="usuarios__tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Alta</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of p.content; track u.id) {
+            <tr>
+              <td>
+                <div class="usuarios__nombre">
+                  <span class="usuarios__avatar" aria-hidden="true">{{ iniciales(u) }}</span>
+                  {{ u.nombre }} {{ u.apellidos }}
+                </div>
+              </td>
+              <td>{{ u.username }}</td>
+              <td>{{ u.email }}</td>
+              <td>
+                @if (u.rol === 'ADMIN') {
+                  <span class="badge badge--azul">Administrador</span>
+                } @else {
+                  <span class="badge badge--gris">Usuario</span>
+                }
+              </td>
+              <td>
+                @if (u.activo) {
+                  <span class="badge badge--verde">Activo</span>
+                } @else {
+                  <span class="badge badge--rojo">De baja</span>
+                }
+              </td>
+              <td>{{ u.fechaAlta | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                <div class="usuarios__acciones">
+                  <a class="btn-icono" [routerLink]="[u.id]" aria-label="Ver usuario" title="Ver">
+                    <svg lucideEye [size]="16"></svg>
+                  </a>
+                  <a
+                    class="btn-icono"
+                    [routerLink]="[u.id, 'editar']"
+                    aria-label="Editar usuario"
+                    title="Editar"
+                  >
+                    <svg lucidePencil [size]="16"></svg>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-icono btn-icono--peligro"
+                    aria-label="Eliminar usuario"
+                    title="Eliminar"
+                    (click)="borrar(u)"
+                  >
+                    <svg lucideTrash2 [size]="16"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="texto-secundario usuarios__vacio">
+                No hay usuarios con estos filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-paginador [pagina]="p" etiqueta="usuarios" (cambioPagina)="cargar($event)" />
+    </div>
+  }
+</section>
