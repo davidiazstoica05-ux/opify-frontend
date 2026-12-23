@@ -4,8 +4,22 @@
   @if (pregunta(); as p) {
     <header class="detalle__cabecera">
       <h1>{{ p.enunciado }}</h1>
-      <a class="btn btn--primario" routerLink="editar">Editar</a>
+      <a class="btn btn--primario" routerLink="editar">
+        <svg lucidePencil [size]="16" aria-hidden="true"></svg>
+        Editar
+      </a>
     </header>
+
+    <div class="detalle__datos">
+      <span class="badge badge--turquesa">Tema {{ p.tema.numero }} · {{ p.tema.nombre }}</span>
+      @for (etiqueta of p.etiquetas; track etiqueta.id) {
+        <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{ etiqueta.nombre }}</span>
+      }
+    </div>
+    <p class="texto-secundario">
+      Respuesta {{ p.multiple ? 'múltiple' : 'única' }} · Usada en {{ p.vecesUsada }}
+      {{ p.vecesUsada === 1 ? 'test' : 'tests' }}
+    </p>
 
     <!-- type="A": el navegador pone las letras A, B, C... a cada opción -->
     <ol type="A" class="detalle__opciones">

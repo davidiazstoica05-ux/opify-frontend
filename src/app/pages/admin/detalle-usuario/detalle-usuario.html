@@ -7,8 +7,14 @@
         <p class="texto-secundario">&#64;{{ u.username }} · {{ u.email }}</p>
       </div>
       <div class="detalle__acciones">
-        <button type="button" class="btn btn--peligro" (click)="borrar(u)">Eliminar</button>
-        <a class="btn btn--primario" routerLink="editar">Editar</a>
+        <button type="button" class="btn btn--peligro" (click)="borrar(u)">
+          <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+          Eliminar
+        </button>
+        <a class="btn btn--primario" routerLink="editar">
+          <svg lucidePencil [size]="16" aria-hidden="true"></svg>
+          Editar
+        </a>
       </div>
     </header>
 

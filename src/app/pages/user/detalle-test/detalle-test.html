@@ -10,7 +10,10 @@
           [favorito]="t.favorito"
           (favoritoChange)="alCambiarFavorito($event)"
         />
-        <a class="btn btn--primario" routerLink="realizar">Empezar</a>
+        <a class="btn btn--primario" routerLink="realizar">
+          <svg lucidePlay [size]="16" aria-hidden="true"></svg>
+          Empezar
+        </a>
       </div>
     </header>
 

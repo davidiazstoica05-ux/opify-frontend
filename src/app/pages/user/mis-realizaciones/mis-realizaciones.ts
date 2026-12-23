@@ -1,6 +1,7 @@
 import { DecimalPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideEye, LucideFileText, LucideTrash2 } from '@lucide/angular';
 import { filter, switchMap } from 'rxjs';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
@@ -12,7 +13,7 @@ import { Paginador } from '../../../shared/paginador/paginador';
 /** U6: mis realizaciones (y U7, el diálogo de borrado). */
 @Component({
   selector: 'app-mis-realizaciones',
-  imports: [DatePipe, DecimalPipe, RouterLink, Paginador],
+  imports: [DatePipe, DecimalPipe, RouterLink, Paginador, LucideEye, LucideFileText, LucideTrash2],
   templateUrl: './mis-realizaciones.html',
   styleUrl: './mis-realizaciones.scss',
 })

@@ -1,46 +1,368 @@
 <section class="banco">
   <header class="banco__cabecera">
-    <h1>Banco de preguntas</h1>
-    <a class="btn btn--primario" routerLink="nueva">Nueva pregunta</a>
+    <div>
+      <h1>Banco de preguntas</h1>
+      <p class="texto-secundario">
+        Búsqueda avanzada
+        @if (totalBanco() !== null) {
+          · {{ totalBanco() }} preguntas en el banco
+        }
+      </p>
+    </div>
+    <a class="btn btn--primario" routerLink="nueva">
+      <svg lucidePlus [size]="16"></svg>
+      Nueva pregunta
+    </a>
   </header>
 
-  <div class="banco__buscador campo">
-    <input
-      #caja
-      type="search"
-      placeholder="Buscar por enunciado"
-      aria-label="Buscar por enunciado"
-      (keyup.enter)="buscar(caja.value)"
-    />
-    <button type="button" class="btn btn--secundario" (click)="buscar(caja.value)">Buscar</button>
-  </div>
+  <form class="banco__filtros" [formGroup]="form">
+    <div class="banco__barra">
+      <div class="banco__control banco__control--texto">
+        <svg lucideSearch [size]="16"></svg>
+        <input
+          type="text"
+          formControlName="texto"
+          placeholder="Buscar en el enunciado…"
+          aria-label="Buscar en el enunciado"
+        />
+        @if (form.controls.texto.value) {
+          <button
+            type="button"
+            class="banco__limpiar-texto"
+            aria-label="Borrar el texto"
+            (click)="form.controls.texto.setValue('')"
+          >
+            <svg lucideX [size]="14"></svg>
+          </button>
+        }
+      </div>
+
+      <div class="banco__control banco__control--tema">
+        <svg lucideBook [size]="16"></svg>
+        <select formControlName="tema" aria-label="Tema">
+          <option value="">Todos los temas</option>
+          @for (tema of temas(); track tema.codigo) {
+            <option [value]="tema.codigo">Tema {{ tema.numero }} · {{ tema.nombre }}</option>
+          }
+        </select>
+        <svg lucideChevronDown [size]="16"></svg>
+      </div>
+
+      <div class="banco__etiquetas" #selectorEtiquetas>
+        <button
+          type="button"
+          class="banco__control banco__boton"
+          [class.banco__boton--activo]="busqueda().filtro.etiquetas.length"
+          [attr.aria-expanded]="etiquetasAbierto()"
+          (click)="etiquetasAbierto.set(!etiquetasAbierto())"
+        >
+          <svg lucideTag [size]="16"></svg>
+          <span class="banco__boton-texto">{{ textoEtiquetas() }}</span>
+          <svg lucideChevronDown [size]="16"></svg>
+        </button>
+        @if (etiquetasAbierto()) {
+          <div class="banco__lista" role="group" aria-label="Etiquetas">
+            @for (etiqueta of etiquetas(); track etiqueta.id) {
+              <label>
+                <input
+                  type="checkbox"
+                  [checked]="form.controls.etiquetas.value.includes(etiqueta.id)"
+                  (change)="alternarEtiqueta(etiqueta.id, $any($event.target).checked)"
+                />
+                <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                  etiqueta.nombre
+                }}</span>
+              </label>
+            } @empty {
+              <p class="texto-secundario">No hay etiquetas creadas.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="banco__control banco__boton banco__boton--mas"
+        [class.banco__boton--activo]="masFiltrosAbierto() || numAvanzados()"
+        [attr.aria-expanded]="masFiltrosAbierto()"
+        (click)="masFiltrosAbierto.set(!masFiltrosAbierto())"
+      >
+        <svg lucideFunnel [size]="16"></svg>
+        {{ masFiltrosAbierto() ? 'Menos filtros' : 'Más filtros' }}
+        @if (numAvanzados()) {
+          <span class="banco__contador">{{ numAvanzados() }}</span>
+        }
+        @if (masFiltrosAbierto()) {
+          <svg lucideChevronUp [size]="16"></svg>
+        } @else {
+          <svg lucideChevronDown [size]="16"></svg>
+        }
+      </button>
+    </div>
+
+    @if (masFiltrosAbierto()) {
+      <div class="banco__panel">
+        <fieldset class="banco__grupo">
+          <legend>Tipo</legend>
+          <div class="segmentado">
+            <label><input type="radio" formControlName="tipo" value="" /><span>Todas</span></label>
+            <label
+              ><input type="radio" formControlName="tipo" value="UNICA" /><span>Única</span></label
+            >
+            <label
+              ><input type="radio" formControlName="tipo" value="MULTIPLE" /><span
+                >Múltiple</span
+              ></label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset class="banco__grupo">
+          <legend>Estado</legend>
+          <div class="segmentado">
+            <label
+              ><input type="radio" formControlName="estado" value="" /><span>Todas</span></label
+            >
+            <label
+              ><input type="radio" formControlName="estado" value="USADA" /><span
+                >Usadas en algún test</span
+              ></label
+            >
+            <label
+              ><input type="radio" formControlName="estado" value="HUERFANA" /><span
+                >Huérfanas</span
+              ></label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset class="banco__grupo">
+          <legend>Usada mínimo</legend>
+          <div class="stepper">
+            <div class="stepper__caja">
+              <button
+                type="button"
+                aria-label="Restar un uso"
+                [disabled]="form.controls.minUsos.value === 0"
+                (click)="sumarUsos(-1)"
+              >
+                <svg lucideMinus [size]="16"></svg>
+              </button>
+              <output>{{ form.controls.minUsos.value }}</output>
+              <button type="button" aria-label="Sumar un uso" (click)="sumarUsos(1)">
+                <svg lucidePlus [size]="16"></svg>
+              </button>
+            </div>
+            veces
+          </div>
+        </fieldset>
+
+        <fieldset class="banco__grupo banco__grupo--fechas">
+          <legend>Actualizada entre</legend>
+          <div class="banco__fechas">
+            <input type="date" formControlName="desde" aria-label="Desde" title="Desde" />
+            <input type="date" formControlName="hasta" aria-label="Hasta" title="Hasta" />
+          </div>
+          @if (form.hasError('rango')) {
+            <p class="banco__error" role="alert">
+              La fecha «desde» no puede ser posterior a «hasta».
+            </p>
+          }
+        </fieldset>
+      </div>
+    }
+
+    <div class="banco__activos">
+      <svg lucideFunnel [size]="14"></svg>
+      @if (chips().length) {
+        <span>Filtros activos:</span>
+        @for (chip of chips(); track chip.texto) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-label]="'Quitar filtro ' + chip.texto"
+            (click)="chip.quitar()"
+          >
+            {{ chip.texto }}
+            <svg lucideX [size]="12"></svg>
+          </button>
+        }
+        <button type="button" class="btn btn--fantasma banco__limpiar" (click)="limpiar()">
+          Limpiar filtros
+        </button>
+      } @else {
+        <span>Sin filtros activos: se muestran todas las preguntas</span>
+      }
+    </div>
+  </form>
 
   @if (pagina(); as p) {
-    <table class="banco__tabla">
-      <thead>
-        <tr>
-          <th>Enunciado</th>
-          <th>Opciones</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (pregunta of p.content; track pregunta.id) {
-          <tr>
-            <td>{{ pregunta.enunciado }}</td>
-            <td>{{ pregunta.opciones.length }}</td>
-            <td class="banco__acciones">
-              <a class="btn btn--fantasma" [routerLink]="[pregunta.id]">Ver</a>
-              <a class="btn btn--fantasma" [routerLink]="[pregunta.id, 'editar']">Editar</a>
-              <button type="button" class="btn btn--peligro" (click)="borrar(pregunta)">
-                Eliminar
-              </button>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <div class="banco__resultados">
+      <p class="banco__total" aria-live="polite">
+        <strong>{{ p.totalElements }}</strong> preguntas encontradas
+      </p>
+      <div class="banco__orden">
+        <label for="orden">Ordenar por</label>
+        <select id="orden" (change)="navegar({ orden: $any($event.target).value })">
+          @for (orden of ordenes; track orden.valor) {
+            <option [value]="orden.valor" [selected]="orden.valor === busqueda().orden">
+              {{ orden.nombre }}
+            </option>
+          }
+        </select>
+        <button type="button" class="btn btn--secundario" (click)="cambiarDireccion()">
+          @if (busqueda().direccion === 'asc') {
+            <svg lucideArrowUp [size]="16"></svg>
+            Ascendente
+          } @else {
+            <svg lucideArrowDown [size]="16"></svg>
+            Descendente
+          }
+        </button>
+        <label for="tamano">Por página</label>
+        <select id="tamano" (change)="navegar({ size: +$any($event.target).value })">
+          @for (tamano of tamanos; track tamano) {
+            <option [value]="tamano" [selected]="tamano === busqueda().size">{{ tamano }}</option>
+          }
+        </select>
+      </div>
+    </div>
 
-    <app-paginador [pagina]="p" etiqueta="preguntas" (cambioPagina)="cargar($event)" />
+    <div class="banco__tarjeta">
+      @if (p.content.length) {
+        <table class="banco__tabla">
+          <thead>
+            <tr>
+              @let orden = busqueda().orden;
+              <th [class.banco__activa]="orden === 'tema' || orden === 'enunciado'">
+                <button
+                  type="button"
+                  (click)="ordenarPor(orden === 'enunciado' ? 'enunciado' : 'tema')"
+                >
+                  Tema · Enunciado · Etiquetas
+                  @if (orden !== 'tema' && orden !== 'enunciado') {
+                    <svg lucideChevronsUpDown [size]="12"></svg>
+                  } @else if (busqueda().direccion === 'asc') {
+                    <svg lucideArrowUp [size]="12"></svg>
+                  } @else {
+                    <svg lucideArrowDown [size]="12"></svg>
+                  }
+                </button>
+              </th>
+              <th class="banco__col-tipo">Tipo</th>
+              <th class="banco__col-usos" [class.banco__activa]="orden === 'vecesUsada'">
+                <button type="button" (click)="ordenarPor('vecesUsada')">
+                  Veces usada
+                  @if (orden !== 'vecesUsada') {
+                    <svg lucideChevronsUpDown [size]="12"></svg>
+                  } @else if (busqueda().direccion === 'asc') {
+                    <svg lucideArrowUp [size]="12"></svg>
+                  } @else {
+                    <svg lucideArrowDown [size]="12"></svg>
+                  }
+                </button>
+              </th>
+              <th class="banco__col-fecha" [class.banco__activa]="orden === 'fechaActualizacion'">
+                <button type="button" (click)="ordenarPor('fechaActualizacion')">
+                  Actualizada
+                  @if (orden !== 'fechaActualizacion') {
+                    <svg lucideChevronsUpDown [size]="12"></svg>
+                  } @else if (busqueda().direccion === 'asc') {
+                    <svg lucideArrowUp [size]="12"></svg>
+                  } @else {
+                    <svg lucideArrowDown [size]="12"></svg>
+                  }
+                </button>
+              </th>
+              <th class="banco__col-acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (pregunta of p.content; track pregunta.id) {
+              <tr>
+                <td>
+                  <p class="banco__tema">
+                    <span>Tema {{ pregunta.tema.numero }}</span>
+                    {{ pregunta.tema.nombre }}
+                  </p>
+                  <p>
+                    @for (
+                      trozo of pregunta.enunciado | resaltar: busqueda().filtro.texto;
+                      track $index
+                    ) {
+                      <span [class.banco__marca]="trozo.marcado">{{ trozo.texto }}</span>
+                    }
+                  </p>
+                  <div class="banco__badges">
+                    @for (etiqueta of pregunta.etiquetas; track etiqueta.id) {
+                      <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+                        etiqueta.nombre
+                      }}</span>
+                    }
+                  </div>
+                </td>
+                <td>
+                  <span class="badge" [class.badge--turquesa]="pregunta.multiple">{{
+                    pregunta.multiple ? 'Múltiple' : 'Única'
+                  }}</span>
+                </td>
+                <td>
+                  <div class="banco__usos">
+                    <strong>{{ pregunta.vecesUsada }}</strong>
+                    <span class="banco__medidor" aria-hidden="true">
+                      <span [style.width.%]="(pregunta.vecesUsada / maxUsos()) * 100"></span>
+                    </span>
+                  </div>
+                </td>
+                <td>{{ pregunta.fechaActualizacion | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                  <div class="banco__acciones">
+                    <a class="btn-icono" [routerLink]="[pregunta.id]" aria-label="Ver">
+                      <svg lucideEye [size]="16"></svg>
+                    </a>
+                    <a class="btn-icono" [routerLink]="[pregunta.id, 'editar']" aria-label="Editar">
+                      <svg lucidePencil [size]="16"></svg>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-icono btn-icono--peligro"
+                      aria-label="Eliminar"
+                      (click)="borrar(pregunta)"
+                    >
+                      <svg lucideTrash2 [size]="16"></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <app-paginador
+          [pagina]="p"
+          etiqueta="preguntas"
+          (cambioPagina)="navegar({ page: $event })"
+        />
+      } @else {
+        <div class="banco__vacio">
+          <svg lucideSearchX [size]="32"></svg>
+          @if (chips().length) {
+            <h2>Ninguna pregunta coincide con estos filtros</h2>
+            <p class="texto-secundario">
+              Prueba a quitar algún filtro, buscar otra palabra o cambiar el estado.
+              @if (busqueda().filtro.estado === 'HUERFANA' && busqueda().filtro.minUsos) {
+                Ojo: una pregunta huérfana nunca puede tener usos.
+              }
+            </p>
+            <button type="button" class="btn btn--secundario" (click)="limpiar()">
+              Limpiar filtros
+            </button>
+          } @else {
+            <h2>Todavía no hay preguntas</h2>
+            <a class="btn btn--primario" routerLink="nueva">Nueva pregunta</a>
+          }
+        </div>
+      }
+    </div>
   }
 </section>

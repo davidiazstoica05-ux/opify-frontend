@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucidePlay } from '@lucide/angular';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PenalizacionFallo, TestDetalleResponse } from '../../../core/models';
@@ -17,7 +18,7 @@ const PENALIZACIONES: Record<PenalizacionFallo, string> = {
 /** U3: ficha de un test con el botón "Empezar" hacia U4. */
 @Component({
   selector: 'app-detalle-test',
-  imports: [RouterLink, BotonFavorito],
+  imports: [RouterLink, BotonFavorito, LucidePlay],
   templateUrl: './detalle-test.html',
   styleUrl: './detalle-test.scss',
 })

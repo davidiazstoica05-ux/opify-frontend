@@ -1,8 +1,8 @@
 <aside class="sidebar">
   <!-- Logo -->
   <div class="sidebar__logo">
-    <span class="sidebar__logo-marca" aria-hidden="true">o</span>
-    <span class="sidebar__logo-texto">opify</span>
+    <!-- Hecho a mano by David -->
+    <img class="sidebar__logo-img" src="logo2.png" alt="Opify" />
     @if (esAdmin()) {
       <span class="sidebar__logo-admin">ADMIN</span>
     }
@@ -46,14 +46,23 @@
   </div>
 </aside>
 
-<main class="contenido">
-  @if (enCurso(); as t) {
-    <div class="contenido__en-curso">
-      Tienes a medias «{{ t.realizacion.testNombre }}».
-      <a class="btn btn--primario" [routerLink]="['/app/tests', t.realizacion.testId, 'realizar']">
-        Volver al test
-      </a>
-    </div>
-  }
+<main class="contenido" [class.contenido--con-boton]="enCurso()">
   <router-outlet />
 </main>
+
+@if (enCurso(); as t) {
+  <a class="en-curso" [routerLink]="['/app/tests', t.realizacion.testId, 'realizar']">
+    <span class="en-curso__texto">
+      <strong>Continuar test</strong>
+      <span class="en-curso__nombre">{{ t.realizacion.testNombre }}</span>
+      @if (t.realizacion.tiempoLimiteMin) {
+        <span class="en-curso__tiempo">
+          En pausa · quedan {{ t.segundos * 1000 | date: 'H:mm:ss' : 'UTC' }}
+        </span>
+      }
+    </span>
+    <span class="en-curso__boton">
+      <svg lucidePlay [size]="24" aria-hidden="true"></svg>
+    </span>
+  </a>
+}

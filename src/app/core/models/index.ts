@@ -10,6 +10,7 @@ export * from './auth';
 export * from './usuario';
 export * from './etiqueta';
 export * from './test';
+export * from './tema';
 export * from './pregunta';
 export * from './realizacion';
 export * from './favorito';

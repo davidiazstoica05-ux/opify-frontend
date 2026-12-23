@@ -72,6 +72,11 @@ a {
     background-color 0.15s,
     border-color 0.15s;
 
+  // El icono no se encoge si falta sitio
+  svg {
+    flex-shrink: 0;
+  }
+
   &:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
@@ -251,5 +256,106 @@ a {
   textarea {
     min-height: 80px;
     resize: vertical;
+  }
+}
+
+// ---------- Chip de filtro activo (Figma: "Chip / Filtro activo") ----------
+// Uso: <button type="button" class="chip">Texto <svg lucideX></svg></button>
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-2) var(--space-1) 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  font: var(--font-caption);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+// ---------- Control segmentado ----------
+// Uso: <div class="segmentado"><label><input type="radio" ...><span>Todas</span></label>...</div>
+.segmentado {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  // El radio sigue ahí para el teclado, pero no se ve
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: 6px var(--space-3);
+    border-radius: 4px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  input:checked + span {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font: var(--font-body-strong);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  input:focus-visible + span {
+    box-shadow: var(--focus-ring);
+  }
+}
+
+// ---------- Contador con − y + ----------
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+
+  &__caja {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 40px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  output {
+    min-width: 2ch;
+    text-align: center;
+    font: var(--font-body-strong);
+    color: var(--color-text);
+  }
+
+  button {
+    display: flex;
+    padding: var(--space-1);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
   }
 }

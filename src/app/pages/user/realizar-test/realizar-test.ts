@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideCheck, LucideClock } from '@lucide/angular';
+import { AuthService } from '../../../core/auth/auth-service';
 import { Avisos } from '../../../core/errores/avisos';
 import { mensajeDeError } from '../../../core/errores/problem-details';
 import { PreguntaEnCursoResponse, RealizacionEnCursoResponse } from '../../../core/models';
@@ -15,6 +16,7 @@ import { ConfirmarBorrado } from '../../../shared/confirmar-borrado/confirmar-bo
   styleUrl: './realizar-test.scss',
 })
 export class RealizarTest implements OnInit, OnDestroy {
+  private readonly auth = inject(AuthService);
   private readonly realizaciones = inject(Realizaciones);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -38,49 +40,47 @@ export class RealizarTest implements OnInit, OnDestroy {
   // Número que da setInterval; sirve para pararlo después.
   private reloj = 0;
 
-  // Momento (ms) en que se acaba el tiempo; null = sin límite.
-  private finEn: number | null = null;
-
-  // true cuando el back ya ha corregido el test: al salir no hay nada que guardar.
-  private entregado = false;
+  // Momento (ms) en que se acaba el tiempo. Se recalcula cada vez que se entra.
+  private finEn = 0;
 
   // Al entrar: si este test estaba a medias, sigue donde lo dejó; si no, empieza una realización.
   ngOnInit(): void {
     const testId = Number(this.route.snapshot.paramMap.get('id'));
     const guardado = this.realizaciones.enCurso();
-    this.realizaciones.enCurso.set(null); // estando en U4 no se muestra el aviso
     if (guardado?.realizacion.testId === testId) {
       this.marcadas = guardado.marcadas;
       this.actual = guardado.actual;
       this.maxVisitada = guardado.actual;
-      this.cargar(guardado.realizacion, guardado.finEn);
+      this.cargar(guardado.realizacion, guardado.segundos);
       return;
     }
     this.realizaciones.iniciar(testId).subscribe({
-      next: (r) =>
-        this.cargar(r, r.tiempoLimiteMin ? Date.now() + r.tiempoLimiteMin * 60000 : null),
+      next: (r) => this.cargar(r, (r.tiempoLimiteMin ?? 0) * 60),
       error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
     });
   }
 
-  // Si sale sin entregar, se guarda en el servicio para poder volver.
   ngOnDestroy(): void {
     window.clearInterval(this.reloj);
-    const r = this.realizacion();
-    if (r && !this.entregado) {
-      this.realizaciones.enCurso.set({
-        realizacion: r,
-        marcadas: this.marcadas,
-        actual: this.actual,
-        finEn: this.finEn,
-      });
-    }
   }
 
-  private cargar(r: RealizacionEnCursoResponse, finEn: number | null): void {
+  // Se llama en cada cambio y no al salir: al recargar la página no se ejecuta ngOnDestroy.
+  private guardar(): void {
+    this.realizaciones.guardarEnCurso({
+      usuarioId: this.auth.usuario()!.id,
+      realizacion: this.realizacion()!,
+      marcadas: this.marcadas,
+      actual: this.actual,
+      segundos: this.segundos(),
+    });
+  }
+
+  private cargar(r: RealizacionEnCursoResponse, segundos: number): void {
     this.realizacion.set(r);
-    this.finEn = finEn;
-    if (finEn) {
+    this.segundos.set(segundos);
+    this.guardar();
+    if (r.tiempoLimiteMin) {
+      this.finEn = Date.now() + segundos * 1000;
       this.reloj = window.setInterval(() => this.tic(), 1000);
       this.tic(); // después del setInterval: si ya no queda tiempo, enviar() lo para
     }
@@ -116,6 +116,7 @@ export class RealizarTest implements OnInit, OnDestroy {
     } else {
       this.marcadas.push(opcionId);
     }
+    this.guardar();
   }
 
   // Posición más lejana que ha visto el usuario: sirve para distinguir "en blanco" de "sin responder".
@@ -133,6 +134,7 @@ export class RealizarTest implements OnInit, OnDestroy {
   ir(posicion: number): void {
     this.actual = posicion;
     this.maxVisitada = Math.max(this.maxVisitada, posicion);
+    this.guardar();
   }
 
   /** Botón "Dejar en blanco": quita lo marcado en la pregunta actual y pasa a la siguiente. */
@@ -140,6 +142,7 @@ export class RealizarTest implements OnInit, OnDestroy {
     for (const opcion of r.preguntas[this.actual].opciones) {
       this.quitar(opcion.id);
     }
+    this.guardar();
     if (this.actual < r.preguntas.length - 1) {
       this.siguiente();
     }
@@ -175,9 +178,10 @@ export class RealizarTest implements OnInit, OnDestroy {
     return String.fromCharCode(65 + posicion);
   }
 
-  // Calcula lo que queda a partir de finEn: así el tiempo sigue corriendo fuera de U4.
+  // Resta con la hora real: si la pestaña está en segundo plano, setInterval se retrasa.
   private tic(): void {
-    this.segundos.set(Math.max(0, Math.round((this.finEn! - Date.now()) / 1000)));
+    this.segundos.set(Math.max(0, Math.round((this.finEn - Date.now()) / 1000)));
+    this.guardar();
     if (this.segundos() === 0) {
       this.enviar(); // se acabó el tiempo: se entrega sin preguntar
     }
@@ -225,10 +229,16 @@ export class RealizarTest implements OnInit, OnDestroy {
 
     this.realizaciones.finalizar(r.id, { respuestas: respuestas }).subscribe({
       next: () => {
-        this.entregado = true;
+        this.realizaciones.guardarEnCurso(null);
         this.router.navigate(['/app/realizaciones', r.id]);
       },
-      error: (err) => this.avisos.mostrar(mensajeDeError(err), 'error'),
+      error: (err) => {
+        // Borrada o ya entregada: si no se descarta, se retomaría una y otra vez.
+        if (err.status === 404 || err.status === 409) {
+          this.realizaciones.guardarEnCurso(null);
+        }
+        this.avisos.mostrar(mensajeDeError(err), 'error');
+      },
     });
   }
 }

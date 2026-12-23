@@ -1,6 +1,7 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
+import { LucideDynamicIcon, LucideLogOut, LucidePlay } from '@lucide/angular';
 import { AuthService } from '../../core/auth/auth-service';
 import { Rol } from '../../core/models';
 import { Realizaciones } from '../../core/services/realizaciones';
@@ -16,26 +17,37 @@ import { ItemMenu, MENU_ADMIN, MENU_USER } from '../menu';
  */
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon, LucideLogOut],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    DatePipe,
+    LucideDynamicIcon,
+    LucideLogOut,
+    LucidePlay,
+  ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
 })
 export class MainLayout {
   private readonly auth = inject(AuthService);
 
-  /** Test a medias: si hay uno, se muestra el aviso para volver. */
+  /** Test a medias: si hay uno, se muestra el botón flotante para volver. */
   readonly enCurso = inject(Realizaciones).enCurso;
 
   /** Rol de la sección, viene de `data.rol` de la ruta. */
   readonly rol = input<Rol>('USER');
 
   /** true en /admin: etiqueta ADMIN junto al logo y título GESTIÓN en vez de MENÚ. */
+  // Hecho a mano by David
   readonly esAdmin = computed(() => this.rol() === 'ADMIN');
 
   /** Enlaces del menú lateral según el rol (ver ../menu.ts). */
+  // Hecho a mano by David
   readonly items = computed<ItemMenu[]>(() => (this.esAdmin() ? MENU_ADMIN : MENU_USER));
 
   /** Datos de la tarjeta de abajo: el usuario de la sesión. */
+  // Parcialmente con IA by David
   readonly usuario = computed(() => {
     const u = this.auth.usuario();
     return {
@@ -45,6 +57,7 @@ export class MainLayout {
   });
 
   /** Iniciales para el avatar: "Lucía Martín" -> "LM". */
+  // Parcialmente con IA by David
   readonly iniciales = computed(() =>
     this.usuario()
       .nombre.split(' ')

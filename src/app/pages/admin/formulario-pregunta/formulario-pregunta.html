@@ -4,6 +4,35 @@
 
   <form class="formulario__form" [formGroup]="form" (ngSubmit)="guardar()">
     <div class="campo">
+      <label for="tema">Tema</label>
+      <select id="tema" formControlName="tema">
+        <option value="" disabled>Elige el tema</option>
+        @for (tema of temas(); track tema.codigo) {
+          <option [value]="tema.codigo">Tema {{ tema.numero }} · {{ tema.nombre }}</option>
+        }
+      </select>
+      <app-error-campo [control]="form.controls.tema" />
+    </div>
+
+    <fieldset class="formulario__etiquetas">
+      <legend>Etiquetas (opcional)</legend>
+      @for (etiqueta of etiquetas(); track etiqueta.id) {
+        <label>
+          <input
+            type="checkbox"
+            [checked]="form.controls.etiquetaIds.value.includes(etiqueta.id)"
+            (change)="alternarEtiqueta(etiqueta.id, $any($event.target).checked)"
+          />
+          <span [class]="'badge badge--' + etiqueta.color.toLowerCase()">{{
+            etiqueta.nombre
+          }}</span>
+        </label>
+      } @empty {
+        <p class="texto-secundario">No hay etiquetas creadas.</p>
+      }
+    </fieldset>
+
+    <div class="campo">
       <label for="enunciado">Enunciado</label>
       <textarea id="enunciado" formControlName="enunciado"></textarea>
       <app-error-campo [control]="form.controls.enunciado" />
@@ -23,6 +52,7 @@
                 Correcta
               </label>
               <button type="button" class="btn btn--fantasma" (click)="quitarOpcion(i)">
+                <svg lucideX [size]="16" aria-hidden="true"></svg>
                 Quitar
               </button>
             </div>
@@ -32,6 +62,7 @@
       </ol>
 
       <button type="button" class="btn btn--secundario" (click)="anadirOpcion()">
+        <svg lucidePlus [size]="16" aria-hidden="true"></svg>
         Añadir opción
       </button>
     </fieldset>
@@ -42,7 +73,10 @@
     </div>
 
     <div>
-      <button type="submit" class="btn btn--primario">Guardar</button>
+      <button type="submit" class="btn btn--primario">
+        <svg lucideSave [size]="16" aria-hidden="true"></svg>
+        Guardar
+      </button>
     </div>
   </form>
 </section>
