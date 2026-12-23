@@ -39,12 +39,15 @@ export class MainLayout {
   readonly rol = input<Rol>('USER');
 
   /** true en /admin: etiqueta ADMIN junto al logo y título GESTIÓN en vez de MENÚ. */
+  // Hecho a mano by David
   readonly esAdmin = computed(() => this.rol() === 'ADMIN');
 
   /** Enlaces del menú lateral según el rol (ver ../menu.ts). */
+  // Hecho a mano by David
   readonly items = computed<ItemMenu[]>(() => (this.esAdmin() ? MENU_ADMIN : MENU_USER));
 
   /** Datos de la tarjeta de abajo: el usuario de la sesión. */
+  // Parcialmente con IA by David
   readonly usuario = computed(() => {
     const u = this.auth.usuario();
     return {
@@ -54,6 +57,7 @@ export class MainLayout {
   });
 
   /** Iniciales para el avatar: "Lucía Martín" -> "LM". */
+  // Parcialmente con IA by David
   readonly iniciales = computed(() =>
     this.usuario()
       .nombre.split(' ')
